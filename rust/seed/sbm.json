@@ -3,7 +3,7 @@
   "partner_id": "2741358",
   "partner_app_id": "34996617217",
   "store_info_base_url": "https://sbm.magestore.com",
-  "icon_url": "https://cdn.shopify.com/app-store/listing_images/7eb93b3f46a498866b5da73707988e3d/icon/COnm4vzBn40DEAE=.jpeg?height=144&quality=90&width=144",
+  "icon_url": "https://cdn.shopify.com/app-store/listing_images/7eb93b3f46a498866b5da73707988e3d/icon/COnm4vzBn40DEAE=.jpeg?height=144&width=144",
   "case_sensitive_regex": false,
   "pricing": {
     "yearly_regex_pattern": "Year",
