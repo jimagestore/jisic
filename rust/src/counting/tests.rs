@@ -82,6 +82,21 @@ fn delta_follows_the_life_of_a_subscription() {
         deltas(&[sub(SubFrozen, 0, 1, 2), sub(SubCanceled, DAY, 1, 2)]),
         [-1, 0]
     );
+    // Canceled is final, even when the store closes and reopens later.
+    assert_eq!(
+        deltas(&[
+            sub(SubActivated, 0, 1, 2),
+            sub(SubCanceled, DAY, 1, 2),
+            sub(SubFrozen, 9 * DAY, 1, 2),
+            sub(SubUnfrozen, 10 * DAY, 1, 2),
+        ]),
+        [1, -1, 0, 0]
+    );
+    // Same second, given in the wrong order.
+    assert_eq!(
+        deltas(&[sub(SubCanceled, 0, 1, 2), sub(SubActivated, 0, 1, 2)]),
+        [1, -1]
+    );
     // Shopify may send the same thing twice.
     assert_eq!(
         deltas(&[sub(SubActivated, 0, 1, 2), sub(SubActivated, MIN, 1, 2)]),

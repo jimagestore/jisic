@@ -59,11 +59,39 @@ pub fn minutes_since_2000(unix_secs: i64) -> u32 {
     u32::try_from((unix_secs - EPOCH_2000).max(0) / 60).unwrap_or(u32::MAX)
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SubState {
+    Active,
+    Frozen,
+    Canceled,
+}
+
+/// Next state and delta. Only a change between active and not active counts,
+/// so a cancel after a freeze, or the same event sent twice, is 0.
+fn step(before: Option<SubState>, kind: RawKind) -> (SubState, i8) {
+    let after = match kind {
+        RawKind::SubFrozen => SubState::Frozen,
+        RawKind::SubCanceled => SubState::Canceled,
+        _ => SubState::Active,
+    };
+    let is_active = after == SubState::Active;
+    match before {
+        // Shopify still freezes and unfreezes canceled subscriptions when the
+        // store closes and reopens. They do not come back to life.
+        Some(SubState::Canceled) if kind != RawKind::SubActivated => (SubState::Canceled, 0),
+        Some(b) if (b == SubState::Active) == is_active => (after, 0),
+        // First event: older history may not be loaded yet, so assume the
+        // opposite state.
+        _ => (after, if is_active { 1 } else { -1 }),
+    }
+}
+
 /// Takes every raw event of ONE merchant (test charges already removed) and
 /// returns compact events sorted by `t`.
 pub fn prepare(raw: &[RawEvent]) -> Vec<Event> {
     let mut raw = raw.to_vec();
-    raw.sort_by_key(|e| e.at);
+    // Within one second, a cancel is the last thing that happens.
+    raw.sort_by_key(|e| (e.at, e.kind == RawKind::SubCanceled));
 
     let activations: Vec<(i64, u32)> = raw
         .iter()
@@ -71,31 +99,28 @@ pub fn prepare(raw: &[RawEvent]) -> Vec<Event> {
         .map(|e| (e.at, e.sub))
         .collect();
 
-    // Whether each subscription is running, from the events seen so far.
-    let mut running: IdMap<bool> = IdMap::default();
+    // State of each subscription, from the events seen so far.
+    let mut states: IdMap<SubState> = IdMap::default();
 
     let mut events: Vec<Event> = raw
         .iter()
         .map(|e| {
-            let (kind, turns_on) = match e.kind {
-                RawKind::Install => (Kind::Install, None),
-                RawKind::Uninstall => (Kind::Uninstall, None),
-                RawKind::StoreClosed => (Kind::StoreClosed, None),
-                RawKind::StoreReopened => (Kind::StoreReopened, None),
-                RawKind::OneTime => (Kind::OneTime, None),
-                RawKind::SubActivated | RawKind::SubUnfrozen => (Kind::SubOn, Some(true)),
-                RawKind::SubFrozen | RawKind::SubCanceled => (Kind::SubOff, Some(false)),
+            let kind = match e.kind {
+                RawKind::Install => Kind::Install,
+                RawKind::Uninstall => Kind::Uninstall,
+                RawKind::StoreClosed => Kind::StoreClosed,
+                RawKind::StoreReopened => Kind::StoreReopened,
+                RawKind::OneTime => Kind::OneTime,
+                RawKind::SubActivated | RawKind::SubUnfrozen => Kind::SubOn,
+                RawKind::SubFrozen | RawKind::SubCanceled => Kind::SubOff,
             };
-            let delta = match turns_on {
-                None => 0,
-                // Only a change of state counts, so a cancel after a freeze is 0.
-                // First event of a subscription: history before it may not be
-                // loaded yet, so assume the opposite state.
-                Some(on) => match running.insert(e.sub, on) {
-                    Some(was_on) if was_on == on => 0,
-                    _ if on => 1,
-                    _ => -1,
-                },
+            let delta = if e.kind.is_sub() {
+                let before = states.get(&e.sub).copied();
+                let (state, delta) = step(before, e.kind);
+                states.insert(e.sub, state);
+                delta
+            } else {
+                0
             };
             let effective_at = if e.kind == RawKind::SubCanceled {
                 activations
