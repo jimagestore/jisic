@@ -1,6 +1,6 @@
 {
   "name": "MS Order Printer",
-  "partner_id": "",
+  "partner_id": "2741358",
   "partner_app_id": "",
   "store_info_base_url": "https://op.magestore.com",
   "case_sensitive_regex": false,
