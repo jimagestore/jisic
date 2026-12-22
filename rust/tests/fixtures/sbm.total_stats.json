@@ -1,0 +1,76 @@
+{
+  "start_time": "2026-09-01T00:38:37",
+  "end_time": "2026-09-30T10:09:43",
+  "start_time_str": "Sep01",
+  "end_time_str": "Sep30",
+  "installed_count": 188,
+  "uninstalled_count": 88,
+  "old_uninstalled_count": 17,
+  "total_churn_rate": 46.808510638297875,
+  "churn_rate": 37.765957446808514,
+  "merchant_growth": 65,
+  "store_closed_count": 79,
+  "store_reopened_count": 44,
+  "one_time_count": 48,
+  "one_time_details": {
+    "pack2k": 10,
+    "pack5k": 38,
+    "pack15k": 0
+  },
+  "new_sub_count": 56,
+  "canceled_sub_count": 5,
+  "sub_growth": 51,
+  "sub_stats_details": {
+    "new_sub": {
+      "monthly_counts": {
+        "standard": 20,
+        "pro": 10
+      },
+      "yearly_counts": {
+        "standard": 17,
+        "pro": 9
+      }
+    },
+    "canceled_sub": {
+      "monthly_counts": {
+        "standard": 1,
+        "pro": 0
+      },
+      "yearly_counts": {
+        "standard": 4,
+        "pro": 0
+      }
+    },
+    "sub_growth": {
+      "monthly_counts": {
+        "standard": 19,
+        "pro": 10
+      },
+      "yearly_counts": {
+        "standard": 13,
+        "pro": 9
+      }
+    },
+    "all_new_sub": {
+      "monthly_counts": {
+        "standard": 30,
+        "pro": 22
+      },
+      "yearly_counts": {
+        "standard": 31,
+        "pro": 21
+      }
+    },
+    "all_canceled_sub": {
+      "monthly_counts": {
+        "standard": 18,
+        "pro": 21
+      },
+      "yearly_counts": {
+        "standard": 21,
+        "pro": 21
+      }
+    }
+  },
+  "paid_growth": 99
+}

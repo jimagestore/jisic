@@ -1,0 +1,634 @@
+Date,Event,Details,Billing on,Shop name,Shop country,Shop email,Shop domain
+2026-08-01 01:12:44 UTC,Subscription charge activated,pro plan,2026-08-01,Shop 134,US,owner134@shop.example,shop-134.example.com
+2026-08-01 01:13:05 UTC,Subscription charge canceled,Standard plan,2026-08-01,Shop 134,US,owner134@shop.example,shop-134.example.com
+2026-08-01 02:49:58 UTC,Installed,,2026-08-01,Shop 164,US,owner164@shop.example,shop-164.example.com
+2026-08-01 02:58:29 UTC,Uninstalled,,2026-08-01,Shop 164,US,owner164@shop.example,shop-164.example.com
+2026-08-01 03:24:23 UTC,Installed,,2026-08-01,Shop 101,US,owner101@shop.example,shop-101.example.com
+2026-08-01 15:01:44 UTC,Subscription charge activated,pro plan - Yearly,2026-08-01,Shop 174,US,owner174@shop.example,shop-174.example.com
+2026-08-01 15:02:21 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-01,Shop 174,US,owner174@shop.example,shop-174.example.com
+2026-08-01 15:56:18 UTC,Subscription charge activated,Standard plan,2026-08-01,Shop 131,US,owner131@shop.example,shop-131.example.com
+2026-08-01 15:57:16 UTC,Subscription charge canceled,pro plan - Yearly,2026-08-01,Shop 131,US,owner131@shop.example,shop-131.example.com
+2026-08-01 18:52:43 UTC,Installed,,2026-08-01,Shop 250,US,owner250@shop.example,shop-250.example.com
+2026-08-01 18:56:42 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-01,Shop 250,US,owner250@shop.example,shop-250.example.com
+2026-08-01 20:04:01 UTC,Subscription charge activated,pro plan - Yearly,2026-08-01,Shop 131,US,owner131@shop.example,shop-131.example.com
+2026-08-01 20:05:59 UTC,Subscription charge canceled,Standard plan,2026-08-01,Shop 131,US,owner131@shop.example,shop-131.example.com
+2026-08-02 07:09:08 UTC,Subscription charge activated,pro plan - Yearly,2026-08-02,Shop 134,US,owner134@shop.example,shop-134.example.com
+2026-08-02 07:10:36 UTC,Subscription charge canceled,pro plan,2026-08-02,Shop 134,US,owner134@shop.example,shop-134.example.com
+2026-08-02 10:20:29 UTC,Installed,,2026-08-02,Shop 19,US,owner19@shop.example,shop-19.example.com
+2026-08-02 10:36:56 UTC,Subscription charge activated,pro plan,2026-08-02,Shop 19,US,owner19@shop.example,shop-19.example.com
+2026-08-03 01:36:49 UTC,Subscription charge frozen,Standard plan - Yearly,2026-08-03,Shop 250,US,owner250@shop.example,shop-250.example.com
+2026-08-03 03:21:30 UTC,Installed,,2026-08-03,Shop 60,US,owner60@shop.example,shop-60.example.com
+2026-08-03 06:44:01 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-03,Shop 19,US,owner19@shop.example,shop-19.example.com
+2026-08-03 06:45:23 UTC,Subscription charge canceled,pro plan,2026-08-03,Shop 19,US,owner19@shop.example,shop-19.example.com
+2026-08-03 08:24:44 UTC,Installed,,2026-08-03,Shop 228,US,owner228@shop.example,shop-228.example.com
+2026-08-03 14:19:25 UTC,Installed,,2026-08-03,Shop 181,US,owner181@shop.example,shop-181.example.com
+2026-08-03 18:34:57 UTC,Installed,,2026-08-03,Shop 146,US,owner146@shop.example,shop-146.example.com
+2026-08-03 19:18:41 UTC,Store closed,,2026-08-03,Shop 146,US,owner146@shop.example,shop-146.example.com
+2026-08-03 20:37:01 UTC,Installed,,2026-08-03,Shop 88,US,owner88@shop.example,shop-88.example.com
+2026-08-03 21:07:58 UTC,Uninstalled,,2026-08-03,Shop 88,US,owner88@shop.example,shop-88.example.com
+2026-08-03 21:34:28 UTC,Installed,,2026-08-03,Shop 213,US,owner213@shop.example,shop-213.example.com
+2026-08-03 21:50:03 UTC,Installed,,2026-08-03,Shop 153,US,owner153@shop.example,shop-153.example.com
+2026-08-03 22:06:02 UTC,Subscription charge activated,Free,2026-08-03,Shop 153,US,owner153@shop.example,shop-153.example.com
+2026-08-03 22:23:31 UTC,Subscription charge activated,Standard plan,2026-08-03,Shop 213,US,owner213@shop.example,shop-213.example.com
+2026-08-04 00:38:25 UTC,Installed,,2026-08-04,Shop 172,US,owner172@shop.example,shop-172.example.com
+2026-08-04 01:18:59 UTC,Subscription charge activated,pro plan - Yearly,2026-08-04,Shop 14,US,owner14@shop.example,shop-14.example.com
+2026-08-04 01:19:02 UTC,Subscription charge canceled,pro plan,2026-08-04,Shop 14,US,owner14@shop.example,shop-14.example.com
+2026-08-04 07:40:03 UTC,Subscription charge unfrozen,Standard plan - Yearly,2026-08-04,Shop 250,US,owner250@shop.example,shop-250.example.com
+2026-08-04 09:46:04 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-04,Shop 14,US,owner14@shop.example,shop-14.example.com
+2026-08-04 09:47:16 UTC,Subscription charge canceled,pro plan - Yearly,2026-08-04,Shop 14,US,owner14@shop.example,shop-14.example.com
+2026-08-05 02:18:48 UTC,Subscription charge frozen,Free,2026-08-05,Shop 153,US,owner153@shop.example,shop-153.example.com
+2026-08-05 03:24:46 UTC,Subscription charge canceled,Standard plan,2026-08-05,Shop 213,US,owner213@shop.example,shop-213.example.com
+2026-08-05 03:26:35 UTC,Uninstalled,,2026-08-05,Shop 213,US,owner213@shop.example,shop-213.example.com
+2026-08-05 05:18:13 UTC,Installed,,2026-08-05,Shop 128,US,owner128@shop.example,shop-128.example.com
+2026-08-05 05:44:16 UTC,Subscription charge activated,Free,2026-08-05,Shop 128,US,owner128@shop.example,shop-128.example.com
+2026-08-05 08:58:10 UTC,Installed,,2026-08-05,Shop 162,US,owner162@shop.example,shop-162.example.com
+2026-08-05 09:34:33 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-05,Shop 162,US,owner162@shop.example,shop-162.example.com
+2026-08-05 10:45:24 UTC,Installed,,2026-08-05,Shop 216,US,owner216@shop.example,shop-216.example.com
+2026-08-05 11:16:39 UTC,Uninstalled,,2026-08-05,Shop 216,US,owner216@shop.example,shop-216.example.com
+2026-08-05 18:00:51 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-05,Shop 162,US,owner162@shop.example,shop-162.example.com
+2026-08-05 18:02:16 UTC,Uninstalled,,2026-08-05,Shop 162,US,owner162@shop.example,shop-162.example.com
+2026-08-05 19:01:38 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-05,Shop 257,US,owner257@shop.example,shop-257.example.com
+2026-08-05 19:03:31 UTC,Uninstalled,,2026-08-05,Shop 257,US,owner257@shop.example,shop-257.example.com
+2026-08-05 22:08:18 UTC,Subscription charge activated,Standard plan,2026-08-05,Shop 36,US,owner36@shop.example,shop-36.example.com
+2026-08-05 22:09:35 UTC,Subscription charge canceled,pro plan,2026-08-05,Shop 36,US,owner36@shop.example,shop-36.example.com
+2026-08-06 01:41:25 UTC,Installed,,2026-08-06,Shop 150,US,owner150@shop.example,shop-150.example.com
+2026-08-06 02:32:49 UTC,Subscription charge activated,pro plan,2026-08-06,Shop 242,US,owner242@shop.example,shop-242.example.com
+2026-08-06 02:33:12 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-06,Shop 242,US,owner242@shop.example,shop-242.example.com
+2026-08-06 03:32:13 UTC,Subscription charge canceled,Standard plan,2026-08-06,Shop 0,US,qa0@magestore.example,shop-0.example.com
+2026-08-06 03:34:38 UTC,Uninstalled,,2026-08-06,Shop 0,US,qa0@magestore.example,shop-0.example.com
+2026-08-06 06:41:13 UTC,Installed,,2026-08-06,Shop 155,US,owner155@shop.example,shop-155.example.com
+2026-08-06 06:52:31 UTC,Subscription charge unfrozen,Free,2026-08-06,Shop 153,US,owner153@shop.example,shop-153.example.com
+2026-08-06 15:01:43 UTC,Store closed,,2026-08-06,Shop 128,US,owner128@shop.example,shop-128.example.com
+2026-08-06 16:25:27 UTC,Installed,,2026-08-06,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-06 16:47:27 UTC,Subscription charge activated,Free,2026-08-06,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-07 01:47:09 UTC,Installed,,2026-08-07,Shop 247,US,owner247@shop.example,shop-247.example.com
+2026-08-07 02:24:33 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-07,Shop 247,US,owner247@shop.example,shop-247.example.com
+2026-08-07 03:53:40 UTC,Store closed,,2026-08-07,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-07 05:49:12 UTC,Installed,,2026-08-07,Shop 240,US,owner240@shop.example,shop-240.example.com
+2026-08-07 06:14:59 UTC,Subscription charge frozen,Standard plan - Yearly,2026-08-07,Shop 247,US,owner247@shop.example,shop-247.example.com
+2026-08-07 06:38:11 UTC,Subscription charge activated,Free,2026-08-07,Shop 240,US,owner240@shop.example,shop-240.example.com
+2026-08-07 08:13:41 UTC,Subscription charge canceled,Free,2026-08-07,Shop 128,US,owner128@shop.example,shop-128.example.com
+2026-08-07 08:15:14 UTC,Uninstalled,,2026-08-07,Shop 128,US,owner128@shop.example,shop-128.example.com
+2026-08-07 12:24:33 UTC,Store closed,,2026-08-07,Shop 247,US,owner247@shop.example,shop-247.example.com
+2026-08-07 15:05:34 UTC,Installed,,2026-08-07,Shop 33,US,owner33@shop.example,shop-33.example.com
+2026-08-07 17:33:21 UTC,Installed,,2026-08-07,Shop 253,US,qa253@magestore.example,shop-253.example.com
+2026-08-07 17:40:10 UTC,Store closed,,2026-08-07,Shop 253,US,qa253@magestore.example,shop-253.example.com
+2026-08-07 22:10:07 UTC,Subscription charge canceled,Free,2026-08-07,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-07 22:12:42 UTC,Uninstalled,,2026-08-07,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-07 23:49:05 UTC,Store re-opened,,2026-08-07,Shop 247,US,owner247@shop.example,shop-247.example.com
+2026-08-08 00:02:22 UTC,Subscription charge canceled,Free,2026-08-08,Shop 240,US,owner240@shop.example,shop-240.example.com
+2026-08-08 00:04:05 UTC,Uninstalled,,2026-08-08,Shop 240,US,owner240@shop.example,shop-240.example.com
+2026-08-08 08:24:58 UTC,Installed,,2026-08-08,Shop 144,US,owner144@shop.example,shop-144.example.com
+2026-08-08 08:44:07 UTC,Subscription charge activated,pro plan - Yearly,2026-08-08,Shop 144,US,owner144@shop.example,shop-144.example.com
+2026-08-08 16:10:06 UTC,Installed,,2026-08-08,Shop 24,US,owner24@shop.example,shop-24.example.com
+2026-08-08 16:17:34 UTC,Store closed,,2026-08-08,Shop 24,US,owner24@shop.example,shop-24.example.com
+2026-08-08 20:11:51 UTC,Installed,,2026-08-08,Shop 25,US,owner25@shop.example,shop-25.example.com
+2026-08-08 20:55:18 UTC,Uninstalled,,2026-08-08,Shop 25,US,owner25@shop.example,shop-25.example.com
+2026-08-08 22:30:44 UTC,Store re-opened,,2026-08-08,Shop 253,US,qa253@magestore.example,shop-253.example.com
+2026-08-09 01:01:49 UTC,Installed,,2026-08-09,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-09 03:59:14 UTC,Uninstalled,,2026-08-09,Shop 190,US,owner190@shop.example,shop-190.example.com
+2026-08-09 04:08:34 UTC,Installed,,2026-08-09,Shop 123,US,owner123@shop.example,shop-123.example.com
+2026-08-09 04:41:13 UTC,Store closed,,2026-08-09,Shop 123,US,owner123@shop.example,shop-123.example.com
+2026-08-09 07:11:45 UTC,Uninstalled,,2026-08-09,Shop 247,US,owner247@shop.example,shop-247.example.com
+2026-08-09 08:48:57 UTC,Store closed,,2026-08-09,Shop 53,US,owner53@shop.example,shop-53.example.com
+2026-08-09 10:17:42 UTC,Installed,,2026-08-09,Shop 25,US,owner25@shop.example,shop-25.example.com
+2026-08-09 17:14:27 UTC,Store closed,,2026-08-09,Shop 253,US,qa253@magestore.example,shop-253.example.com
+2026-08-10 00:47:26 UTC,Subscription charge activated,Free,2026-08-10,Shop 231,US,owner231@shop.example,shop-231.example.com
+2026-08-10 01:03:30 UTC,Store re-opened,,2026-08-10,Shop 53,US,owner53@shop.example,shop-53.example.com
+2026-08-10 11:09:25 UTC,Uninstalled,,2026-08-10,Shop 59,US,owner59@shop.example,shop-59.example.com
+2026-08-10 13:22:59 UTC,Installed,,2026-08-10,Shop 244,US,owner244@shop.example,shop-244.example.com
+2026-08-10 14:32:13 UTC,Installed,,2026-08-10,Shop 135,US,owner135@shop.example,shop-135.example.com
+2026-08-10 14:48:05 UTC,Store closed,,2026-08-10,Shop 135,US,owner135@shop.example,shop-135.example.com
+2026-08-10 16:08:15 UTC,Installed,,2026-08-10,Shop 9,US,owner9@shop.example,shop-9.example.com
+2026-08-10 16:15:40 UTC,Installed,,2026-08-10,Shop 132,US,owner132@shop.example,shop-132.example.com
+2026-08-10 17:00:15 UTC,Uninstalled,,2026-08-10,Shop 132,US,owner132@shop.example,shop-132.example.com
+2026-08-10 17:03:13 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-10,Shop 9,US,owner9@shop.example,shop-9.example.com
+2026-08-11 06:59:08 UTC,Installed,,2026-08-11,Shop 59,US,owner59@shop.example,shop-59.example.com
+2026-08-11 13:02:04 UTC,Store closed,,2026-08-11,Shop 103,US,owner103@shop.example,shop-103.example.com
+2026-08-12 01:18:45 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-12,Shop 9,US,owner9@shop.example,shop-9.example.com
+2026-08-12 01:20:48 UTC,Uninstalled,,2026-08-12,Shop 9,US,owner9@shop.example,shop-9.example.com
+2026-08-12 02:28:23 UTC,Installed,,2026-08-12,Shop 9,US,owner9@shop.example,shop-9.example.com
+2026-08-12 08:23:01 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-12,Shop 9,US,owner9@shop.example,shop-9.example.com
+2026-08-12 12:02:08 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-12,Shop 175,US,owner175@shop.example,shop-175.example.com
+2026-08-12 12:03:17 UTC,Subscription charge canceled,pro plan,2026-08-12,Shop 175,US,owner175@shop.example,shop-175.example.com
+2026-08-12 14:36:31 UTC,Installed,,2026-08-12,Shop 13,US,owner13@shop.example,shop-13.example.com
+2026-08-12 15:11:21 UTC,Store closed,,2026-08-12,Shop 13,US,owner13@shop.example,shop-13.example.com
+2026-08-12 16:20:12 UTC,Installed,,2026-08-12,Shop 234,US,owner234@shop.example,shop-234.example.com
+2026-08-12 21:47:09 UTC,Store re-opened,,2026-08-12,Shop 103,US,owner103@shop.example,shop-103.example.com
+2026-08-13 00:02:28 UTC,Subscription charge activated,pro plan - Yearly,2026-08-13,Shop 70,US,owner70@shop.example,shop-70.example.com
+2026-08-13 00:03:58 UTC,Subscription charge canceled,pro plan,2026-08-13,Shop 70,US,owner70@shop.example,shop-70.example.com
+2026-08-13 00:04:26 UTC,Store re-opened,,2026-08-13,Shop 13,US,owner13@shop.example,shop-13.example.com
+2026-08-13 04:25:59 UTC,Installed,,2026-08-13,Shop 41,US,owner41@shop.example,shop-41.example.com
+2026-08-13 04:45:20 UTC,Subscription charge activated,Standard plan,2026-08-13,Shop 41,US,owner41@shop.example,shop-41.example.com
+2026-08-13 09:36:30 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-13,Shop 70,US,owner70@shop.example,shop-70.example.com
+2026-08-13 09:37:51 UTC,Subscription charge canceled,pro plan - Yearly,2026-08-13,Shop 70,US,owner70@shop.example,shop-70.example.com
+2026-08-13 09:56:32 UTC,Installed,,2026-08-13,Shop 78,US,owner78@shop.example,shop-78.example.com
+2026-08-13 10:37:43 UTC,Installed,,2026-08-13,Shop 3,US,owner3@shop.example,shop-3.example.com
+2026-08-13 10:41:17 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-13,Shop 78,US,owner78@shop.example,shop-78.example.com
+2026-08-13 11:15:11 UTC,Subscription charge activated,pro plan - Yearly,2026-08-13,Shop 3,US,owner3@shop.example,shop-3.example.com
+2026-08-13 13:36:56 UTC,Installed,,2026-08-13,Shop 239,US,owner239@shop.example,shop-239.example.com
+2026-08-13 14:13:52 UTC,Store closed,,2026-08-13,Shop 239,US,owner239@shop.example,shop-239.example.com
+2026-08-13 14:50:03 UTC,Installed,,2026-08-13,Shop 54,US,owner54@shop.example,shop-54.example.com
+2026-08-13 18:44:11 UTC,Installed,,2026-08-13,Shop 62,US,owner62@shop.example,shop-62.example.com
+2026-08-13 20:06:50 UTC,Uninstalled,,2026-08-13,Shop 204,US,owner204@shop.example,shop-204.example.com
+2026-08-13 22:24:35 UTC,Uninstalled,,2026-08-13,Shop 13,US,owner13@shop.example,shop-13.example.com
+2026-08-14 04:28:56 UTC,Installed,,2026-08-14,Shop 204,US,owner204@shop.example,shop-204.example.com
+2026-08-14 04:53:33 UTC,Installed,,2026-08-14,Shop 158,US,owner158@shop.example,shop-158.example.com
+2026-08-14 05:07:50 UTC,Uninstalled,,2026-08-14,Shop 158,US,owner158@shop.example,shop-158.example.com
+2026-08-14 15:15:02 UTC,Store re-opened,,2026-08-14,Shop 239,US,owner239@shop.example,shop-239.example.com
+2026-08-14 18:27:54 UTC,Installed,,2026-08-14,Shop 71,US,owner71@shop.example,shop-71.example.com
+2026-08-14 22:57:28 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-14,Shop 256,US,owner256@shop.example,shop-256.example.com
+2026-08-14 22:58:19 UTC,Subscription charge canceled,Standard plan,2026-08-14,Shop 256,US,owner256@shop.example,shop-256.example.com
+2026-08-14 23:56:25 UTC,Installed,,2026-08-14,Shop 220,US,owner220@shop.example,shop-220.example.com
+2026-08-15 00:18:20 UTC,Uninstalled,,2026-08-15,Shop 220,US,owner220@shop.example,shop-220.example.com
+2026-08-15 03:26:07 UTC,Installed,,2026-08-15,Shop 108,US,owner108@shop.example,shop-108.example.com
+2026-08-15 03:46:06 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-15,Shop 108,US,owner108@shop.example,shop-108.example.com
+2026-08-15 07:11:03 UTC,Installed,,2026-08-15,Shop 13,US,owner13@shop.example,shop-13.example.com
+2026-08-15 07:13:00 UTC,Installed,,2026-08-15,Shop 11,US,owner11@shop.example,shop-11.example.com
+2026-08-15 07:40:15 UTC,Store closed,,2026-08-15,Shop 11,US,owner11@shop.example,shop-11.example.com
+2026-08-15 09:59:51 UTC,Installed,,2026-08-15,Shop 1,US,owner1@shop.example,shop-1.example.com
+2026-08-15 10:48:28 UTC,Store closed,,2026-08-15,Shop 1,US,owner1@shop.example,shop-1.example.com
+2026-08-15 12:53:39 UTC,Store closed,,2026-08-15,Shop 11,US,owner11@shop.example,shop-11.example.com
+2026-08-15 22:16:22 UTC,Subscription charge activated,pro plan - Yearly,2026-08-15,Shop 256,US,owner256@shop.example,shop-256.example.com
+2026-08-15 22:17:12 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-15,Shop 256,US,owner256@shop.example,shop-256.example.com
+2026-08-16 03:59:02 UTC,Store re-opened,,2026-08-16,Shop 1,US,owner1@shop.example,shop-1.example.com
+2026-08-16 10:21:21 UTC,Uninstalled,,2026-08-16,Shop 11,US,owner11@shop.example,shop-11.example.com
+2026-08-16 10:25:45 UTC,Installed,,2026-08-16,Shop 27,US,owner27@shop.example,shop-27.example.com
+2026-08-16 10:43:48 UTC,Uninstalled,,2026-08-16,Shop 27,US,owner27@shop.example,shop-27.example.com
+2026-08-16 14:44:41 UTC,Installed,,2026-08-16,Shop 120,US,owner120@shop.example,shop-120.example.com
+2026-08-16 15:06:07 UTC,Store closed,,2026-08-16,Shop 120,US,owner120@shop.example,shop-120.example.com
+2026-08-16 19:53:46 UTC,Installed,,2026-08-16,Shop 93,US,owner93@shop.example,shop-93.example.com
+2026-08-16 20:47:58 UTC,Uninstalled,,2026-08-16,Shop 93,US,owner93@shop.example,shop-93.example.com
+2026-08-16 22:29:01 UTC,Subscription charge canceled,Free,2026-08-16,Shop 52,US,owner52@shop.example,shop-52.example.com
+2026-08-16 22:31:09 UTC,Uninstalled,,2026-08-16,Shop 52,US,owner52@shop.example,shop-52.example.com
+2026-08-17 03:04:28 UTC,Installed,,2026-08-17,Shop 11,US,owner11@shop.example,shop-11.example.com
+2026-08-17 03:41:08 UTC,Installed,,2026-08-17,Shop 49,US,owner49@shop.example,shop-49.example.com
+2026-08-17 04:04:33 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-17,Shop 49,US,owner49@shop.example,shop-49.example.com
+2026-08-17 05:33:06 UTC,Store re-opened,,2026-08-17,Shop 120,US,owner120@shop.example,shop-120.example.com
+2026-08-17 06:13:50 UTC,Installed,,2026-08-17,Shop 96,US,owner96@shop.example,shop-96.example.com
+2026-08-17 06:21:58 UTC,Store closed,,2026-08-17,Shop 96,US,owner96@shop.example,shop-96.example.com
+2026-08-17 09:45:29 UTC,Uninstalled,,2026-08-17,Shop 1,US,owner1@shop.example,shop-1.example.com
+2026-08-17 14:26:06 UTC,Store re-opened,,2026-08-17,Shop 96,US,owner96@shop.example,shop-96.example.com
+2026-08-17 23:32:40 UTC,Installed,,2026-08-17,Shop 138,US,qa138@magestore.example,shop-138.example.com
+2026-08-17 23:43:04 UTC,Subscription charge activated,pro plan - Yearly,2026-08-17,Shop 138,US,qa138@magestore.example,shop-138.example.com
+2026-08-17 23:48:49 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-17,Shop 49,US,owner49@shop.example,shop-49.example.com
+2026-08-17 23:50:45 UTC,Uninstalled,,2026-08-17,Shop 49,US,owner49@shop.example,shop-49.example.com
+2026-08-18 10:03:27 UTC,Uninstalled,,2026-08-18,Shop 120,US,owner120@shop.example,shop-120.example.com
+2026-08-18 10:07:41 UTC,Installed,,2026-08-18,Shop 8,US,owner8@shop.example,shop-8.example.com
+2026-08-18 10:09:54 UTC,Installed,,2026-08-18,Shop 120,US,owner120@shop.example,shop-120.example.com
+2026-08-18 10:13:17 UTC,Subscription charge activated,pro plan - Yearly,2026-08-18,Shop 8,US,owner8@shop.example,shop-8.example.com
+2026-08-18 11:04:01 UTC,Uninstalled,,2026-08-18,Shop 96,US,owner96@shop.example,shop-96.example.com
+2026-08-19 06:51:45 UTC,Installed,,2026-08-19,Shop 188,US,owner188@shop.example,shop-188.example.com
+2026-08-19 07:09:52 UTC,Subscription charge activated,pro plan - Yearly,2026-08-19,Shop 188,US,owner188@shop.example,shop-188.example.com
+2026-08-19 09:33:50 UTC,Installed,,2026-08-19,Shop 47,US,owner47@shop.example,shop-47.example.com
+2026-08-19 09:49:21 UTC,Subscription charge activated,Standard plan,2026-08-19,Shop 47,US,owner47@shop.example,shop-47.example.com
+2026-08-19 18:26:16 UTC,Subscription charge canceled,Standard plan,2026-08-19,Shop 47,US,owner47@shop.example,shop-47.example.com
+2026-08-19 18:28:05 UTC,Uninstalled,,2026-08-19,Shop 47,US,owner47@shop.example,shop-47.example.com
+2026-08-19 18:42:26 UTC,Subscription charge canceled,Free,2026-08-19,Shop 142,US,owner142@shop.example,shop-142.example.com
+2026-08-19 18:44:36 UTC,Uninstalled,,2026-08-19,Shop 142,US,owner142@shop.example,shop-142.example.com
+2026-08-19 19:05:18 UTC,Store closed,,2026-08-19,Shop 77,US,owner77@shop.example,shop-77.example.com
+2026-08-19 21:50:41 UTC,Subscription charge activated,Standard plan,2026-08-19,Shop 208,US,owner208@shop.example,shop-208.example.com
+2026-08-19 21:51:23 UTC,Subscription charge canceled,pro plan,2026-08-19,Shop 208,US,owner208@shop.example,shop-208.example.com
+2026-08-19 23:37:05 UTC,Subscription charge activated,pro plan,2026-08-19,Shop 188,US,owner188@shop.example,shop-188.example.com
+2026-08-19 23:38:23 UTC,Subscription charge canceled,pro plan - Yearly,2026-08-19,Shop 188,US,owner188@shop.example,shop-188.example.com
+2026-08-20 01:06:23 UTC,Store closed,,2026-08-20,Shop 255,US,owner255@shop.example,shop-255.example.com
+2026-08-20 02:50:05 UTC,Store re-opened,,2026-08-20,Shop 255,US,owner255@shop.example,shop-255.example.com
+2026-08-20 05:03:56 UTC,Installed,,2026-08-20,Shop 124,US,owner124@shop.example,shop-124.example.com
+2026-08-20 05:18:52 UTC,Store closed,,2026-08-20,Shop 124,US,owner124@shop.example,shop-124.example.com
+2026-08-20 06:12:45 UTC,Installed,,2026-08-20,Shop 47,US,owner47@shop.example,shop-47.example.com
+2026-08-20 10:13:32 UTC,Subscription charge activated,pro plan,2026-08-20,Shop 208,US,owner208@shop.example,shop-208.example.com
+2026-08-20 10:14:00 UTC,Subscription charge canceled,Standard plan,2026-08-20,Shop 208,US,owner208@shop.example,shop-208.example.com
+2026-08-20 10:53:29 UTC,Store closed,,2026-08-20,Shop 124,US,owner124@shop.example,shop-124.example.com
+2026-08-20 12:21:37 UTC,Installed,,2026-08-20,Shop 65,US,owner65@shop.example,shop-65.example.com
+2026-08-20 12:57:47 UTC,Subscription charge activated,pro plan,2026-08-20,Shop 65,US,owner65@shop.example,shop-65.example.com
+2026-08-20 15:23:52 UTC,Uninstalled,,2026-08-20,Shop 255,US,owner255@shop.example,shop-255.example.com
+2026-08-20 15:45:23 UTC,Uninstalled,,2026-08-20,Shop 124,US,owner124@shop.example,shop-124.example.com
+2026-08-20 15:52:51 UTC,Installed,,2026-08-20,Shop 189,US,owner189@shop.example,shop-189.example.com
+2026-08-20 16:12:40 UTC,Uninstalled,,2026-08-20,Shop 189,US,owner189@shop.example,shop-189.example.com
+2026-08-20 18:48:41 UTC,Store closed,,2026-08-20,Shop 16,US,owner16@shop.example,shop-16.example.com
+2026-08-20 19:13:26 UTC,Installed,,2026-08-20,Shop 178,US,owner178@shop.example,shop-178.example.com
+2026-08-20 19:19:11 UTC,Uninstalled,,2026-08-20,Shop 178,US,owner178@shop.example,shop-178.example.com
+2026-08-21 03:59:36 UTC,Installed,,2026-08-21,Shop 126,US,owner126@shop.example,shop-126.example.com
+2026-08-21 07:27:44 UTC,Installed,,2026-08-21,Shop 116,US,owner116@shop.example,shop-116.example.com
+2026-08-21 07:49:58 UTC,Store re-opened,,2026-08-21,Shop 16,US,owner16@shop.example,shop-16.example.com
+2026-08-21 09:27:37 UTC,Installed,,2026-08-21,Shop 189,US,owner189@shop.example,shop-189.example.com
+2026-08-21 10:29:02 UTC,Installed,,2026-08-21,Shop 61,US,owner61@shop.example,shop-61.example.com
+2026-08-21 12:08:59 UTC,Installed,,2026-08-21,Shop 241,US,owner241@shop.example,shop-241.example.com
+2026-08-21 14:59:57 UTC,Installed,,2026-08-21,Shop 124,US,owner124@shop.example,shop-124.example.com
+2026-08-21 16:05:15 UTC,Installed,,2026-08-21,Shop 147,US,owner147@shop.example,shop-147.example.com
+2026-08-21 16:52:17 UTC,Subscription charge activated,Free,2026-08-21,Shop 147,US,owner147@shop.example,shop-147.example.com
+2026-08-21 17:32:31 UTC,Installed,,2026-08-21,Shop 50,US,owner50@shop.example,shop-50.example.com
+2026-08-21 18:14:55 UTC,Subscription charge activated,pro plan,2026-08-21,Shop 50,US,owner50@shop.example,shop-50.example.com
+2026-08-21 20:31:08 UTC,Subscription charge canceled,pro plan,2026-08-21,Shop 65,US,owner65@shop.example,shop-65.example.com
+2026-08-21 20:33:44 UTC,Uninstalled,,2026-08-21,Shop 65,US,owner65@shop.example,shop-65.example.com
+2026-08-21 21:58:56 UTC,Installed,,2026-08-21,Shop 114,US,owner114@shop.example,shop-114.example.com
+2026-08-21 22:12:26 UTC,Store closed,,2026-08-21,Shop 114,US,owner114@shop.example,shop-114.example.com
+2026-08-22 19:37:12 UTC,Subscription charge canceled,Free,2026-08-22,Shop 147,US,owner147@shop.example,shop-147.example.com
+2026-08-22 19:39:05 UTC,Uninstalled,,2026-08-22,Shop 147,US,owner147@shop.example,shop-147.example.com
+2026-08-22 20:25:59 UTC,Uninstalled,,2026-08-22,Shop 114,US,owner114@shop.example,shop-114.example.com
+2026-08-23 16:30:20 UTC,Installed,,2026-08-23,Shop 194,US,owner194@shop.example,shop-194.example.com
+2026-08-23 17:11:16 UTC,Subscription charge activated,pro plan - Yearly,2026-08-23,Shop 194,US,owner194@shop.example,shop-194.example.com
+2026-08-24 03:13:44 UTC,Subscription charge activated,Standard plan,2026-08-24,Shop 21,US,owner21@shop.example,shop-21.example.com
+2026-08-24 03:14:06 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-24,Shop 21,US,owner21@shop.example,shop-21.example.com
+2026-08-24 04:06:49 UTC,Subscription charge activated,pro plan,2026-08-24,Shop 21,US,owner21@shop.example,shop-21.example.com
+2026-08-24 04:07:02 UTC,Subscription charge canceled,Standard plan,2026-08-24,Shop 21,US,owner21@shop.example,shop-21.example.com
+2026-08-24 04:58:37 UTC,Installed,,2026-08-24,Shop 237,US,owner237@shop.example,shop-237.example.com
+2026-08-24 05:11:10 UTC,Installed,,2026-08-24,Shop 127,US,owner127@shop.example,shop-127.example.com
+2026-08-24 05:15:58 UTC,Store closed,,2026-08-24,Shop 127,US,owner127@shop.example,shop-127.example.com
+2026-08-24 05:45:21 UTC,Store closed,,2026-08-24,Shop 237,US,owner237@shop.example,shop-237.example.com
+2026-08-24 06:41:26 UTC,Store re-opened,,2026-08-24,Shop 237,US,owner237@shop.example,shop-237.example.com
+2026-08-24 07:01:52 UTC,Installed,,2026-08-24,Shop 69,US,qa69@magestore.example,shop-69.example.com
+2026-08-24 07:32:53 UTC,Uninstalled,,2026-08-24,Shop 69,US,qa69@magestore.example,shop-69.example.com
+2026-08-24 19:39:23 UTC,Installed,,2026-08-24,Shop 89,US,owner89@shop.example,shop-89.example.com
+2026-08-24 20:15:54 UTC,Subscription charge activated,pro plan,2026-08-24,Shop 89,US,owner89@shop.example,shop-89.example.com
+2026-08-25 05:47:50 UTC,Store re-opened,,2026-08-25,Shop 127,US,owner127@shop.example,shop-127.example.com
+2026-08-25 07:52:37 UTC,Installed,,2026-08-25,Shop 69,US,qa69@magestore.example,shop-69.example.com
+2026-08-25 12:02:56 UTC,Store closed,,2026-08-25,Shop 223,US,owner223@shop.example,shop-223.example.com
+2026-08-25 17:25:54 UTC,Subscription charge canceled,pro plan,2026-08-25,Shop 89,US,owner89@shop.example,shop-89.example.com
+2026-08-25 17:27:34 UTC,Uninstalled,,2026-08-25,Shop 89,US,owner89@shop.example,shop-89.example.com
+2026-08-25 22:34:20 UTC,Uninstalled,,2026-08-25,Shop 127,US,owner127@shop.example,shop-127.example.com
+2026-08-26 04:54:17 UTC,Installed,,2026-08-26,Shop 148,US,owner148@shop.example,shop-148.example.com
+2026-08-26 05:35:20 UTC,Store closed,,2026-08-26,Shop 148,US,owner148@shop.example,shop-148.example.com
+2026-08-26 05:36:21 UTC,Installed,,2026-08-26,Shop 163,US,owner163@shop.example,shop-163.example.com
+2026-08-26 18:15:01 UTC,Installed,,2026-08-26,Shop 80,US,owner80@shop.example,shop-80.example.com
+2026-08-26 18:20:40 UTC,Store closed,,2026-08-26,Shop 80,US,owner80@shop.example,shop-80.example.com
+2026-08-26 18:29:14 UTC,Store re-opened,,2026-08-26,Shop 148,US,owner148@shop.example,shop-148.example.com
+2026-08-26 18:39:34 UTC,Store re-opened,,2026-08-26,Shop 80,US,owner80@shop.example,shop-80.example.com
+2026-08-27 01:16:31 UTC,Uninstalled,,2026-08-27,Shop 148,US,owner148@shop.example,shop-148.example.com
+2026-08-27 03:29:24 UTC,Installed,,2026-08-27,Shop 205,US,owner205@shop.example,shop-205.example.com
+2026-08-27 03:54:41 UTC,Uninstalled,,2026-08-27,Shop 205,US,owner205@shop.example,shop-205.example.com
+2026-08-27 06:39:57 UTC,Installed,,2026-08-27,Shop 127,US,owner127@shop.example,shop-127.example.com
+2026-08-27 11:09:51 UTC,Installed,,2026-08-27,Shop 22,US,owner22@shop.example,shop-22.example.com
+2026-08-27 11:35:55 UTC,Store closed,,2026-08-27,Shop 22,US,owner22@shop.example,shop-22.example.com
+2026-08-27 14:39:58 UTC,Subscription charge canceled,pro plan - Yearly,2026-08-27,Shop 105,US,owner105@shop.example,shop-105.example.com
+2026-08-27 14:41:08 UTC,Uninstalled,,2026-08-27,Shop 105,US,owner105@shop.example,shop-105.example.com
+2026-08-27 19:07:42 UTC,Uninstalled,,2026-08-27,Shop 80,US,owner80@shop.example,shop-80.example.com
+2026-08-28 04:10:13 UTC,Installed,,2026-08-28,Shop 215,US,owner215@shop.example,shop-215.example.com
+2026-08-28 04:47:57 UTC,Store closed,,2026-08-28,Shop 215,US,owner215@shop.example,shop-215.example.com
+2026-08-28 05:32:13 UTC,Installed,,2026-08-28,Shop 197,US,owner197@shop.example,shop-197.example.com
+2026-08-28 05:33:20 UTC,Uninstalled,,2026-08-28,Shop 68,US,owner68@shop.example,shop-68.example.com
+2026-08-28 05:36:31 UTC,Uninstalled,,2026-08-28,Shop 167,US,owner167@shop.example,shop-167.example.com
+2026-08-28 05:48:44 UTC,Subscription charge activated,Standard plan,2026-08-28,Shop 197,US,owner197@shop.example,shop-197.example.com
+2026-08-28 08:47:59 UTC,Installed,,2026-08-28,Shop 113,US,owner113@shop.example,shop-113.example.com
+2026-08-28 09:24:59 UTC,Uninstalled,,2026-08-28,Shop 113,US,owner113@shop.example,shop-113.example.com
+2026-08-28 12:31:50 UTC,Subscription charge canceled,Standard plan,2026-08-28,Shop 197,US,owner197@shop.example,shop-197.example.com
+2026-08-28 12:33:15 UTC,Uninstalled,,2026-08-28,Shop 197,US,owner197@shop.example,shop-197.example.com
+2026-08-28 14:12:02 UTC,Installed,,2026-08-28,Shop 199,US,owner199@shop.example,shop-199.example.com
+2026-08-28 14:17:15 UTC,Installed,,2026-08-28,Shop 151,US,owner151@shop.example,shop-151.example.com
+2026-08-28 14:26:22 UTC,Store closed,,2026-08-28,Shop 199,US,owner199@shop.example,shop-199.example.com
+2026-08-28 14:38:46 UTC,Store re-opened,,2026-08-28,Shop 215,US,owner215@shop.example,shop-215.example.com
+2026-08-28 15:08:44 UTC,Uninstalled,,2026-08-28,Shop 151,US,owner151@shop.example,shop-151.example.com
+2026-08-28 15:32:38 UTC,Store re-opened,,2026-08-28,Shop 199,US,owner199@shop.example,shop-199.example.com
+2026-08-28 16:14:24 UTC,Uninstalled,,2026-08-28,Shop 199,US,owner199@shop.example,shop-199.example.com
+2026-08-28 17:20:03 UTC,Uninstalled,,2026-08-28,Shop 215,US,owner215@shop.example,shop-215.example.com
+2026-08-29 00:04:46 UTC,Installed,,2026-08-29,Shop 197,US,owner197@shop.example,shop-197.example.com
+2026-08-29 01:54:38 UTC,Installed,,2026-08-29,Shop 215,US,owner215@shop.example,shop-215.example.com
+2026-08-29 02:00:30 UTC,Installed,,2026-08-29,Shop 140,US,owner140@shop.example,shop-140.example.com
+2026-08-29 02:54:20 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-29,Shop 140,US,owner140@shop.example,shop-140.example.com
+2026-08-29 03:32:04 UTC,Uninstalled,,2026-08-29,Shop 202,US,owner202@shop.example,shop-202.example.com
+2026-08-29 04:15:39 UTC,Store closed,,2026-08-29,Shop 6,US,owner6@shop.example,shop-6.example.com
+2026-08-29 06:48:52 UTC,Installed,,2026-08-29,Shop 202,US,owner202@shop.example,shop-202.example.com
+2026-08-29 11:36:56 UTC,Installed,,2026-08-29,Shop 30,US,owner30@shop.example,shop-30.example.com
+2026-08-29 12:08:06 UTC,Store closed,,2026-08-29,Shop 30,US,owner30@shop.example,shop-30.example.com
+2026-08-29 12:46:13 UTC,Store re-opened,,2026-08-29,Shop 30,US,owner30@shop.example,shop-30.example.com
+2026-08-29 13:17:51 UTC,Installed,,2026-08-29,Shop 121,US,owner121@shop.example,shop-121.example.com
+2026-08-29 13:36:36 UTC,Subscription charge activated,Standard plan - Yearly,2026-08-29,Shop 121,US,owner121@shop.example,shop-121.example.com
+2026-08-29 21:35:36 UTC,Subscription charge frozen,Standard plan - Yearly,2026-08-29,Shop 121,US,owner121@shop.example,shop-121.example.com
+2026-08-30 00:22:46 UTC,Store re-opened,,2026-08-30,Shop 6,US,owner6@shop.example,shop-6.example.com
+2026-08-30 01:08:27 UTC,Installed,,2026-08-30,Shop 149,US,owner149@shop.example,shop-149.example.com
+2026-08-30 01:40:46 UTC,Subscription charge activated,Free,2026-08-30,Shop 149,US,owner149@shop.example,shop-149.example.com
+2026-08-30 03:17:13 UTC,Store closed,,2026-08-30,Shop 236,US,owner236@shop.example,shop-236.example.com
+2026-08-30 09:59:54 UTC,Uninstalled,,2026-08-30,Shop 236,US,owner236@shop.example,shop-236.example.com
+2026-08-30 11:50:55 UTC,Subscription charge unfrozen,Standard plan - Yearly,2026-08-30,Shop 121,US,owner121@shop.example,shop-121.example.com
+2026-08-30 13:42:13 UTC,Uninstalled,,2026-08-30,Shop 30,US,owner30@shop.example,shop-30.example.com
+2026-08-30 23:37:07 UTC,Installed,,2026-08-30,Shop 26,US,owner26@shop.example,shop-26.example.com
+2026-08-30 23:49:21 UTC,Uninstalled,,2026-08-30,Shop 26,US,owner26@shop.example,shop-26.example.com
+2026-08-31 05:14:59 UTC,Installed,,2026-08-31,Shop 192,US,owner192@shop.example,shop-192.example.com
+2026-08-31 05:26:23 UTC,Store closed,,2026-08-31,Shop 192,US,owner192@shop.example,shop-192.example.com
+2026-08-31 10:10:35 UTC,Subscription charge canceled,Free,2026-08-31,Shop 149,US,owner149@shop.example,shop-149.example.com
+2026-08-31 10:12:26 UTC,Uninstalled,,2026-08-31,Shop 149,US,owner149@shop.example,shop-149.example.com
+2026-08-31 11:34:29 UTC,Installed,,2026-08-31,Shop 34,US,owner34@shop.example,shop-34.example.com
+2026-08-31 11:36:33 UTC,Installed,,2026-08-31,Shop 72,US,owner72@shop.example,shop-72.example.com
+2026-08-31 16:38:18 UTC,Subscription charge canceled,Standard plan - Yearly,2026-08-31,Shop 121,US,owner121@shop.example,shop-121.example.com
+2026-08-31 16:40:25 UTC,Uninstalled,,2026-08-31,Shop 121,US,owner121@shop.example,shop-121.example.com
+2026-08-31 17:29:32 UTC,Installed,,2026-08-31,Shop 26,US,owner26@shop.example,shop-26.example.com
+2026-08-31 19:26:18 UTC,Store closed,,2026-08-31,Shop 207,US,qa207@magestore.example,shop-207.example.com
+2026-08-31 23:10:55 UTC,Installed,,2026-08-31,Shop 161,US,qa161@magestore.example,shop-161.example.com
+2026-08-31 23:51:03 UTC,Subscription charge activated,Standard plan,2026-08-31,Shop 161,US,qa161@magestore.example,shop-161.example.com
+2026-09-01 03:39:40 UTC,Store closed,,2026-09-01,Shop 179,US,owner179@shop.example,shop-179.example.com
+2026-09-01 06:16:16 UTC,Store re-opened,,2026-09-01,Shop 179,US,owner179@shop.example,shop-179.example.com
+2026-09-01 06:25:31 UTC,Subscription charge activated,pro plan - Yearly,2026-09-01,Shop 161,US,qa161@magestore.example,shop-161.example.com
+2026-09-01 06:26:25 UTC,Subscription charge canceled,Standard plan,2026-09-01,Shop 161,US,qa161@magestore.example,shop-161.example.com
+2026-09-01 06:38:37 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-01,Shop 185,US,owner185@shop.example,shop-185.example.com
+2026-09-01 06:40:40 UTC,Uninstalled,,2026-09-01,Shop 185,US,owner185@shop.example,shop-185.example.com
+2026-09-01 09:18:07 UTC,Installed,,2026-09-01,Shop 115,US,qa115@magestore.example,shop-115.example.com
+2026-09-01 10:03:24 UTC,Uninstalled,,2026-09-01,Shop 115,US,qa115@magestore.example,shop-115.example.com
+2026-09-01 15:25:40 UTC,Store closed,,2026-09-01,Shop 35,US,owner35@shop.example,shop-35.example.com
+2026-09-01 20:25:13 UTC,Installed,,2026-09-01,Shop 238,US,owner238@shop.example,shop-238.example.com
+2026-09-01 21:08:28 UTC,Store closed,,2026-09-01,Shop 238,US,owner238@shop.example,shop-238.example.com
+2026-09-02 00:23:32 UTC,Store closed,,2026-09-02,Shop 179,US,owner179@shop.example,shop-179.example.com
+2026-09-02 01:17:17 UTC,Installed,,2026-09-02,Shop 209,US,owner209@shop.example,shop-209.example.com
+2026-09-02 01:36:49 UTC,Store closed,,2026-09-02,Shop 209,US,owner209@shop.example,shop-209.example.com
+2026-09-02 02:27:24 UTC,Uninstalled,,2026-09-02,Shop 209,US,owner209@shop.example,shop-209.example.com
+2026-09-02 03:34:02 UTC,Installed,,2026-09-02,Shop 119,US,owner119@shop.example,shop-119.example.com
+2026-09-02 03:45:10 UTC,Subscription charge activated,Standard plan,2026-09-02,Shop 119,US,owner119@shop.example,shop-119.example.com
+2026-09-02 07:53:06 UTC,Installed,,2026-09-02,Shop 79,US,owner79@shop.example,shop-79.example.com
+2026-09-02 08:34:50 UTC,Store closed,,2026-09-02,Shop 79,US,owner79@shop.example,shop-79.example.com
+2026-09-02 18:33:54 UTC,Store re-opened,,2026-09-02,Shop 238,US,owner238@shop.example,shop-238.example.com
+2026-09-02 18:45:12 UTC,Installed,,2026-09-02,Shop 171,US,owner171@shop.example,shop-171.example.com
+2026-09-02 19:26:53 UTC,Uninstalled,,2026-09-02,Shop 171,US,owner171@shop.example,shop-171.example.com
+2026-09-02 20:29:40 UTC,Store re-opened,,2026-09-02,Shop 79,US,owner79@shop.example,shop-79.example.com
+2026-09-02 22:01:57 UTC,Installed,,2026-09-02,Shop 90,US,owner90@shop.example,shop-90.example.com
+2026-09-02 22:19:27 UTC,Uninstalled,,2026-09-02,Shop 90,US,owner90@shop.example,shop-90.example.com
+2026-09-03 00:25:10 UTC,Installed,,2026-09-03,Shop 92,US,qa92@magestore.example,shop-92.example.com
+2026-09-03 02:14:12 UTC,Store re-opened,,2026-09-03,Shop 179,US,owner179@shop.example,shop-179.example.com
+2026-09-03 03:43:10 UTC,Installed,,2026-09-03,Shop 4,US,owner4@shop.example,shop-4.example.com
+2026-09-03 04:34:25 UTC,Subscription charge activated,pro plan,2026-09-03,Shop 4,US,owner4@shop.example,shop-4.example.com
+2026-09-03 06:37:16 UTC,Installed,,2026-09-03,Shop 222,US,owner222@shop.example,shop-222.example.com
+2026-09-03 07:23:55 UTC,Subscription charge activated,pro plan - Yearly,2026-09-03,Shop 222,US,owner222@shop.example,shop-222.example.com
+2026-09-03 08:50:04 UTC,Installed,,2026-09-03,Shop 7,US,owner7@shop.example,shop-7.example.com
+2026-09-03 10:06:33 UTC,Uninstalled,,2026-09-03,Shop 179,US,owner179@shop.example,shop-179.example.com
+2026-09-03 18:34:01 UTC,Installed,,2026-09-03,Shop 171,US,owner171@shop.example,shop-171.example.com
+2026-09-03 19:24:08 UTC,Installed,,2026-09-03,Shop 235,US,owner235@shop.example,shop-235.example.com
+2026-09-03 19:40:19 UTC,Uninstalled,,2026-09-03,Shop 136,US,owner136@shop.example,shop-136.example.com
+2026-09-03 20:10:37 UTC,Subscription charge activated,Free,2026-09-03,Shop 235,US,owner235@shop.example,shop-235.example.com
+2026-09-03 21:52:40 UTC,Installed,,2026-09-03,Shop 225,US,owner225@shop.example,shop-225.example.com
+2026-09-03 22:37:30 UTC,Subscription charge activated,pro plan - Yearly,2026-09-03,Shop 225,US,owner225@shop.example,shop-225.example.com
+2026-09-03 23:20:51 UTC,Subscription charge activated,pro plan,2026-09-03,Shop 222,US,owner222@shop.example,shop-222.example.com
+2026-09-03 23:21:37 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-03,Shop 222,US,owner222@shop.example,shop-222.example.com
+2026-09-04 01:37:49 UTC,Subscription charge frozen,Free,2026-09-04,Shop 235,US,owner235@shop.example,shop-235.example.com
+2026-09-04 05:01:33 UTC,Store closed,,2026-09-04,Shop 4,US,owner4@shop.example,shop-4.example.com
+2026-09-04 06:55:57 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-04,Shop 225,US,owner225@shop.example,shop-225.example.com
+2026-09-04 06:57:35 UTC,Uninstalled,,2026-09-04,Shop 225,US,owner225@shop.example,shop-225.example.com
+2026-09-04 09:46:21 UTC,Installed,,2026-09-04,Shop 43,US,owner43@shop.example,shop-43.example.com
+2026-09-04 10:06:44 UTC,Store closed,,2026-09-04,Shop 43,US,owner43@shop.example,shop-43.example.com
+2026-09-04 12:03:41 UTC,Installed,,2026-09-04,Shop 249,US,owner249@shop.example,shop-249.example.com
+2026-09-04 12:26:31 UTC,Uninstalled,,2026-09-04,Shop 249,US,owner249@shop.example,shop-249.example.com
+2026-09-04 13:35:59 UTC,Store re-opened,,2026-09-04,Shop 4,US,owner4@shop.example,shop-4.example.com
+2026-09-04 14:09:10 UTC,Installed,,2026-09-04,Shop 2,US,owner2@shop.example,shop-2.example.com
+2026-09-04 14:47:01 UTC,Uninstalled,,2026-09-04,Shop 2,US,owner2@shop.example,shop-2.example.com
+2026-09-05 04:13:05 UTC,Installed,,2026-09-05,Shop 193,US,owner193@shop.example,shop-193.example.com
+2026-09-05 04:21:44 UTC,Store closed,,2026-09-05,Shop 193,US,owner193@shop.example,shop-193.example.com
+2026-09-05 05:42:25 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-05,Shop 169,US,owner169@shop.example,shop-169.example.com
+2026-09-05 05:44:30 UTC,Uninstalled,,2026-09-05,Shop 169,US,owner169@shop.example,shop-169.example.com
+2026-09-05 06:38:53 UTC,Store closed,,2026-09-05,Shop 4,US,owner4@shop.example,shop-4.example.com
+2026-09-05 11:56:12 UTC,Installed,,2026-09-05,Shop 31,US,owner31@shop.example,shop-31.example.com
+2026-09-05 14:40:25 UTC,Installed,,2026-09-05,Shop 74,US,owner74@shop.example,shop-74.example.com
+2026-09-05 15:08:30 UTC,Subscription charge activated,pro plan,2026-09-05,Shop 74,US,owner74@shop.example,shop-74.example.com
+2026-09-05 20:08:24 UTC,Installed,,2026-09-05,Shop 227,US,owner227@shop.example,shop-227.example.com
+2026-09-05 20:37:19 UTC,Store closed,,2026-09-05,Shop 227,US,owner227@shop.example,shop-227.example.com
+2026-09-06 00:17:52 UTC,Store re-opened,,2026-09-06,Shop 227,US,owner227@shop.example,shop-227.example.com
+2026-09-06 05:07:51 UTC,Installed,,2026-09-06,Shop 243,US,owner243@shop.example,shop-243.example.com
+2026-09-06 05:21:13 UTC,Uninstalled,,2026-09-06,Shop 243,US,owner243@shop.example,shop-243.example.com
+2026-09-06 05:47:38 UTC,Installed,,2026-09-06,Shop 251,US,owner251@shop.example,shop-251.example.com
+2026-09-06 06:16:33 UTC,Store closed,,2026-09-06,Shop 251,US,owner251@shop.example,shop-251.example.com
+2026-09-06 09:51:56 UTC,Store re-opened,,2026-09-06,Shop 4,US,owner4@shop.example,shop-4.example.com
+2026-09-06 11:37:07 UTC,Installed,,2026-09-06,Shop 95,US,owner95@shop.example,shop-95.example.com
+2026-09-06 11:40:53 UTC,Subscription charge activated,Free,2026-09-06,Shop 95,US,owner95@shop.example,shop-95.example.com
+2026-09-06 18:57:18 UTC,Uninstalled,,2026-09-06,Shop 251,US,owner251@shop.example,shop-251.example.com
+2026-09-06 23:59:15 UTC,Subscription charge frozen,pro plan,2026-09-06,Shop 74,US,owner74@shop.example,shop-74.example.com
+2026-09-07 01:37:51 UTC,Store closed,,2026-09-07,Shop 227,US,owner227@shop.example,shop-227.example.com
+2026-09-07 03:23:37 UTC,Installed,,2026-09-07,Shop 251,US,owner251@shop.example,shop-251.example.com
+2026-09-07 07:40:33 UTC,Subscription charge unfrozen,pro plan,2026-09-07,Shop 74,US,owner74@shop.example,shop-74.example.com
+2026-09-07 13:31:02 UTC,Installed,,2026-09-07,Shop 64,US,owner64@shop.example,shop-64.example.com
+2026-09-07 14:03:44 UTC,Uninstalled,,2026-09-07,Shop 64,US,owner64@shop.example,shop-64.example.com
+2026-09-07 18:31:58 UTC,Installed,,2026-09-07,Shop 195,US,owner195@shop.example,shop-195.example.com
+2026-09-07 19:24:47 UTC,Store closed,,2026-09-07,Shop 195,US,owner195@shop.example,shop-195.example.com
+2026-09-07 23:58:16 UTC,Installed,,2026-09-07,Shop 165,US,owner165@shop.example,shop-165.example.com
+2026-09-08 02:42:03 UTC,Uninstalled,,2026-09-08,Shop 195,US,owner195@shop.example,shop-195.example.com
+2026-09-08 03:14:18 UTC,Installed,,2026-09-08,Shop 23,US,qa23@magestore.example,shop-23.example.com
+2026-09-08 03:42:38 UTC,Uninstalled,,2026-09-08,Shop 23,US,qa23@magestore.example,shop-23.example.com
+2026-09-08 06:30:44 UTC,Store closed,,2026-09-08,Shop 122,US,owner122@shop.example,shop-122.example.com
+2026-09-08 08:06:28 UTC,Installed,,2026-09-08,Shop 176,US,owner176@shop.example,shop-176.example.com
+2026-09-08 08:18:44 UTC,Subscription charge activated,Standard plan,2026-09-08,Shop 176,US,owner176@shop.example,shop-176.example.com
+2026-09-08 12:42:49 UTC,Installed,,2026-09-08,Shop 203,US,owner203@shop.example,shop-203.example.com
+2026-09-08 12:46:13 UTC,Subscription charge activated,Standard plan - Yearly,2026-09-08,Shop 203,US,owner203@shop.example,shop-203.example.com
+2026-09-08 15:09:58 UTC,Installed,,2026-09-08,Shop 64,US,owner64@shop.example,shop-64.example.com
+2026-09-08 17:03:34 UTC,Installed,,2026-09-08,Shop 195,US,owner195@shop.example,shop-195.example.com
+2026-09-08 17:32:26 UTC,Uninstalled,,2026-09-08,Shop 122,US,owner122@shop.example,shop-122.example.com
+2026-09-08 20:45:52 UTC,Installed,,2026-09-08,Shop 177,US,owner177@shop.example,shop-177.example.com
+2026-09-08 21:19:43 UTC,Store closed,,2026-09-08,Shop 177,US,owner177@shop.example,shop-177.example.com
+2026-09-09 02:30:45 UTC,Store closed,,2026-09-09,Shop 176,US,owner176@shop.example,shop-176.example.com
+2026-09-09 05:13:25 UTC,Installed,,2026-09-09,Shop 173,US,owner173@shop.example,shop-173.example.com
+2026-09-09 05:33:00 UTC,Subscription charge activated,pro plan,2026-09-09,Shop 173,US,owner173@shop.example,shop-173.example.com
+2026-09-09 08:30:40 UTC,Subscription charge canceled,Standard plan - Yearly,2026-09-09,Shop 203,US,owner203@shop.example,shop-203.example.com
+2026-09-09 08:32:53 UTC,Uninstalled,,2026-09-09,Shop 203,US,owner203@shop.example,shop-203.example.com
+2026-09-09 11:30:03 UTC,Installed,,2026-09-09,Shop 17,US,owner17@shop.example,shop-17.example.com
+2026-09-09 11:49:32 UTC,Store closed,,2026-09-09,Shop 191,US,owner191@shop.example,shop-191.example.com
+2026-09-09 12:29:26 UTC,Subscription charge activated,pro plan - Yearly,2026-09-09,Shop 17,US,owner17@shop.example,shop-17.example.com
+2026-09-09 13:33:16 UTC,Uninstalled,,2026-09-09,Shop 177,US,owner177@shop.example,shop-177.example.com
+2026-09-09 17:23:40 UTC,Subscription charge activated,Standard plan - Yearly,2026-09-09,Shop 46,US,qa46@magestore.example,shop-46.example.com
+2026-09-09 17:24:57 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-09,Shop 46,US,qa46@magestore.example,shop-46.example.com
+2026-09-10 02:47:11 UTC,Installed,,2026-09-10,Shop 45,US,owner45@shop.example,shop-45.example.com
+2026-09-10 03:10:01 UTC,Store closed,,2026-09-10,Shop 45,US,owner45@shop.example,shop-45.example.com
+2026-09-10 06:46:22 UTC,Store re-opened,,2026-09-10,Shop 45,US,owner45@shop.example,shop-45.example.com
+2026-09-10 07:40:19 UTC,Installed,,2026-09-10,Shop 177,US,owner177@shop.example,shop-177.example.com
+2026-09-10 17:57:24 UTC,Installed,,2026-09-10,Shop 66,US,owner66@shop.example,shop-66.example.com
+2026-09-10 18:30:12 UTC,Store closed,,2026-09-10,Shop 66,US,owner66@shop.example,shop-66.example.com
+2026-09-11 02:53:02 UTC,Installed,,2026-09-11,Shop 156,US,owner156@shop.example,shop-156.example.com
+2026-09-11 06:26:21 UTC,Installed,,2026-09-11,Shop 180,US,owner180@shop.example,shop-180.example.com
+2026-09-11 07:36:17 UTC,Installed,,2026-09-11,Shop 104,US,owner104@shop.example,shop-104.example.com
+2026-09-11 07:48:58 UTC,Store closed,,2026-09-11,Shop 104,US,owner104@shop.example,shop-104.example.com
+2026-09-11 09:25:27 UTC,Subscription charge canceled,Standard plan - Yearly,2026-09-11,Shop 187,US,owner187@shop.example,shop-187.example.com
+2026-09-11 09:27:06 UTC,Uninstalled,,2026-09-11,Shop 187,US,owner187@shop.example,shop-187.example.com
+2026-09-11 12:01:36 UTC,Subscription charge canceled,Standard plan - Yearly,2026-09-11,Shop 118,US,owner118@shop.example,shop-118.example.com
+2026-09-11 12:03:07 UTC,Uninstalled,,2026-09-11,Shop 118,US,owner118@shop.example,shop-118.example.com
+2026-09-11 14:22:12 UTC,Store re-opened,,2026-09-11,Shop 66,US,owner66@shop.example,shop-66.example.com
+2026-09-11 23:05:35 UTC,Installed,,2026-09-11,Shop 5,US,owner5@shop.example,shop-5.example.com
+2026-09-11 23:40:38 UTC,Subscription charge canceled,Free,2026-09-11,Shop 196,US,owner196@shop.example,shop-196.example.com
+2026-09-11 23:42:09 UTC,Uninstalled,,2026-09-11,Shop 196,US,owner196@shop.example,shop-196.example.com
+2026-09-11 23:54:14 UTC,Store closed,,2026-09-11,Shop 5,US,owner5@shop.example,shop-5.example.com
+2026-09-12 05:21:10 UTC,Installed,,2026-09-12,Shop 63,US,owner63@shop.example,shop-63.example.com
+2026-09-12 05:28:44 UTC,Installed,,2026-09-12,Shop 106,US,owner106@shop.example,shop-106.example.com
+2026-09-12 05:52:14 UTC,Uninstalled,,2026-09-12,Shop 106,US,owner106@shop.example,shop-106.example.com
+2026-09-12 06:16:57 UTC,Uninstalled,,2026-09-12,Shop 63,US,owner63@shop.example,shop-63.example.com
+2026-09-12 08:38:36 UTC,Installed,,2026-09-12,Shop 99,US,owner99@shop.example,shop-99.example.com
+2026-09-12 09:04:15 UTC,Subscription charge activated,Standard plan,2026-09-12,Shop 99,US,owner99@shop.example,shop-99.example.com
+2026-09-12 11:25:24 UTC,Installed,,2026-09-12,Shop 28,US,owner28@shop.example,shop-28.example.com
+2026-09-12 12:24:47 UTC,Subscription charge activated,pro plan - Yearly,2026-09-12,Shop 28,US,owner28@shop.example,shop-28.example.com
+2026-09-12 16:11:36 UTC,Store closed,,2026-09-12,Shop 66,US,owner66@shop.example,shop-66.example.com
+2026-09-12 16:18:08 UTC,Store closed,,2026-09-12,Shop 42,US,owner42@shop.example,shop-42.example.com
+2026-09-12 18:36:30 UTC,Store closed,,2026-09-12,Shop 28,US,owner28@shop.example,shop-28.example.com
+2026-09-12 21:27:15 UTC,Subscription charge canceled,Standard plan,2026-09-12,Shop 99,US,owner99@shop.example,shop-99.example.com
+2026-09-12 21:29:34 UTC,Uninstalled,,2026-09-12,Shop 99,US,owner99@shop.example,shop-99.example.com
+2026-09-12 21:39:59 UTC,Store closed,,2026-09-12,Shop 67,US,owner67@shop.example,shop-67.example.com
+2026-09-13 00:11:45 UTC,Installed,,2026-09-13,Shop 29,US,owner29@shop.example,shop-29.example.com
+2026-09-13 00:48:44 UTC,Uninstalled,,2026-09-13,Shop 58,US,owner58@shop.example,shop-58.example.com
+2026-09-13 01:01:52 UTC,Store closed,,2026-09-13,Shop 29,US,owner29@shop.example,shop-29.example.com
+2026-09-13 03:11:08 UTC,Installed,,2026-09-13,Shop 233,US,owner233@shop.example,shop-233.example.com
+2026-09-13 03:45:10 UTC,Store re-opened,,2026-09-13,Shop 66,US,owner66@shop.example,shop-66.example.com
+2026-09-13 03:51:40 UTC,Store closed,,2026-09-13,Shop 233,US,owner233@shop.example,shop-233.example.com
+2026-09-13 04:00:45 UTC,Store re-opened,,2026-09-13,Shop 28,US,owner28@shop.example,shop-28.example.com
+2026-09-13 06:31:36 UTC,Installed,,2026-09-13,Shop 246,US,owner246@shop.example,shop-246.example.com
+2026-09-13 07:04:27 UTC,Store closed,,2026-09-13,Shop 246,US,owner246@shop.example,shop-246.example.com
+2026-09-13 08:03:44 UTC,Store re-opened,,2026-09-13,Shop 5,US,owner5@shop.example,shop-5.example.com
+2026-09-13 16:08:58 UTC,Installed,,2026-09-13,Shop 18,US,owner18@shop.example,shop-18.example.com
+2026-09-13 16:09:27 UTC,Subscription charge activated,Standard plan,2026-09-13,Shop 139,US,owner139@shop.example,shop-139.example.com
+2026-09-13 16:10:12 UTC,Subscription charge canceled,pro plan,2026-09-13,Shop 139,US,owner139@shop.example,shop-139.example.com
+2026-09-13 16:18:44 UTC,Store closed,,2026-09-13,Shop 18,US,owner18@shop.example,shop-18.example.com
+2026-09-13 18:19:46 UTC,Store re-opened,,2026-09-13,Shop 233,US,owner233@shop.example,shop-233.example.com
+2026-09-13 18:21:11 UTC,Store closed,,2026-09-13,Shop 129,US,owner129@shop.example,shop-129.example.com
+2026-09-13 19:29:17 UTC,Store re-opened,,2026-09-13,Shop 42,US,owner42@shop.example,shop-42.example.com
+2026-09-14 06:09:12 UTC,Store closed,,2026-09-14,Shop 29,US,owner29@shop.example,shop-29.example.com
+2026-09-14 08:32:02 UTC,Store re-opened,,2026-09-14,Shop 246,US,owner246@shop.example,shop-246.example.com
+2026-09-14 11:25:34 UTC,Subscription charge activated,Standard plan,2026-09-14,Shop 245,US,owner245@shop.example,shop-245.example.com
+2026-09-14 11:26:18 UTC,Subscription charge canceled,Standard plan - Yearly,2026-09-14,Shop 245,US,owner245@shop.example,shop-245.example.com
+2026-09-14 12:36:58 UTC,Uninstalled,,2026-09-14,Shop 5,US,owner5@shop.example,shop-5.example.com
+2026-09-14 15:23:22 UTC,Uninstalled,,2026-09-14,Shop 20,US,owner20@shop.example,shop-20.example.com
+2026-09-14 16:02:53 UTC,Store closed,,2026-09-14,Shop 246,US,owner246@shop.example,shop-246.example.com
+2026-09-14 19:56:56 UTC,Uninstalled,,2026-09-14,Shop 29,US,owner29@shop.example,shop-29.example.com
+2026-09-14 20:26:53 UTC,Uninstalled,,2026-09-14,Shop 129,US,owner129@shop.example,shop-129.example.com
+2026-09-15 00:03:18 UTC,Store closed,,2026-09-15,Shop 233,US,owner233@shop.example,shop-233.example.com
+2026-09-15 00:10:01 UTC,Store re-opened,,2026-09-15,Shop 18,US,owner18@shop.example,shop-18.example.com
+2026-09-15 03:06:48 UTC,Installed,,2026-09-15,Shop 230,US,qa230@magestore.example,shop-230.example.com
+2026-09-15 04:00:55 UTC,Uninstalled,,2026-09-15,Shop 230,US,qa230@magestore.example,shop-230.example.com
+2026-09-15 04:09:15 UTC,Installed,,2026-09-15,Shop 254,US,owner254@shop.example,shop-254.example.com
+2026-09-15 04:34:38 UTC,Store closed,,2026-09-15,Shop 254,US,owner254@shop.example,shop-254.example.com
+2026-09-15 09:41:58 UTC,Installed,,2026-09-15,Shop 5,US,owner5@shop.example,shop-5.example.com
+2026-09-15 12:42:14 UTC,Installed,,2026-09-15,Shop 83,US,owner83@shop.example,shop-83.example.com
+2026-09-15 12:48:33 UTC,Store closed,,2026-09-15,Shop 83,US,owner83@shop.example,shop-83.example.com
+2026-09-15 13:29:26 UTC,Store re-opened,,2026-09-15,Shop 233,US,owner233@shop.example,shop-233.example.com
+2026-09-15 14:24:22 UTC,Installed,,2026-09-15,Shop 137,US,owner137@shop.example,shop-137.example.com
+2026-09-15 14:45:38 UTC,Store closed,,2026-09-15,Shop 137,US,owner137@shop.example,shop-137.example.com
+2026-09-15 19:02:08 UTC,Store re-opened,,2026-09-15,Shop 246,US,owner246@shop.example,shop-246.example.com
+2026-09-15 20:16:55 UTC,Subscription charge activated,pro plan,2026-09-15,Shop 245,US,owner245@shop.example,shop-245.example.com
+2026-09-15 20:17:11 UTC,Subscription charge canceled,Standard plan,2026-09-15,Shop 245,US,owner245@shop.example,shop-245.example.com
+2026-09-16 02:43:15 UTC,Installed,,2026-09-16,Shop 81,US,owner81@shop.example,shop-81.example.com
+2026-09-16 03:36:11 UTC,Subscription charge activated,pro plan,2026-09-16,Shop 81,US,owner81@shop.example,shop-81.example.com
+2026-09-16 06:03:19 UTC,Uninstalled,,2026-09-16,Shop 18,US,owner18@shop.example,shop-18.example.com
+2026-09-16 09:11:48 UTC,Subscription charge activated,pro plan - Yearly,2026-09-16,Shop 81,US,owner81@shop.example,shop-81.example.com
+2026-09-16 09:12:46 UTC,Subscription charge canceled,pro plan,2026-09-16,Shop 81,US,owner81@shop.example,shop-81.example.com
+2026-09-16 17:27:25 UTC,Uninstalled,,2026-09-16,Shop 233,US,owner233@shop.example,shop-233.example.com
+2026-09-16 20:08:16 UTC,Installed,,2026-09-16,Shop 210,US,owner210@shop.example,shop-210.example.com
+2026-09-16 20:17:58 UTC,Store re-opened,,2026-09-16,Shop 83,US,owner83@shop.example,shop-83.example.com
+2026-09-16 20:31:31 UTC,Subscription charge activated,Standard plan - Yearly,2026-09-16,Shop 210,US,owner210@shop.example,shop-210.example.com
+2026-09-16 21:48:04 UTC,Subscription charge frozen,Standard plan - Yearly,2026-09-16,Shop 210,US,owner210@shop.example,shop-210.example.com
+2026-09-17 08:09:23 UTC,Installed,,2026-09-17,Shop 182,US,owner182@shop.example,shop-182.example.com
+2026-09-17 08:53:26 UTC,Subscription charge activated,Standard plan - Yearly,2026-09-17,Shop 182,US,owner182@shop.example,shop-182.example.com
+2026-09-17 10:45:53 UTC,Installed,,2026-09-17,Shop 91,US,owner91@shop.example,shop-91.example.com
+2026-09-17 13:27:11 UTC,Subscription charge frozen,pro plan - Yearly,2026-09-17,Shop 81,US,owner81@shop.example,shop-81.example.com
+2026-09-17 23:03:27 UTC,Store closed,,2026-09-17,Shop 83,US,owner83@shop.example,shop-83.example.com
+2026-09-17 23:33:55 UTC,Subscription charge unfrozen,pro plan - Yearly,2026-09-17,Shop 81,US,owner81@shop.example,shop-81.example.com
+2026-09-18 02:28:00 UTC,Installed,,2026-09-18,Shop 55,US,owner55@shop.example,shop-55.example.com
+2026-09-18 02:39:34 UTC,Subscription charge activated,pro plan,2026-09-18,Shop 55,US,owner55@shop.example,shop-55.example.com
+2026-09-18 03:31:23 UTC,Store re-opened,,2026-09-18,Shop 83,US,owner83@shop.example,shop-83.example.com
+2026-09-18 06:30:10 UTC,Subscription charge activated,pro plan - Yearly,2026-09-18,Shop 157,US,owner157@shop.example,shop-157.example.com
+2026-09-18 06:31:35 UTC,Subscription charge canceled,pro plan,2026-09-18,Shop 157,US,owner157@shop.example,shop-157.example.com
+2026-09-18 06:40:13 UTC,Subscription charge canceled,pro plan,2026-09-18,Shop 55,US,owner55@shop.example,shop-55.example.com
+2026-09-18 06:42:51 UTC,Uninstalled,,2026-09-18,Shop 55,US,owner55@shop.example,shop-55.example.com
+2026-09-18 08:14:44 UTC,Subscription charge activated,pro plan,2026-09-18,Shop 182,US,owner182@shop.example,shop-182.example.com
+2026-09-18 08:15:52 UTC,Subscription charge canceled,Standard plan - Yearly,2026-09-18,Shop 182,US,owner182@shop.example,shop-182.example.com
+2026-09-18 11:24:35 UTC,Store closed,,2026-09-18,Shop 198,US,owner198@shop.example,shop-198.example.com
+2026-09-18 19:33:44 UTC,Uninstalled,,2026-09-18,Shop 198,US,owner198@shop.example,shop-198.example.com
+2026-09-18 23:16:13 UTC,Installed,,2026-09-18,Shop 37,US,owner37@shop.example,shop-37.example.com
+2026-09-19 00:14:41 UTC,Store closed,,2026-09-19,Shop 37,US,owner37@shop.example,shop-37.example.com
+2026-09-19 00:33:25 UTC,Installed,,2026-09-19,Shop 51,US,owner51@shop.example,shop-51.example.com
+2026-09-19 01:29:26 UTC,Store closed,,2026-09-19,Shop 51,US,owner51@shop.example,shop-51.example.com
+2026-09-19 04:50:34 UTC,Store re-opened,,2026-09-19,Shop 37,US,owner37@shop.example,shop-37.example.com
+2026-09-19 10:32:32 UTC,Installed,,2026-09-19,Shop 198,US,owner198@shop.example,shop-198.example.com
+2026-09-19 14:42:06 UTC,Store closed,,2026-09-19,Shop 51,US,owner51@shop.example,shop-51.example.com
+2026-09-19 18:38:10 UTC,Installed,,2026-09-19,Shop 252,US,owner252@shop.example,shop-252.example.com
+2026-09-19 19:29:59 UTC,Subscription charge activated,Standard plan,2026-09-19,Shop 252,US,owner252@shop.example,shop-252.example.com
+2026-09-20 05:09:52 UTC,Uninstalled,,2026-09-20,Shop 37,US,owner37@shop.example,shop-37.example.com
+2026-09-20 05:50:18 UTC,Installed,,2026-09-20,Shop 154,US,owner154@shop.example,shop-154.example.com
+2026-09-20 06:08:00 UTC,Subscription charge activated,pro plan,2026-09-20,Shop 154,US,owner154@shop.example,shop-154.example.com
+2026-09-20 06:09:59 UTC,Uninstalled,,2026-09-20,Shop 51,US,owner51@shop.example,shop-51.example.com
+2026-09-20 07:47:19 UTC,Store closed,,2026-09-20,Shop 125,US,owner125@shop.example,shop-125.example.com
+2026-09-20 14:15:10 UTC,Installed,,2026-09-20,Shop 219,US,owner219@shop.example,shop-219.example.com
+2026-09-20 14:46:50 UTC,Uninstalled,,2026-09-20,Shop 219,US,owner219@shop.example,shop-219.example.com
+2026-09-20 16:46:54 UTC,Installed,,2026-09-20,Shop 212,US,owner212@shop.example,shop-212.example.com
+2026-09-20 17:18:18 UTC,Installed,,2026-09-20,Shop 221,US,owner221@shop.example,shop-221.example.com
+2026-09-20 18:03:58 UTC,Uninstalled,,2026-09-20,Shop 221,US,owner221@shop.example,shop-221.example.com
+2026-09-21 00:29:30 UTC,Subscription charge canceled,Standard plan,2026-09-21,Shop 252,US,owner252@shop.example,shop-252.example.com
+2026-09-21 00:31:36 UTC,Uninstalled,,2026-09-21,Shop 252,US,owner252@shop.example,shop-252.example.com
+2026-09-21 04:48:27 UTC,Installed,,2026-09-21,Shop 183,US,owner183@shop.example,shop-183.example.com
+2026-09-21 05:12:17 UTC,Store closed,,2026-09-21,Shop 183,US,owner183@shop.example,shop-183.example.com
+2026-09-21 12:16:25 UTC,Installed,,2026-09-21,Shop 82,US,owner82@shop.example,shop-82.example.com
+2026-09-21 12:23:38 UTC,Store closed,,2026-09-21,Shop 82,US,owner82@shop.example,shop-82.example.com
+2026-09-21 17:22:36 UTC,Installed,,2026-09-21,Shop 221,US,owner221@shop.example,shop-221.example.com
+2026-09-21 20:41:30 UTC,Installed,,2026-09-21,Shop 87,US,owner87@shop.example,shop-87.example.com
+2026-09-21 21:13:17 UTC,Uninstalled,,2026-09-21,Shop 87,US,owner87@shop.example,shop-87.example.com
+2026-09-21 22:06:43 UTC,Installed,,2026-09-21,Shop 117,US,owner117@shop.example,shop-117.example.com
+2026-09-21 22:54:04 UTC,Subscription charge activated,pro plan - Yearly,2026-09-21,Shop 117,US,owner117@shop.example,shop-117.example.com
+2026-09-22 04:21:43 UTC,Store re-opened,,2026-09-22,Shop 183,US,owner183@shop.example,shop-183.example.com
+2026-09-22 17:17:15 UTC,Subscription charge activated,Standard plan,2026-09-22,Shop 117,US,owner117@shop.example,shop-117.example.com
+2026-09-22 17:18:43 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-22,Shop 117,US,owner117@shop.example,shop-117.example.com
+2026-09-22 19:35:01 UTC,Subscription charge activated,Standard plan - Yearly,2026-09-22,Shop 170,US,owner170@shop.example,shop-170.example.com
+2026-09-22 19:35:14 UTC,Store re-opened,,2026-09-22,Shop 82,US,owner82@shop.example,shop-82.example.com
+2026-09-22 19:36:35 UTC,Subscription charge canceled,pro plan,2026-09-22,Shop 170,US,owner170@shop.example,shop-170.example.com
+2026-09-22 21:47:30 UTC,Subscription charge activated,pro plan - Yearly,2026-09-22,Shop 130,US,owner130@shop.example,shop-130.example.com
+2026-09-22 21:48:27 UTC,Subscription charge canceled,Standard plan,2026-09-22,Shop 130,US,owner130@shop.example,shop-130.example.com
+2026-09-22 23:42:48 UTC,Installed,,2026-09-22,Shop 87,US,owner87@shop.example,shop-87.example.com
+2026-09-23 03:40:57 UTC,Installed,,2026-09-23,Shop 186,US,owner186@shop.example,shop-186.example.com
+2026-09-23 03:44:11 UTC,Uninstalled,,2026-09-23,Shop 186,US,owner186@shop.example,shop-186.example.com
+2026-09-23 14:24:00 UTC,Uninstalled,,2026-09-23,Shop 82,US,owner82@shop.example,shop-82.example.com
+2026-09-24 05:56:44 UTC,Subscription charge activated,pro plan,2026-09-24,Shop 130,US,owner130@shop.example,shop-130.example.com
+2026-09-24 05:57:37 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-24,Shop 130,US,owner130@shop.example,shop-130.example.com
+2026-09-24 21:04:03 UTC,Installed,,2026-09-24,Shop 75,US,owner75@shop.example,shop-75.example.com
+2026-09-24 21:31:14 UTC,Store closed,,2026-09-24,Shop 75,US,owner75@shop.example,shop-75.example.com
+2026-09-25 01:58:48 UTC,Installed,,2026-09-25,Shop 12,US,owner12@shop.example,shop-12.example.com
+2026-09-25 02:26:14 UTC,Store closed,,2026-09-25,Shop 12,US,owner12@shop.example,shop-12.example.com
+2026-09-25 05:40:06 UTC,Uninstalled,,2026-09-25,Shop 12,US,owner12@shop.example,shop-12.example.com
+2026-09-25 06:21:39 UTC,Installed,,2026-09-25,Shop 102,US,owner102@shop.example,shop-102.example.com
+2026-09-25 06:24:13 UTC,Store closed,,2026-09-25,Shop 102,US,owner102@shop.example,shop-102.example.com
+2026-09-25 10:17:56 UTC,Installed,,2026-09-25,Shop 166,US,owner166@shop.example,shop-166.example.com
+2026-09-25 10:55:22 UTC,Subscription charge activated,Free,2026-09-25,Shop 166,US,owner166@shop.example,shop-166.example.com
+2026-09-25 15:08:23 UTC,Store re-opened,,2026-09-25,Shop 75,US,owner75@shop.example,shop-75.example.com
+2026-09-25 16:46:32 UTC,Store closed,,2026-09-25,Shop 32,US,owner32@shop.example,shop-32.example.com
+2026-09-25 20:19:07 UTC,Installed,,2026-09-25,Shop 226,US,owner226@shop.example,shop-226.example.com
+2026-09-25 21:18:37 UTC,Uninstalled,,2026-09-25,Shop 226,US,owner226@shop.example,shop-226.example.com
+2026-09-25 21:34:19 UTC,Subscription charge frozen,pro plan,2026-09-25,Shop 109,US,owner109@shop.example,shop-109.example.com
+2026-09-26 06:28:39 UTC,Store re-opened,,2026-09-26,Shop 102,US,owner102@shop.example,shop-102.example.com
+2026-09-26 06:38:02 UTC,Installed,,2026-09-26,Shop 133,US,owner133@shop.example,shop-133.example.com
+2026-09-26 07:17:37 UTC,Store closed,,2026-09-26,Shop 133,US,owner133@shop.example,shop-133.example.com
+2026-09-26 08:36:50 UTC,Store closed,,2026-09-26,Shop 75,US,owner75@shop.example,shop-75.example.com
+2026-09-26 09:22:40 UTC,Store closed,,2026-09-26,Shop 102,US,owner102@shop.example,shop-102.example.com
+2026-09-26 10:11:56 UTC,Installed,,2026-09-26,Shop 226,US,owner226@shop.example,shop-226.example.com
+2026-09-26 12:08:45 UTC,Store re-opened,,2026-09-26,Shop 32,US,owner32@shop.example,shop-32.example.com
+2026-09-26 14:33:59 UTC,Store closed,,2026-09-26,Shop 232,US,owner232@shop.example,shop-232.example.com
+2026-09-26 15:37:52 UTC,Store re-opened,,2026-09-26,Shop 133,US,owner133@shop.example,shop-133.example.com
+2026-09-26 16:08:39 UTC,Uninstalled,,2026-09-26,Shop 102,US,owner102@shop.example,shop-102.example.com
+2026-09-26 16:29:09 UTC,Uninstalled,,2026-09-26,Shop 109,US,owner109@shop.example,shop-109.example.com
+2026-09-26 19:30:23 UTC,Installed,,2026-09-26,Shop 15,US,owner15@shop.example,shop-15.example.com
+2026-09-26 19:49:33 UTC,Store closed,,2026-09-26,Shop 15,US,owner15@shop.example,shop-15.example.com
+2026-09-26 20:26:17 UTC,Uninstalled,,2026-09-26,Shop 100,US,owner100@shop.example,shop-100.example.com
+2026-09-27 00:20:54 UTC,Installed,,2026-09-27,Shop 56,US,owner56@shop.example,shop-56.example.com
+2026-09-27 00:48:49 UTC,Store closed,,2026-09-27,Shop 56,US,owner56@shop.example,shop-56.example.com
+2026-09-27 01:06:11 UTC,Installed,,2026-09-27,Shop 143,US,owner143@shop.example,shop-143.example.com
+2026-09-27 01:16:58 UTC,Subscription charge activated,Free,2026-09-27,Shop 143,US,owner143@shop.example,shop-143.example.com
+2026-09-27 05:43:03 UTC,Subscription charge activated,Standard plan - Yearly,2026-09-27,Shop 39,US,owner39@shop.example,shop-39.example.com
+2026-09-27 05:44:07 UTC,Subscription charge canceled,pro plan,2026-09-27,Shop 39,US,owner39@shop.example,shop-39.example.com
+2026-09-27 09:35:54 UTC,Subscription charge activated,pro plan,2026-09-27,Shop 39,US,owner39@shop.example,shop-39.example.com
+2026-09-27 09:36:23 UTC,Subscription charge canceled,Standard plan - Yearly,2026-09-27,Shop 39,US,owner39@shop.example,shop-39.example.com
+2026-09-27 12:56:18 UTC,Installed,,2026-09-27,Shop 44,US,owner44@shop.example,shop-44.example.com
+2026-09-27 13:33:19 UTC,Store closed,,2026-09-27,Shop 44,US,owner44@shop.example,shop-44.example.com
+2026-09-27 14:28:52 UTC,Uninstalled,,2026-09-27,Shop 133,US,owner133@shop.example,shop-133.example.com
+2026-09-27 16:32:55 UTC,Installed,,2026-09-27,Shop 100,US,owner100@shop.example,shop-100.example.com
+2026-09-27 17:05:34 UTC,Installed,,2026-09-27,Shop 109,US,owner109@shop.example,shop-109.example.com
+2026-09-27 17:32:37 UTC,Installed,,2026-09-27,Shop 224,US,owner224@shop.example,shop-224.example.com
+2026-09-27 18:01:40 UTC,Subscription charge activated,Free,2026-09-27,Shop 224,US,owner224@shop.example,shop-224.example.com
+2026-09-27 18:36:30 UTC,Store closed,,2026-09-27,Shop 232,US,owner232@shop.example,shop-232.example.com
+2026-09-27 20:44:23 UTC,Installed,,2026-09-27,Shop 102,US,owner102@shop.example,shop-102.example.com
+2026-09-27 21:29:02 UTC,Store re-opened,,2026-09-27,Shop 15,US,owner15@shop.example,shop-15.example.com
+2026-09-28 00:36:44 UTC,Installed,,2026-09-28,Shop 184,US,qa184@magestore.example,shop-184.example.com
+2026-09-28 01:06:29 UTC,Subscription charge frozen,Free,2026-09-28,Shop 224,US,owner224@shop.example,shop-224.example.com
+2026-09-28 01:25:52 UTC,Subscription charge activated,pro plan - Yearly,2026-09-28,Shop 184,US,qa184@magestore.example,shop-184.example.com
+2026-09-28 03:05:16 UTC,Store re-opened,,2026-09-28,Shop 44,US,owner44@shop.example,shop-44.example.com
+2026-09-28 03:39:20 UTC,Installed,,2026-09-28,Shop 98,US,owner98@shop.example,shop-98.example.com
+2026-09-28 03:52:21 UTC,Subscription charge activated,pro plan - Yearly,2026-09-28,Shop 98,US,owner98@shop.example,shop-98.example.com
+2026-09-28 08:08:53 UTC,Store closed,,2026-09-28,Shop 56,US,owner56@shop.example,shop-56.example.com
+2026-09-28 08:24:33 UTC,Installed,,2026-09-28,Shop 214,US,owner214@shop.example,shop-214.example.com
+2026-09-28 10:39:07 UTC,Store closed,,2026-09-28,Shop 15,US,owner15@shop.example,shop-15.example.com
+2026-09-28 15:37:46 UTC,Uninstalled,,2026-09-28,Shop 232,US,owner232@shop.example,shop-232.example.com
+2026-09-28 17:30:30 UTC,Installed,,2026-09-28,Shop 201,US,owner201@shop.example,shop-201.example.com
+2026-09-28 18:01:50 UTC,Subscription charge activated,Free,2026-09-28,Shop 201,US,owner201@shop.example,shop-201.example.com
+2026-09-28 19:52:33 UTC,Installed,,2026-09-28,Shop 38,US,owner38@shop.example,shop-38.example.com
+2026-09-28 20:48:58 UTC,Subscription charge activated,pro plan,2026-09-28,Shop 38,US,owner38@shop.example,shop-38.example.com
+2026-09-29 00:01:33 UTC,Subscription charge frozen,pro plan,2026-09-29,Shop 38,US,owner38@shop.example,shop-38.example.com
+2026-09-29 04:10:06 UTC,Uninstalled,,2026-09-29,Shop 15,US,owner15@shop.example,shop-15.example.com
+2026-09-29 04:53:14 UTC,Installed,,2026-09-29,Shop 15,US,owner15@shop.example,shop-15.example.com
+2026-09-29 05:37:44 UTC,Subscription charge unfrozen,Free,2026-09-29,Shop 224,US,owner224@shop.example,shop-224.example.com
+2026-09-29 08:33:12 UTC,Subscription charge activated,pro plan,2026-09-29,Shop 184,US,qa184@magestore.example,shop-184.example.com
+2026-09-29 08:34:00 UTC,Subscription charge canceled,pro plan - Yearly,2026-09-29,Shop 184,US,qa184@magestore.example,shop-184.example.com
+2026-09-29 12:05:13 UTC,Store re-opened,,2026-09-29,Shop 56,US,owner56@shop.example,shop-56.example.com
+2026-09-29 18:03:19 UTC,Uninstalled,,2026-09-29,Shop 56,US,owner56@shop.example,shop-56.example.com
