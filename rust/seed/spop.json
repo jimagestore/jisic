@@ -6,9 +6,9 @@
   "pricing": {
     "yearly_regex_pattern": "Year",
     "subscriptions": [
-      { "code": "free", "name": "Free", "regex_pattern": "Free", "price": 0, "currency": "USD" },
-      { "code": "go", "name": "Go", "regex_pattern": "Go", "price": 6.99, "currency": "USD" },
-      { "code": "gain", "name": "Gain", "regex_pattern": "Gain", "price": 29.99, "currency": "USD" }
+      { "code": "free", "name": "Free", "regex_pattern": "free", "price": 0, "currency": "USD" },
+      { "code": "go", "name": "Go", "regex_pattern": "go", "price": 6.99, "currency": "USD" },
+      { "code": "gain", "name": "Gain", "regex_pattern": "gain", "price": 29.99, "currency": "USD" }
     ],
     "one_times": []
   },
