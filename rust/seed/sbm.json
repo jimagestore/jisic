@@ -1,8 +1,9 @@
 {
-  "name": "Barcode",
+  "name": "MS Barcode",
   "partner_id": "",
   "partner_app_id": "",
   "store_info_base_url": "https://sbm.magestore.com",
+  "case_sensitive_regex": false,
   "pricing": {
     "yearly_regex_pattern": "Year",
     "subscriptions": [
@@ -17,7 +18,6 @@
   },
   "excluding": {
     "excluding_field": "Shop email",
-    "excluding_pattern": "magestore",
-    "exclude_test_shops": true
+    "excluding_pattern": "magestore"
   }
 }
