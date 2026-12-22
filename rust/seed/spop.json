@@ -3,6 +3,7 @@
   "partner_id": "2741358",
   "partner_app_id": "205068763137",
   "store_info_base_url": "https://op.magestore.com",
+  "icon_url": "https://cdn.shopify.com/app-store/listing_images/36ff48b68a3b15bbc9370ec386f379e8/icon/CNWM05iEqZMDEAE=.png?height=144&width=144",
   "case_sensitive_regex": false,
   "pricing": {
     "yearly_regex_pattern": "Year",
