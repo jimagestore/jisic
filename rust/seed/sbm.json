@@ -7,6 +7,7 @@
   "pricing": {
     "yearly_regex_pattern": "Year",
     "subscriptions": [
+      { "code": "free", "name": "Free", "regex_pattern": "free", "price": 0, "currency": "USD" },
       { "code": "standard", "name": "Standard", "regex_pattern": "standard", "price": 7.99, "currency": "USD" },
       { "code": "pro", "name": "Pro", "regex_pattern": "pro", "price": 27.99, "currency": "USD" }
     ],
