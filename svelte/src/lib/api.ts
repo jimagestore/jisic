@@ -31,6 +31,24 @@ export interface AppMeta {
   sync_error: string | null;
 }
 
+/** Live progress of the event sync of one app. */
+export interface SyncProgress {
+  state: 'idle' | 'queued' | 'running' | 'done' | 'error';
+  /** Set while running. */
+  step: 'events' | 'emails' | 'updating' | null;
+  new_events: number;
+  shops_done: number;
+  shops_total: number;
+  /** Events are complete back to this day. Null once all history is loaded. */
+  backfill_to: string | null;
+  started_at: string | null;
+  error: string | null;
+}
+
+export interface Progress {
+  events: SyncProgress;
+}
+
 export interface PlanInfo {
   code: string;
   name: string;
@@ -149,6 +167,8 @@ export interface AppConfig {
     one_times: PricingUnit[];
   };
   excluding: { excluding_field: string; excluding_pattern: string };
+  /** App Store pages to read reviews from. */
+  reviews: { app_store_handle: string; competitors: { handle: string }[] };
 }
 
 export interface ConfigVersion {
@@ -164,6 +184,14 @@ export interface AppDetail {
   config_version: number;
   config: AppConfig;
   versions: ConfigVersion[];
+}
+
+/** An app as the App Store shows it. */
+export interface Listing {
+  name: string;
+  /** Empty when there is no rating yet. */
+  rating: string;
+  reviews: number;
 }
 
 export interface Preview {
@@ -209,7 +237,7 @@ export function setSignedOutHandler(handler: () => void) {
 }
 
 async function call<T>(method: string, path: string, options: Options = {}): Promise<T> {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { accept: 'application/json' };
   if (options.body !== undefined) headers['content-type'] = 'application/json';
   if (options.background) headers['x-jisic-background'] = '1';
   let response: Response;
@@ -225,7 +253,8 @@ async function call<T>(method: string, path: string, options: Options = {}): Pro
     throw new ApiError(0, 'Cannot reach the server.');
   }
   if (response.ok) {
-    return (response.status === 204 ? undefined : await response.json()) as T;
+    const empty = response.status === 202 || response.status === 204;
+    return (empty ? undefined : await response.json()) as T;
   }
   const body: ErrorBody = await response.json().catch(() => ({}));
   if (response.status === 401) onSignedOut();
@@ -253,6 +282,14 @@ export const getSeries = (app: string, from: string, to: string, group: Group, o
   call<SeriesAnswer>('GET', `series?${query({ app, from, to, group, tz: timeZone() })}`, options);
 export const getWarnings = (app: string, options?: Options) =>
   call<Warnings>('GET', `warnings?${query({ app })}`, options);
+
+/** Asks the server to sync now. It answers before the sync starts. */
+export const refreshEvents = (app: string) =>
+  call<void>('POST', `refresh?${query({ app, source: 'events' })}`);
+export const progressUrl = (app: string) => `/api/progress?${query({ app })}`;
+/** The same as one message of the stream at `progressUrl`. */
+export const getProgress = (app: string) =>
+  call<Progress>('GET', `progress?${query({ app })}`, { background: true });
 
 // Sign-in
 export const getSessionStatus = () => call<SessionStatus>('GET', 'settings/status');
@@ -286,6 +323,9 @@ export const getSecrets = (code: string) =>
   call<SecretInfo[]>('GET', `settings/apps/${id(code)}/secrets`);
 export const setSecret = (code: string, kind: SecretKind, value: string) =>
   call<void>('PUT', `settings/apps/${id(code)}/secrets/${kind}`, { body: { value } });
+/** Null when the App Store has no such app. */
+export const getListing = (handle: string) =>
+  call<Listing | null>('GET', `settings/app-store/${id(handle)}`);
 export const archiveApp = (code: string) =>
   call<void>('POST', `settings/apps/${id(code)}/archive`);
 export const restoreApp = (code: string) =>

@@ -2,7 +2,7 @@
 
 let path = $state(location.pathname);
 /** Asked before leaving a page with unsaved changes. */
-let guard: (() => boolean) | null = null;
+let guard: ((to: string) => boolean) | null = null;
 
 export const router = {
   get path() {
@@ -10,25 +10,23 @@ export const router = {
   },
 };
 
-export function setGuard(next: (() => boolean) | null) {
+export function setGuard(next: ((to: string) => boolean) | null) {
   guard = next;
 }
 
 export function navigate(to: string, replace = false) {
   if (to === path) return;
-  if (guard && !guard()) return;
-  guard = null;
+  if (guard && !guard(to)) return;
   history[replace ? 'replaceState' : 'pushState'](null, '', to);
   path = to;
   document.querySelector('.page')?.scrollTo(0, 0);
 }
 
 addEventListener('popstate', () => {
-  if (guard && !guard()) {
+  if (guard && !guard(location.pathname)) {
     history.pushState(null, '', path);
     return;
   }
-  guard = null;
   path = location.pathname;
 });
 

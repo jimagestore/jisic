@@ -1,6 +1,7 @@
 //! HTTP API.
 
 pub mod meta;
+pub mod refresh;
 pub mod series;
 pub mod settings;
 pub mod stats;
@@ -10,7 +11,7 @@ use axum::Json;
 use axum::Router;
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
-use axum::routing::get;
+use axum::routing::{get, post};
 use serde_json::json;
 
 use crate::apps::FieldError;
@@ -22,9 +23,13 @@ pub enum ApiError {
     NotFound,
     BadRequest(String),
     Conflict(&'static str),
+    /// A service we depend on did not give a usable answer.
+    Upstream(String),
     /// Problems with specific form fields.
     Invalid(Vec<FieldError>),
     TooManyAttempts(u64),
+    /// Seconds until a refresh is allowed again.
+    TooSoon(u64),
     Internal(anyhow::Error),
 }
 
@@ -49,19 +54,14 @@ impl IntoResponse for ApiError {
             ),
             Self::NotFound => (StatusCode::NOT_FOUND, json!({ "error": "Not found." })),
             Self::BadRequest(m) => (StatusCode::BAD_REQUEST, json!({ "error": m })),
+            Self::Upstream(m) => (StatusCode::BAD_GATEWAY, json!({ "error": m })),
             Self::Conflict(m) => (StatusCode::CONFLICT, json!({ "error": m })),
             Self::Invalid(fields) => (
                 StatusCode::UNPROCESSABLE_ENTITY,
                 json!({ "error": "Some fields need fixing.", "fields": fields }),
             ),
-            Self::TooManyAttempts(seconds) => {
-                let body = json!({ "error": "Too many attempts.", "retry_after": seconds });
-                let mut response = (StatusCode::TOO_MANY_REQUESTS, Json(body)).into_response();
-                response
-                    .headers_mut()
-                    .insert(header::RETRY_AFTER, HeaderValue::from(seconds));
-                return response;
-            }
+            Self::TooManyAttempts(seconds) => return wait_first("Too many attempts.", seconds),
+            Self::TooSoon(seconds) => return wait_first("The last sync just ended.", seconds),
             Self::Internal(e) => {
                 tracing::error!("Request failed: {e:#}");
                 (
@@ -74,12 +74,20 @@ impl IntoResponse for ApiError {
     }
 }
 
+fn wait_first(error: &str, seconds: u64) -> Response {
+    let body = json!({ "error": error, "retry_after": seconds });
+    let retry_after = [(header::RETRY_AFTER, HeaderValue::from(seconds))];
+    (StatusCode::TOO_MANY_REQUESTS, retry_after, Json(body)).into_response()
+}
+
 pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/api/meta", get(meta::get))
         .route("/api/stats", get(stats::get))
         .route("/api/series", get(series::get))
         .route("/api/warnings", get(warnings::get))
+        .route("/api/refresh", post(refresh::refresh))
+        .route("/api/progress", get(refresh::progress))
         .merge(settings::router())
         .route("/api/{*path}", axum::routing::any(async || ApiError::NotFound))
         .layer(axum::middleware::map_response(no_store))

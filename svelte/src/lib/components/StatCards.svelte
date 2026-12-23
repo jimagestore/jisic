@@ -46,21 +46,17 @@
 {/snippet}
 
 <h3 class="cap">Events</h3>
-<div class="ev">
-  <div class="ev-grid">
-    {@render card('ins', 'Installs', now?.installs)}
-    {@render card('uni', 'Uninstalls', now?.uninstalls)}
-    {@render card('real', 'Real uninstalls', now ? real : undefined)}
-    {@render card('old', 'Old uninstalls', now?.old_uninstalls)}
-    {@render card('clo', 'Store closed', now?.store_closed)}
-    {@render card('reo', 'Store reopened', now?.store_reopened)}
-  </div>
+<div class="ev-grid">
+  {@render card('ins', 'Installs', now?.installs)}
+  {@render card('uni', 'Uninstalls', now?.uninstalls)}
+  {@render card('real', 'Real uninstalls', now ? real : undefined)}
+  {@render card('old', 'Old uninstalls', now?.old_uninstalls)}
+  {@render card('clo', 'Store closed', now?.store_closed)}
+  {@render card('reo', 'Store reopened', now?.store_reopened)}
 </div>
 <h3 class="cap" style="margin-top: 8px">Merchants</h3>
-<div class="cq">
-  <div class="mc">
-    {@render card('grow', 'Merchant growth', now ? signed(now.merchants_gained - now.merchants_lost) : undefined)}
-    {@render card('gain', 'Gained', now?.merchants_gained)}
-    {@render card('lost', 'Lost', now?.merchants_lost)}
-  </div>
+<div class="mc">
+  {@render card('grow', 'Merchant growth', now ? signed(now.merchants_gained - now.merchants_lost) : undefined)}
+  {@render card('gain', 'Gained', now?.merchants_gained)}
+  {@render card('lost', 'Lost', now?.merchants_lost)}
 </div>

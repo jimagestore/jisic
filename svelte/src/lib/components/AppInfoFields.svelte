@@ -38,7 +38,7 @@
   </div>
 {/if}
 <div class="row nowrap" style="align-items: flex-start">
-  <span style="margin-top: 22px"><AppIcon name={info.name || '?'} url={info.icon_url} size={40} /></span>
+  <span style="margin-top: 22px"><AppIcon name={info.name || '?'} url={info.icon_url} size={32} /></span>
   <div style="flex: 1; min-width: 0">
     <Field
       label="Icon link"

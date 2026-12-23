@@ -1,28 +1,32 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  type Group, chartPresets, columnCount, columnLabel, defaultGroup, effectiveGroup,
-  groupAllowed, monthCells, rangeLabel, reportPresets,
+  type Group, columnCount, columnLabel, defaultGroup, defaultRange, effectiveGroup,
+  groupAllowed, monthCells, presets, rangeLabel,
 } from './interval.ts';
 
-const NOW = '2026-12-23';
+// The last day of the data in the UI design.
+const NOW = '2026-11-30';
 
 test('presets', () => {
-  const report = Object.fromEntries(reportPresets(NOW).map((p) => [p.id, `${p.from} ${p.to}`]));
-  assert.deepEqual(report, {
-    '7d': '2026-12-17 2026-12-23',
-    '1m': '2026-11-01 2026-11-30',
-    '3m': '2026-09-01 2026-11-30',
-    '12m': '2025-12-01 2026-11-30',
+  const ranges = (now: string) =>
+    Object.fromEntries(presets(now).map((p) => [p.id, `${p.from} ${p.to}`]));
+  assert.deepEqual(ranges(NOW), {
+    '7d': '2026-11-24 2026-11-30',
+    '30d': '2026-11-01 2026-11-30',
+    '90d': '2026-09-02 2026-11-30',
+    ytd: '2026-01-01 2026-11-30',
+    '2y': '2024-12-01 2026-11-30',
   });
-  assert.equal(reportPresets('2027-01-05')[1]!.from, '2026-12-01');
+  assert.equal(ranges('2027-01-05').ytd, '2027-01-01 2027-01-05');
+  assert.equal(ranges('2027-01-05')['2y'], '2025-02-01 2027-01-05');
+  assert.deepEqual(defaultRange(NOW), { from: '2026-11-01', to: '2026-11-30' });
 });
 
 test('presets get the default groups of the UI design', () => {
-  const pick = (list: ReturnType<typeof reportPresets>) =>
-    list.map((p) => `${defaultGroup(p)} ${columnCount(p, defaultGroup(p))}`);
-  assert.deepEqual(pick(reportPresets(NOW)), ['day 7', '3d 10', 'week 14', 'month 12']);
-  assert.deepEqual(pick(chartPresets(NOW)), ['3d 10', 'week 14', 'month 6', 'month 12', 'month 24']);
+  const groups = presets(NOW).map((p) => `${defaultGroup(p)} ${columnCount(p, defaultGroup(p))}`);
+  // The design counts 13 weeks in 90 days, but these days touch 14 calendar weeks.
+  assert.deepEqual(groups, ['day 7', '3d 10', 'week 14', 'month 11', 'month 24']);
 });
 
 test('columns are the periods a range touches', () => {

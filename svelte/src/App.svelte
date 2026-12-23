@@ -7,12 +7,16 @@
   import SettingsPage from './lib/components/SettingsPage.svelte';
   import Sidebar from './lib/components/Sidebar.svelte';
   import { trapFocus } from './lib/focus.ts';
+  import { layout } from './lib/layout.svelte.ts';
+  import { progress } from './lib/progress.svelte.ts';
   import { onLinkClick, router } from './lib/router.svelte.ts';
   import { session } from './lib/session.svelte.ts';
 
   const scope = $derived(router.path.startsWith('/settings') ? 'settings' : 'report');
   let menuOpen = $state(false);
   let width = $state(0);
+  let content = $state<DOMRectReadOnly>();
+  $effect(() => layout.setWidth(content?.width));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ms = calm ? 0 : 200;
 
@@ -21,6 +25,10 @@
     void [router.path, session.selected, width >= 800];
     menuOpen = false;
   });
+
+  // Only another app opens a new stream, not every new status of the same app.
+  const code = $derived(session.app?.code);
+  $effect(() => (code ? progress.follow(code) : undefined));
 
   session.start();
 </script>
@@ -58,17 +66,19 @@
         </div>
       </header>
       {#if scope === 'settings'}
-        <main class="main settings"><SettingsPage /></main>
+        <main class="main settings" bind:contentRect={content}><SettingsPage /></main>
       {:else}
-        <main class="main">
+        <main class="main" bind:contentRect={content}>
           {#if session.app}
             <ReportPage app={session.app} />
           {:else if session.apps}
             <h1>App events</h1>
-            <div class="card" style="align-items: center; padding: 40px 20px; text-align: center">
+            <div class="card" style="align-items: center; text-align: center">
               <h2>No apps yet</h2>
               <p class="sub">Add an app in Settings to see its reports.</p>
-              <a class="btn p" href="/settings/new-app">Add app</a>
+              {#if session.status.settings}
+                <a class="btn p" href="/settings/new-app">Add app</a>
+              {/if}
             </div>
           {:else if session.metaError}
             <Note kind="bad"

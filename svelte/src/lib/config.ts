@@ -9,7 +9,19 @@ export const emptyConfig = (): AppConfig => ({
   case_sensitive_regex: false,
   pricing: { yearly_regex_pattern: 'Year', subscriptions: [], one_times: [] },
   excluding: { excluding_field: 'Shop email', excluding_pattern: '' },
+  reviews: { app_store_handle: '', competitors: [] },
 });
+
+/** Letters allowed by the server. */
+export const HANDLE = /^[a-z0-9-]+$/;
+
+/** Takes the handle out of a pasted App Store link, like the server does. */
+export function toHandle(text: string): string {
+  const clean = text.trim();
+  const host = 'apps.shopify.com/';
+  const at = clean.indexOf(host);
+  return (at < 0 ? clean : clean.slice(at + host.length)).split(/[/?#]/)[0]!;
+}
 
 /** A table row being edited: the price is text until it is saved. */
 export interface Row extends Omit<PricingUnit, 'price'> {
@@ -54,6 +66,7 @@ export function readConfig(text: string): AppConfig {
     ...given,
     pricing: { ...base.pricing, ...given.pricing },
     excluding: { ...base.excluding, ...given.excluding },
+    reviews: { ...base.reviews, ...given.reviews },
   };
   const lists = [config.pricing.subscriptions, config.pricing.one_times];
   if (!lists.every(Array.isArray)) throw new Error('This file is not an app config.');

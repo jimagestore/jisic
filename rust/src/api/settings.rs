@@ -16,6 +16,7 @@ use crate::db;
 use crate::db::apps::VersionRow;
 use crate::secrets::{SecretInfo, SecretKind};
 use crate::settings::{self, General, PASSWORD_HASH, REPORT_PASSWORD_HASH};
+use crate::sources::app_store::{self, Listing};
 use crate::state::AppState;
 
 type Done = Result<StatusCode, ApiError>;
@@ -38,6 +39,7 @@ pub fn router() -> Router<AppState> {
         .route("/api/settings/apps/{code}/secrets/{kind}", put(set_secret))
         .route("/api/settings/apps/{code}/archive", post(archive))
         .route("/api/settings/apps/{code}/restore", post(restore))
+        .route("/api/settings/app-store/{handle}", get(app_store_listing))
 }
 
 // ---- Sign-in ----
@@ -395,6 +397,25 @@ async fn restore(
 ) -> Done {
     apps::restore(&state, &code, &ip).await?;
     Ok(StatusCode::NO_CONTENT)
+}
+
+/// The App Store app of a handle, to see that the right one was typed.
+/// Null when there is no such app.
+async fn app_store_listing(
+    _: SettingsSession,
+    State(state): State<AppState>,
+    Path(handle): Path<String>,
+) -> Result<Json<Option<Listing>>, ApiError> {
+    if !apps::valid_handle(&handle) {
+        return Err(ApiError::NotFound);
+    }
+    match app_store::fetch_listing(&state, &handle).await {
+        Ok(listing) => Ok(Json(listing)),
+        Err(e) => {
+            tracing::warn!("App Store page of {handle}: {e}");
+            Err(ApiError::Upstream(format!("Cannot check this handle: {e}.")))
+        }
+    }
 }
 
 #[derive(Deserialize)]

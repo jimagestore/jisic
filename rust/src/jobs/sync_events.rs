@@ -25,6 +25,7 @@ fn month_before(at: DateTime<Utc>) -> DateTime<Utc> {
 
 /// Fetches every page of a range. `next` is the sync state to store together
 /// with the last page: until then a restart fetches the whole range again.
+/// `on_page` gets the number of events added so far.
 /// Returns (events received, events added).
 async fn fetch_range(
     state: &AppState,
@@ -32,6 +33,7 @@ async fn fetch_range(
     api: &Client<'_>,
     (min, max): (DateTime<Utc>, DateTime<Utc>),
     next: impl Fn(SyncState) -> SyncState,
+    on_page: impl Fn(u64),
 ) -> Result<(usize, u64), anyhow::Error> {
     let (mut received, mut added) = (0, 0);
     let mut after: Option<String> = None;
@@ -45,6 +47,7 @@ async fn fetch_range(
             db::sync_state::set(&mut *tx, app.id, &next(current)).await?;
         }
         tx.commit().await?;
+        on_page(added);
         match page.next {
             Some(cursor) => after = Some(cursor),
             None => return Ok((received, added)),
@@ -53,22 +56,22 @@ async fn fetch_range(
 }
 
 /// New events since the last sync. The first run takes the latest month.
-/// Returns the number of new rows.
-pub async fn forward(state: &AppState, app: &AppEntry, api: &Client<'_>) -> Result<u64> {
+pub async fn forward(state: &AppState, app: &AppEntry, api: &Client<'_>) -> Result<()> {
     let now = Utc::now();
     let current = db::sync_state::get(&state.db, app.id).await?;
     let min = match &current.head_at {
         Some(head) => parse(head)? - OVERLAP,
         None => month_before(now),
     };
-    let (_, added) = fetch_range(state, app, api, (min, now), |old| SyncState {
+    let next = |old: SyncState| SyncState {
         head_at: Some(db::to_text(now)),
         tail_at: old.tail_at.or_else(|| Some(db::to_text(min))),
         ..old
-    })
-    .await?;
+    };
+    let on_page = |added| state.update_sync(app.id, |s| s.new_events = added);
+    let (_, added) = fetch_range(state, app, api, (min, now), next, on_page).await?;
     tracing::info!("{}: {added} new events", app.code);
-    Ok(added)
+    Ok(())
 }
 
 /// One more month of history, or marks the history as complete.
@@ -76,11 +79,11 @@ pub async fn backward(state: &AppState, app: &AppEntry, api: &Client<'_>) -> Res
     let current = db::sync_state::get(&state.db, app.id).await?;
     let tail = parse(current.tail_at.as_deref().context("No tail time yet")?)?;
     let min = month_before(tail);
-    let result = fetch_range(state, app, api, (min, tail), |old| SyncState {
+    let next = |old| SyncState {
         tail_at: Some(db::to_text(min)),
         ..old
-    })
-    .await;
+    };
+    let result = fetch_range(state, app, api, (min, tail), next, |_| {}).await;
     let done = match result {
         // An empty month is not the end: ask whether anything older exists.
         Ok((0, _)) => !api.has_events_before(min).await?,

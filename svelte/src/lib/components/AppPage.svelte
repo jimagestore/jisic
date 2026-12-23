@@ -9,7 +9,9 @@
 
   let { code, tab }: { code: string; tab: string } = $props();
   const TABS = [
-    ['config', 'Config'],
+    ['config', 'Basic Info'],
+    ['pricing', 'Pricing'],
+    ['reviews', 'Reviews & Competitors'],
     ['keys', 'Keys'],
     ['danger', 'Danger zone'],
   ] as const;
@@ -70,7 +72,12 @@
     <DangerZone {app} onchange={changed} />
   {:else}
     {#key app.config_version}
-      <ConfigEditor {app} onchange={changed} />
+      <!-- These tabs edit one draft, so moving between them keeps it. -->
+      <ConfigEditor
+        {app}
+        tab={tab === 'pricing' || tab === 'reviews' ? tab : 'config'}
+        onchange={changed}
+      />
     {/key}
   {/if}
 {:else if !error}

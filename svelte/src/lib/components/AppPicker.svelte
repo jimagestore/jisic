@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { AppMeta } from '../api.ts';
   import { moveFocus, trapFocus } from '../focus.ts';
+  import { session } from '../session.svelte.ts';
   import AppIcon from './AppIcon.svelte';
   import Icon from './Icon.svelte';
 
@@ -33,7 +34,7 @@
     disabled={!apps.length}
     onclick={() => (open = !open)}
   >
-    {#if app}<AppIcon name={app.name} url={app.icon_url} size={26} />{/if}
+    {#if app}<AppIcon name={app.name} url={app.icon_url} size={20} />{/if}
     <span class="name">{app?.name ?? 'No apps yet'}</span>
     <span class="arrow"><Icon name="updown" /></span>
   </button>
@@ -63,10 +64,12 @@
           </button>
         {/each}
       </div>
-      <div class="sep"></div>
-      <a href="/settings/apps" onclick={() => (open = false)}
-        ><Icon name="settings" stroke={1.75} />Manage apps</a
-      >
+      {#if session.status?.settings}
+        <div class="sep"></div>
+        <a href="/settings/apps" onclick={() => (open = false)}
+          ><Icon name="settings" stroke={1.75} />Manage apps</a
+        >
+      {/if}
     </div>
   {/if}
 </div>
@@ -80,10 +83,10 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    height: 44px;
-    padding: 0 10px;
+    height: 32px;
+    padding: 0 8px;
     border: 1px solid #34342e;
-    border-radius: 10px;
+    border-radius: 8px;
     background: #24241f;
     color: #f2f1ec;
     font: 600 14px var(--sans);

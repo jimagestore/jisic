@@ -1,5 +1,5 @@
-/* Layout breakpoints follow the width of containers, not of the screen:
-   shell 480 / 560 / 800 / 840, content grids 560 / 704. */
+/* Breakpoints follow the width of two containers, not of the screen:
+   shell (the whole app) 800, col (the content area, without its margins) 560 and 704. */
 :root {
   --sans: 'Inter Variable', Inter, system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -57,8 +57,8 @@ h3 {
   white-space: nowrap;
 }
 
-/* App shell. The page scrolls inside .page, so popups with position: fixed
-   stay in view even where a container is their containing block. */
+/* App shell. The page scrolls inside .page. A container can hold elements with
+   position: fixed inside itself, so sheets and dialogs are moved to <body>. */
 .shell {
   container: shell / inline-size;
   display: flex;
@@ -79,6 +79,7 @@ h3 {
 }
 
 .main {
+  container: col / inline-size;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -86,7 +87,7 @@ h3 {
   /* On wide screens the content sits in the middle of the free space. */
   margin: 0 auto;
   min-width: 0;
-  padding: 24px 32px 48px;
+  padding: 24px 16px 48px;
 }
 
 .main.settings {
@@ -95,6 +96,11 @@ h3 {
 }
 
 @container shell (min-width: 800px) {
+  .main {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
   .side {
     display: block;
     flex: none;
@@ -251,7 +257,7 @@ h3 {
 
 .tab {
   flex: none;
-  height: 40px;
+  height: 32px;
   padding: 0 2px;
   margin-bottom: -1px;
   border: none;
@@ -273,7 +279,8 @@ h3 {
   border-bottom-color: #1B1B18;
 }
 
-.tab:focus-visible {
+.tab:focus-visible,
+.tab2:focus-visible {
   outline: 2px solid #2452C9;
   outline-offset: -2px;
   border-radius: 4px;
@@ -355,9 +362,9 @@ h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 12px 0 14px;
-  border-radius: 10px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border-radius: 8px;
   border: 1px solid #E4E3DE;
   background: #FFFFFF;
   font: 500 14px var(--sans);
@@ -388,12 +395,13 @@ h3 {
   min-width: 0;
 }
 
-.ctl {
+.th > .gb-wrap {
+  flex: none;
+}
+
+/* Next to the group when there is room, else on its own line at the right. */
+.th > .th-date {
   flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
-  display: flex;
-  justify-content: flex-end;
   margin-left: auto;
 }
 
@@ -405,16 +413,30 @@ h3 {
 }
 
 .gm {
-  position: fixed;
+  position: absolute;
+  top: calc(100% + 8px);
   left: 0;
-  right: 0;
-  bottom: 0;
   z-index: 41;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid #E4E3DE;
+  border-radius: 12px;
   background: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  text-align: left;
+}
+
+.sheet .gm {
+  padding: 8px 8px 16px;
+}
+
+.sheet .gm,
+.sheet .dp {
+  position: fixed;
+  inset: auto 0 0;
+  border: none;
   border-radius: 16px 16px 0 0;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
-  padding: 8px 8px 16px;
-  text-align: left;
 }
 
 .gm-h {
@@ -460,31 +482,6 @@ h3 {
   font-weight: 700;
 }
 
-@container shell (min-width: 560px) {
-  .gm {
-    position: absolute;
-    left: 0;
-    right: auto;
-    bottom: auto;
-    top: calc(100% + 8px);
-    min-width: 200px;
-    border: 1px solid #E4E3DE;
-    border-radius: 12px;
-    padding: 6px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-  }
-}
-
-.ctl .dp-wrap {
-  justify-content: flex-end;
-}
-
-@container shell (min-width: 480px) {
-  .ctl .dp-wrap {
-    flex-wrap: nowrap;
-  }
-}
-
 .dp-scrim {
   position: fixed;
   inset: 0;
@@ -493,19 +490,25 @@ h3 {
 }
 
 .dp {
-  position: fixed;
-  left: 0;
+  position: absolute;
+  top: calc(100% + 8px);
   right: 0;
-  bottom: 0;
   z-index: 41;
-  max-height: 85vh;
-  overflow-y: auto;
-  background: #FFFFFF;
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+  /* Two months of 252px, a gap of 24px, and padding. */
+  width: 554px;
   display: flex;
   flex-direction: column;
+  border: 1px solid #E4E3DE;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
   text-align: left;
+}
+
+.sheet .dp {
+  width: auto;
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 .dp-body {
@@ -522,7 +525,7 @@ h3 {
 }
 
 .dp-preset {
-  height: 36px;
+  height: 32px;
   padding: 0 12px;
   border: 1px solid #E4E3DE;
   border-radius: 8px;
@@ -546,7 +549,7 @@ h3 {
 
 .dp-cal {
   position: relative;
-  padding: 16px;
+  padding: 16px 12px;
   display: flex;
   justify-content: center;
 }
@@ -563,8 +566,8 @@ h3 {
 
 .dp-nav {
   pointer-events: auto;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -587,11 +590,15 @@ h3 {
 
 .dp-mos {
   display: grid;
-  grid-template-columns: 252px;
+  grid-template-columns: repeat(2, 252px);
   gap: 24px;
 }
 
-.dp-mo:first-child {
+.sheet .dp-mos {
+  grid-template-columns: 252px;
+}
+
+.sheet .dp-mo:first-child {
   display: none;
 }
 
@@ -674,58 +681,7 @@ h3 {
   border-top: 1px solid #ECEBE6;
 }
 
-@container shell (min-width: 560px) {
-  .dp-scrim {
-    background: transparent;
-  }
-  .dp {
-    position: absolute;
-    left: auto;
-    right: 0;
-    bottom: auto;
-    top: calc(100% + 8px);
-    width: 480px;
-    max-height: none;
-    border-radius: 12px;
-    border: 1px solid #E4E3DE;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
-  }
-  .dp-body {
-    flex-direction: row;
-  }
-  .dp-presets {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    width: 168px;
-    flex: none;
-    gap: 2px;
-    padding: 12px 8px;
-    border-bottom: none;
-    border-right: 1px solid #ECEBE6;
-  }
-  .dp-preset {
-    border: none;
-    width: 100%;
-  }
-  .dp-cal {
-    flex: 1;
-  }
-}
-
-@container shell (min-width: 840px) {
-  .dp {
-    width: 760px;
-  }
-  .dp-mos {
-    grid-template-columns: repeat(2, 252px);
-  }
-  .dp-mo:first-child {
-    display: block;
-  }
-}
-
 .tcard {
-  container-type: inline-size;
   min-width: 0;
   background: #FFFFFF;
   border: 1px solid #E4E3DE;
@@ -798,7 +754,7 @@ h3 {
   font-size: 13px;
 }
 
-@container (min-width: 560px) {
+@container col (min-width: 560px) {
   .tcard .t thead {
     position: static;
     width: auto;
@@ -854,10 +810,6 @@ h3 {
   display: block;
 }
 
-.ev {
-  container-type: inline-size;
-}
-
 .ev-grid {
   display: grid;
   gap: 12px;
@@ -865,22 +817,18 @@ h3 {
   grid-template-areas: "ins ins" "uni uni" "real real" "old old" "clo reo";
 }
 
-@container (min-width: 560px) {
+@container col (min-width: 560px) {
   .ev-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "ins ins" "uni uni" "real old" "clo reo";
   }
 }
 
-@container (min-width: 704px) {
+@container col (min-width: 704px) {
   .ev-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas: "ins ins uni uni" "clo reo real old";
   }
-}
-
-.cq {
-  container-type: inline-size;
 }
 
 .mc {
@@ -902,7 +850,7 @@ h3 {
   grid-template-columns: minmax(0, 1fr);
 }
 
-@container (min-width: 560px) {
+@container col (min-width: 560px) {
   .ot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -911,7 +859,7 @@ h3 {
   }
 }
 
-@container (min-width: 704px) {
+@container col (min-width: 704px) {
   .mc {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-areas: "grow grow gain lost";
@@ -925,7 +873,7 @@ h3 {
   grid-template-areas: "up" "down" "same" "m2y" "y2m";
 }
 
-@container (min-width: 560px) {
+@container col (min-width: 560px) {
   .chg {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas: "up up down down same same" "m2y m2y m2y y2m y2m y2m";
@@ -954,8 +902,8 @@ h3 {
 }
 
 .menu-btn {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -1028,7 +976,7 @@ h3 {
   background: #FFFFFF;
   border: 1px solid #E4E3DE;
   border-radius: 12px;
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1037,11 +985,14 @@ h3 {
 .tabs2 {
   display: flex;
   gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
   border-bottom: 1px solid #E4E3DE;
 }
 
 .tab2 {
-  height: 40px;
+  height: 32px;
+  flex: none;
   display: flex;
   align-items: center;
   font-size: 14px;
@@ -1071,7 +1022,7 @@ h3 {
 }
 
 .in {
-  height: 40px;
+  height: 32px;
   border: 1px solid #D6D5CE;
   border-radius: 8px;
   padding: 0 12px;
@@ -1119,8 +1070,8 @@ h3 {
 }
 
 .btn {
-  height: 40px;
-  padding: 0 16px;
+  height: 32px;
+  padding: 0 12px;
   border-radius: 8px;
   border: 1px solid #E4E3DE;
   background: #FFFFFF;
@@ -1299,8 +1250,15 @@ h3 {
 }
 
 .btn.s {
-  height: 34px;
   font-size: 13px;
+}
+
+/* Removes a row. */
+.btn.x {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  color: #63625C;
 }
 
 a.btn {
@@ -1331,7 +1289,7 @@ a.btn {
   color: #63625C;
 }
 
-@container shell (max-width: 640px) {
+@container col (max-width: 559.98px) {
   .grid2 {
     grid-template-columns: minmax(0, 1fr);
   }

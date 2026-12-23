@@ -27,7 +27,7 @@
 {:else if !apps}
   <span class="sk" style="height: 200px; border-radius: 12px"></span>
 {:else if !apps.length}
-  <div class="card" style="align-items: center; padding: 40px 20px">
+  <div class="card" style="align-items: center">
     <h2>No apps yet</h2>
     <p class="sub">Add the first app to start syncing its events.</p>
   </div>

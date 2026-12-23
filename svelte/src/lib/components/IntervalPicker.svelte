@@ -1,21 +1,21 @@
 <script lang="ts">
-  // One date range picker for the whole app: presets on the left, a calendar for
-  // any other range. A bottom sheet on narrow screens.
-  import { trapFocus } from '../focus.ts';
+  // One date range picker for the whole app: presets on top, a calendar for
+  // any other range. One month in a bottom sheet, two months in a popover.
   import {
     type Day, type Preset, type Range, MONTHS, addDays, dayCount, dayLabel, makeDay,
-    monthCells, parts, rangeLabel, sameRange, today,
+    monthCells, parts, presets as allPresets, rangeLabel, sameRange, today,
   } from '../interval.ts';
   import Icon from './Icon.svelte';
+  import Popup from './Popup.svelte';
 
-  let { title, presets, value, open = $bindable(false), onpick }: {
+  let { title, value, onpick }: {
     title: string;
-    presets: Preset[];
     value: Range;
-    open?: boolean;
     onpick: (range: Range) => void;
   } = $props();
 
+  let open = $state(false);
+  const presets: Preset[] = $derived(open ? allPresets() : []);
   const last = $derived(open ? today() : '');
   const label = $derived(rangeLabel(value));
   const active = $derived(presets.find((p) => sameRange(p, value))?.id);
@@ -81,8 +81,6 @@
   }
 </script>
 
-<svelte:window onkeydown={(e) => open && e.key === 'Escape' && (open = false)} />
-
 <button
   type="button"
   class="dp-btn"
@@ -96,82 +94,83 @@
   <Icon name="down" size={14} />
 </button>
 {#if open}
-  <div class="dp-scrim" role="presentation" onclick={() => (open = false)}></div>
-  <div class="dp" role="dialog" aria-modal="true" aria-label={title} {@attach trapFocus}>
-    <div class="dp-body">
-      <div class="dp-presets" role="group" aria-label="Presets">
-        {#each presets as p, i (p.id)}
-          <button
-            type="button"
-            class="dp-preset"
-            aria-pressed={p.id === active}
-            data-autofocus={p.id === active || (!active && i === 0) ? '' : undefined}
-            onclick={() => pick(p)}>{p.label}</button
-          >
-        {/each}
-      </div>
-      <div class="dp-cal">
-        <div class="dp-calnav">
-          <button type="button" class="dp-nav" aria-label="Previous month" onclick={() => (view -= 1)}
-            ><Icon name="left" /></button
-          >
-          <button
-            type="button"
-            class="dp-nav"
-            aria-label="Next month"
-            disabled={atEnd}
-            onclick={() => (view += 1)}><Icon name="right" /></button
-          >
-        </div>
-        <div class="dp-mos">
-          {#each months as { year, month } (year * 12 + month)}
-            {const name = $derived(`${MONTHS[month]} ${year}`)}
-            <div class="dp-mo">
-              <div class="dp-mt">{name}</div>
-              <div class="dp-wk" aria-hidden="true">
-                {#each ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] as d (d)}<span>{d}</span>{/each}
-              </div>
-              <div class="dp-days" role="group" aria-label={name}>
-                {#each monthCells(year, month) as day, i (day ?? i)}
-                  {#if day}
-                    <button
-                      type="button"
-                      class={dayClass(day)}
-                      data-day={day}
-                      disabled={day > last}
-                      aria-pressed={dayClass(day) !== 'dp-d'}
-                      aria-label={dayLabel(day, true)}
-                      onclick={() => clickDay(day)}
-                      onkeydown={(e) => onDayKey(e, day)}>{parts(day).d}</button
-                    >
-                  {:else}
-                    <span class="dp-d blank"></span>
-                  {/if}
-                {/each}
-              </div>
-            </div>
+  <Popup onclose={() => (open = false)}>
+    <div class="dp" role="dialog" aria-modal="true" aria-label={title}>
+      <div class="dp-body">
+        <div class="dp-presets" role="group" aria-label="Presets">
+          {#each presets as p, i (p.id)}
+            <button
+              type="button"
+              class="dp-preset"
+              aria-pressed={p.id === active}
+              data-autofocus={p.id === active || (!active && i === 0) ? '' : undefined}
+              onclick={() => pick(p)}>{p.label}</button
+            >
           {/each}
         </div>
+        <div class="dp-cal">
+          <div class="dp-calnav">
+            <button type="button" class="dp-nav" aria-label="Previous month" onclick={() => (view -= 1)}
+              ><Icon name="left" /></button
+            >
+            <button
+              type="button"
+              class="dp-nav"
+              aria-label="Next month"
+              disabled={atEnd}
+              onclick={() => (view += 1)}><Icon name="right" /></button
+            >
+          </div>
+          <div class="dp-mos">
+            {#each months as { year, month } (year * 12 + month)}
+              {const name = $derived(`${MONTHS[month]} ${year}`)}
+              <div class="dp-mo">
+                <div class="dp-mt">{name}</div>
+                <div class="dp-wk" aria-hidden="true">
+                  {#each ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] as d (d)}<span>{d}</span>{/each}
+                </div>
+                <div class="dp-days" role="group" aria-label={name}>
+                  {#each monthCells(year, month) as day, i (day ?? i)}
+                    {#if day}
+                      <button
+                        type="button"
+                        class={dayClass(day)}
+                        data-day={day}
+                        disabled={day > last}
+                        aria-pressed={dayClass(day) !== 'dp-d'}
+                        aria-label={dayLabel(day, true)}
+                        onclick={() => clickDay(day)}
+                        onkeydown={(e) => onDayKey(e, day)}>{parts(day).d}</button
+                      >
+                    {:else}
+                      <span class="dp-d blank"></span>
+                    {/if}
+                  {/each}
+                </div>
+              </div>
+            {/each}
+          </div>
+        </div>
+      </div>
+      <div class="dp-foot">
+        <span class="help" style="font-size: 13px" aria-live="polite">
+          {#if draft.to}
+            {const range = $derived({ from: draft.from, to: draft.to })}
+            {rangeLabel(range)} · {dayCount(range)} {dayCount(range) === 1 ? 'day' : 'days'}
+          {:else}
+            {dayLabel(draft.from || makeDay(2000, 0, 1), true)} – pick the last day
+          {/if}
+        </span>
+        <div style="display: flex; gap: 8px">
+          <button type="button" class="btn" onclick={() => (open = false)}>Cancel</button>
+          <button
+            type="button"
+            class="btn btn-p"
+            disabled={!draft.to}
+            onclick={() => draft.to && pick({ from: draft.from, to: draft.to })}>Apply</button
+          >
+        </div>
       </div>
     </div>
-    <div class="dp-foot">
-      <span class="help" style="font-size: 13px" aria-live="polite">
-        {#if draft.to}
-          {const range = $derived({ from: draft.from, to: draft.to })}
-          {rangeLabel(range)} · {dayCount(range)} {dayCount(range) === 1 ? 'day' : 'days'}
-        {:else}
-          {dayLabel(draft.from || makeDay(2000, 0, 1), true)} – pick the last day
-        {/if}
-      </span>
-      <div style="display: flex; gap: 8px">
-        <button type="button" class="btn" onclick={() => (open = false)}>Cancel</button>
-        <button
-          type="button"
-          class="btn btn-p"
-          disabled={!draft.to}
-          onclick={() => draft.to && pick({ from: draft.from, to: draft.to })}>Apply</button
-        >
-      </div>
-    </div>
-  </div>
+  </Popup>
 {/if}

@@ -10,7 +10,7 @@ use crate::apps::AppEntry;
 use crate::db;
 use crate::secrets::SecretKind;
 use crate::sources::store_info::{Client, MAX_SHOPS, StoreInfo};
-use crate::state::AppState;
+use crate::state::{AppState, SyncStep};
 use crate::store;
 
 /// How long to wait before asking again about a shop that failed.
@@ -18,7 +18,7 @@ const RETRY_AFTER: TimeDelta = TimeDelta::minutes(20);
 
 /// Handles up to `max_batches` batches, newest shops first.
 /// Returns whether shops are left.
-pub async fn run(state: &AppState, app: &AppEntry, max_batches: Option<usize>) -> Result<bool> {
+pub async fn run(state: &AppState, app: &AppEntry, max_batches: usize) -> Result<bool> {
     let Some(secret) = state.secrets.get(app.id, &app.code, SecretKind::StoreInfoSecret) else {
         return Ok(false);
     };
@@ -39,11 +39,11 @@ pub async fn run(state: &AppState, app: &AppEntry, max_batches: Option<usize>) -
         return Ok(false);
     }
 
+    state.update_sync(app.id, |s| s.enter(SyncStep::Emails));
     let api = Client::new(state, &app.config, &secret);
     let batches = pending.chunks(MAX_SHOPS);
     let total = batches.len();
-    let limit = max_batches.unwrap_or(total);
-    for batch in batches.take(limit) {
+    for batch in batches.take(max_batches) {
         let domains: Vec<String> = batch.iter().map(|s| s.domain.to_lowercase()).collect();
         let answers = api.fetch_bulk(&domains).await?;
         let by_domain: HashMap<String, &StoreInfo> = answers
@@ -65,6 +65,7 @@ pub async fn run(state: &AppState, app: &AppEntry, max_batches: Option<usize>) -
         tx.commit().await?;
         state.update_sync(app.id, |s| s.shops_done += batch.len() as u64);
     }
+    state.update_sync(app.id, |s| s.enter(SyncStep::Updating));
     store::refresh(state, app.id).await?;
-    Ok(total > limit)
+    Ok(total > max_batches)
 }

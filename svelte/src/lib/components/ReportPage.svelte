@@ -4,8 +4,7 @@
   } from '../api.ts';
   import { dateOf, isNew, monthOf, warningTexts } from '../format.ts';
   import {
-    type Group, type Range, addDays, dayCount, defaultReportRange, effectiveGroup, rangeLabel,
-    reportPresets,
+    type Group, type Range, addDays, dayCount, defaultRange, effectiveGroup, rangeLabel,
   } from '../interval.ts';
   import { Loader } from '../loader.svelte.ts';
   import AppIcon from './AppIcon.svelte';
@@ -15,13 +14,14 @@
   import OneTimeCards from './OneTimeCards.svelte';
   import PlanChanges from './PlanChanges.svelte';
   import PlanTable from './PlanTable.svelte';
+  import RefreshButton from './RefreshButton.svelte';
   import StatCards from './StatCards.svelte';
   import TrendChart from './TrendChart.svelte';
   import WarningsTable from './WarningsTable.svelte';
 
   let { app }: { app: AppMeta } = $props();
 
-  let period = $state<Range>(defaultReportRange());
+  let period = $state<Range>(defaultRange());
   // A chart follows the report period. Its own range lasts until the period changes.
   let traffics = $state<{ range: Range | null; group: Group | null }>({ range: null, group: null });
   let paid = $state<{ range: Range | null; group: Group | null }>({ range: null, group: null });
@@ -84,25 +84,24 @@
 
 <svelte:head><title>{app.name} — App events · Jisic</title></svelte:head>
 
-<header style="display: flex; flex-direction: column; gap: 4px">
-  <span class="stat-l">{app.name}</span>
-  <h1>App events</h1>
+<header>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span class="stat-l">{app.name}</span>
+    <h1>App events</h1>
+  </div>
+  <RefreshButton {app} />
 </header>
-
-{#if app.sync_error}
-  <Note kind="bad">Sync is failing: {app.sync_error}. Jisic keeps trying.</Note>
-{/if}
 
 {#if !ready}
   <div class="card new">
     <AppIcon name={app.name} url={app.icon_url} size={48} />
-    <h2 style="font-size: 18px">Syncing {app.name}’s event history</h2>
+    <h2 style="font-size: 18px">Getting {app.name}’s event history</h2>
     <p class="sub" style="max-width: 460px">
       {#if app.warning_counts.missing_keys}
         A key is missing, so Jisic may not be able to sync. Add it in Settings.
       {:else}
-        Jisic is pulling every event since the app launched. Numbers appear here as soon as data
-        arrives.
+        Jisic pulls history month by month, newest first. Numbers for a period appear once its
+        months are in.
       {/if}
     </p>
     <div class="track" role="progressbar" aria-label="Sync progress"><div></div></div>
@@ -125,12 +124,7 @@
       <span class="stat-l">Applies to everything below. Each trend chart can also use its own dates.</span>
     </div>
     <div class="dp-wrap">
-      <IntervalPicker
-        title="Report period"
-        presets={reportPresets()}
-        value={period}
-        onpick={pickPeriod}
-      />
+      <IntervalPicker title="Report period" value={period} onpick={pickPeriod} />
     </div>
   </div>
 
@@ -191,15 +185,22 @@
     <WarningsTable
       app={code}
       version={`${version} ${warnings.join()}`}
+      counts={app.warning_counts}
       bind:open={warningsOpen}
     />
   {/if}
 {/if}
 
 <style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
   .new {
     align-items: center;
-    padding: 40px 20px;
     gap: 12px;
     text-align: center;
   }
@@ -244,5 +245,9 @@
     gap: 12px;
     padding-top: 24px;
     border-top: 1px solid #e4e3de;
+  }
+  /* The calendar opens to the left of the button, so it needs the room there. */
+  .period .dp-wrap {
+    margin-left: auto;
   }
 </style>

@@ -38,7 +38,7 @@
         class="eye"
         aria-label="{shown ? 'Hide' : 'Show'} {rest['aria-label'] ?? label}"
         aria-controls={id}
-        onclick={() => (shown = !shown)}><Icon name={shown ? 'hide' : 'traffic'} size={18} /></button
+        onclick={() => (shown = !shown)}><Icon name={shown ? 'hide' : 'traffic'} size={16} /></button
       >
     {/if}
   </div>
@@ -57,14 +57,14 @@
     position: relative;
   }
   .has-eye {
-    padding-right: 44px;
+    padding-right: 36px;
   }
   .eye {
     position: absolute;
     top: 0;
     right: 0;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     display: flex;
     align-items: center;

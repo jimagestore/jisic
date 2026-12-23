@@ -948,6 +948,7 @@ dependencies = [
  "chrono-tz",
  "csv",
  "dotenvy",
+ "futures-util",
  "hex",
  "hmac",
  "mime_guess",

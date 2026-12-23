@@ -3,7 +3,7 @@
   import { type Metric, scaleOf, seriesOf } from '../chart.ts';
   import { moveFocus } from '../focus.ts';
   import {
-    type Group, type Range, chartPresets, columnLabel, effectiveGroup, groupName, rangeLabel,
+    type Group, type Range, columnLabel, effectiveGroup, groupName, rangeLabel,
   } from '../interval.ts';
   import type { Loader } from '../loader.svelte.ts';
   import GroupPicker from './GroupPicker.svelte';
@@ -23,8 +23,6 @@
   const uid = $props.id();
   // svelte-ignore state_referenced_locally
   let metric = $state<Metric>(tabs[0]!.id);
-  let datesOpen = $state(false);
-  let groupOpen = $state(false);
   let hover = $state<number | null>(null);
 
   const group = $derived(effectiveGroup(range, picked));
@@ -83,17 +81,9 @@
         >
       {/each}
     </div>
-    <div class="ctl">
-      <div class="dp-wrap">
-        <GroupPicker {range} value={group} bind:open={groupOpen} onpick={ongroup} />
-        <IntervalPicker
-          title="Chart range"
-          presets={chartPresets()}
-          value={range}
-          bind:open={datesOpen}
-          onpick={onrange}
-        />
-      </div>
+    <GroupPicker {range} value={group} onpick={ongroup} />
+    <div class="dp-wrap th-date">
+      <IntervalPicker title="Chart range" value={range} onpick={onrange} />
     </div>
   </div>
 
@@ -196,7 +186,7 @@
     background: #ffffff;
     border: 1px solid #e4e3de;
     border-radius: 12px;
-    padding: 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 16px;

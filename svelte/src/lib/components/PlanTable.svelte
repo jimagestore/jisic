@@ -29,49 +29,45 @@
 </script>
 
 <h3 class="cap" style="margin-top: 8px">Subscriptions</h3>
-<div class="cq">
-  <div class="sb">
-    {#each cards as c (c.label)}
-      <div class="stat">
-        <span class="stat-l"
-          >{c.label}{#if c.label === 'New'}<Tip label="What counts as new"
-              >Includes unfrozen subs. Frozen subs count as lost.</Tip
-            >{/if}</span
-        >
-        {#if c.counts}
-          {const counts = $derived(c.counts)}
-          <span class="stat-n">{c.show(sum(counts))}</span>
-          <div class="cycles">
-            {#each cycles as cycle (cycle.label)}
-              <div class="cycle">
-                <div class="line total">
-                  <span>{cycle.label}</span>
-                  <span>{c.show(sum(cycle.rows.map((p) => counts[p.i] ?? 0)))}</span>
-                </div>
-                {#each cycle.rows as p (p.i)}
-                  <div class="line plan"><span>{p.name}</span><span>{c.show(counts[p.i] ?? 0)}</span></div>
-                {/each}
+<div class="sb">
+  {#each cards as c (c.label)}
+    <div class="stat">
+      <span class="stat-l"
+        >{c.label}{#if c.label === 'New'}<Tip label="What counts as new"
+            >Includes unfrozen subs. Frozen subs count as lost.</Tip
+          >{/if}</span
+      >
+      {#if c.counts}
+        {const counts = $derived(c.counts)}
+        <span class="stat-n">{c.show(sum(counts))}</span>
+        <div class="cycles">
+          {#each cycles as cycle (cycle.label)}
+            <div class="cycle">
+              <div class="line total">
+                <span>{cycle.label}</span>
+                <span>{c.show(sum(cycle.rows.map((p) => counts[p.i] ?? 0)))}</span>
               </div>
-            {/each}
-          </div>
-        {:else}
-          <span class="sk" style="width: 60%; height: 34px"></span>
-          <span class="sk" style="height: 120px; margin-top: 6px"></span>
-        {/if}
-      </div>
-    {/each}
-  </div>
+              {#each cycle.rows as p (p.i)}
+                <div class="line plan"><span>{p.name}</span><span>{c.show(counts[p.i] ?? 0)}</span></div>
+              {/each}
+            </div>
+          {/each}
+        </div>
+      {:else}
+        <span class="sk" style="width: 60%; height: 34px"></span>
+        <span class="sk" style="height: 120px; margin-top: 6px"></span>
+      {/if}
+    </div>
+  {/each}
 </div>
-<div class="cq">
-  <div class="chg">
-    {#each changes as c (c.area)}
-      <div class="stat" style="grid-area: {c.area}">
-        <span class="stat-l">{c.label}</span>
-        {#if c.value === undefined}<span class="sk" style="width: 40%; height: 34px"></span>
-        {:else}<span class="stat-n">{c.value}</span>{/if}
-      </div>
-    {/each}
-  </div>
+<div class="chg">
+  {#each changes as c (c.area)}
+    <div class="stat" style="grid-area: {c.area}">
+      <span class="stat-l">{c.label}</span>
+      {#if c.value === undefined}<span class="sk" style="width: 40%; height: 34px"></span>
+      {:else}<span class="stat-n">{c.value}</span>{/if}
+    </div>
+  {/each}
 </div>
 <span class="stat-s"
   >Plan and cycle changes are not counted as new or lost. A change of both counts in both.</span

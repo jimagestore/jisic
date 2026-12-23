@@ -17,5 +17,13 @@
   "excluding": {
     "excluding_field": "Shop email",
     "excluding_pattern": "magestore"
+  },
+  "reviews": {
+    "app_store_handle": "ms-order-printers",
+    "competitors": [
+      { "handle": "order-printer-pro" },
+      { "handle": "vify-order-printer" },
+      { "handle": "invoice-falcon" }
+    ]
   }
 }

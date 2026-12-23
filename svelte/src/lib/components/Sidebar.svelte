@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { clock, when } from '../format.ts';
+  import { progress } from '../progress.svelte.ts';
   import { navigate, router } from '../router.svelte.ts';
   import { session } from '../session.svelte.ts';
+  import { type Tone, syncView } from '../syncView.ts';
   import AppPicker from './AppPicker.svelte';
   import Icon, { type IconName } from './Icon.svelte';
 
@@ -13,26 +14,16 @@
   ];
 
   const app = $derived(session.app);
+  const DOTS: Record<Tone, string> = {
+    muted: '#4cc38a',
+    ok: '#4cc38a',
+    busy: '#e0a945',
+    bad: '#e5837a',
+  };
   const sync = $derived.by(() => {
-    if (session.metaError) return { color: '#e5837a', text: 'Cannot reach the server', detail: '' };
-    if (!app) return null;
-    const s = app.sync;
-    const times = [
-      s.events_at && `Partner API ${clock(s.events_at)}`,
-      s.shops_at && `Store-info ${clock(s.shops_at)}`,
-    ].filter(Boolean);
-    const detail = times.join(' · ');
-    if (app.sync_error) return { color: '#e5837a', text: 'Sync failed', detail };
-    if (!s.events_at) return { color: '#e0a945', text: 'First sync running', detail: '' };
-    if (!s.backfill_done) return { color: '#e0a945', text: 'Loading history', detail };
-    if (s.shops_total > 0)
-      return {
-        color: '#e0a945',
-        text: `Loading store-info ${s.shops_done}/${s.shops_total}`,
-        detail,
-      };
-    const last = s.shops_at && s.shops_at > s.events_at ? s.shops_at : s.events_at;
-    return { color: '#4cc38a', text: `Synced · ${when(last)}`, detail };
+    if (session.metaError)
+      return { text: 'Cannot reach the server', tone: 'bad' as const, percent: null, detail: '' };
+    return app && syncView(app, progress.events, progress.extra).side;
   });
 
   function pick(code: string) {
@@ -66,12 +57,21 @@
       <span class="item soon"><Icon name={s.icon} size={18} stroke={1.75} />{s.label}</span>
     {/each}
   </div>
-  <div class="items" style="margin-top: auto">
-    {@render item('Settings', 'settings', '/settings/apps', inSettings)}
-  </div>
+  <!-- Hidden, not grayed out, for viewers who signed in with the Report password. -->
+  {#if session.status?.settings}
+    <div class="items" style="margin-top: auto">
+      {@render item('Settings', 'settings', '/settings/apps', inSettings)}
+    </div>
+  {/if}
   {#if sync}
-    <div class="sync">
-      <div class="state"><span class="dot" style="--c: {sync.color}"></span>{sync.text}</div>
+    <div class="sync" style={session.status?.settings ? '' : 'margin-top: auto'}>
+      <div class={['state', sync.tone]}>
+        <span class="dot" style="--c: {DOTS[sync.tone]}"></span>
+        <span class="text" title={sync.text}>{sync.text}</span>
+      </div>
+      {#if sync.percent !== null}
+        <span class="bar" aria-hidden="true"><span style="width: {sync.percent}%"></span></span>
+      {/if}
       {#if sync.detail}<span class="detail">{sync.detail}</span>{/if}
     </div>
   {/if}
@@ -174,7 +174,32 @@
     font-size: 12px;
     font-weight: 500;
   }
+  .state.busy {
+    color: #a9c0ff;
+  }
+  .state.bad {
+    color: #f29a8f;
+  }
+  .state .text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bar {
+    height: 4px;
+    margin: 2px 0 2px 16px;
+    border-radius: 999px;
+    background: #34342e;
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #2452c9;
+  }
   .state .dot {
+    flex: none;
     background: var(--c);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
   }

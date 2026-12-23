@@ -32,6 +32,24 @@ pub struct AppConfig {
     pub pricing: Pricing,
     #[serde(default)]
     pub excluding: Excluding,
+    #[serde(default)]
+    pub reviews: Reviews,
+}
+
+/// App Store pages to read reviews from. A handle is the part of the link after
+/// `apps.shopify.com/`.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Reviews {
+    /// Empty: the reviews of this app are not read.
+    #[serde(default)]
+    pub app_store_handle: String,
+    #[serde(default)]
+    pub competitors: Vec<Competitor>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Competitor {
+    pub handle: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -150,6 +168,44 @@ fn regex_reason(e: &regex::Error) -> String {
     last.trim().trim_start_matches("error: ").to_owned()
 }
 
+/// Takes the handle out of a pasted App Store link. Other text is only trimmed.
+fn to_handle(text: &str) -> String {
+    let text = text.trim();
+    let after_host = text.split_once("apps.shopify.com/").map_or(text, |(_, path)| path);
+    after_host.split(['/', '?', '#']).next().unwrap_or_default().to_owned()
+}
+
+pub fn valid_handle(handle: &str) -> bool {
+    !handle.is_empty()
+        && handle.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+fn check_reviews(reviews: &mut Reviews, errors: &mut Vec<FieldError>) {
+    let own = to_handle(&reviews.app_store_handle);
+    let mut seen: Vec<String> = Vec::new();
+    let mut check = |field: String, handle: &str| {
+        let problem = if handle.is_empty() {
+            "Enter a handle."
+        } else if !valid_handle(handle) {
+            "Lowercase letters, numbers and hyphens only."
+        } else if seen.iter().any(|s| s == handle) {
+            "This handle is already used."
+        } else {
+            seen.push(handle.to_owned());
+            return;
+        };
+        errors.push(FieldError::new(field, problem));
+    };
+    if !own.is_empty() {
+        check("reviews.app_store_handle".into(), &own);
+    }
+    for (i, competitor) in reviews.competitors.iter_mut().enumerate() {
+        competitor.handle = to_handle(&competitor.handle);
+        check(format!("reviews.competitors[{i}].handle"), &competitor.handle);
+    }
+    reviews.app_store_handle = own;
+}
+
 /// Checks a config and compiles its patterns. Errors point to the exact field.
 pub fn validate(json: Value) -> std::result::Result<(AppConfig, Compiled), Vec<FieldError>> {
     let mut config: AppConfig = serde_json::from_value(json)
@@ -196,6 +252,7 @@ pub fn validate(json: Value) -> std::result::Result<(AppConfig, Compiled), Vec<F
     {
         errors.push(FieldError::new("icon_url", "Must be an https:// link."));
     }
+    check_reviews(&mut config.reviews, &mut errors);
 
     let ignore_case = !config.case_sensitive_regex;
     let mut compile = |field: String, pattern: &str| -> Option<Regex> {
@@ -779,10 +836,34 @@ mod tests {
     }
 
     #[test]
+    fn review_handles() {
+        // A config from before this group is still valid.
+        assert_eq!(validate(config()).unwrap().0.reviews, Reviews::default());
+
+        let mut json = config();
+        json["reviews"] = json!({
+            "app_store_handle": " https://apps.shopify.com/my-app/reviews?page=2 ",
+            "competitors": [{"handle": "other-app"}, {"handle": "https://apps.shopify.com/third-1#x"}]
+        });
+        let reviews = validate(json.clone()).unwrap().0.reviews;
+        assert_eq!(reviews.app_store_handle, "my-app");
+        assert_eq!(reviews.competitors[1].handle, "third-1");
+
+        json["reviews"]["competitors"] =
+            json!([{"handle": "my-app"}, {"handle": "Other"}, {"handle": ""}, {"handle": "ok"}]);
+        assert_eq!(
+            fields(json),
+            [0, 1, 2].map(|i| format!("reviews.competitors[{i}].handle"))
+        );
+    }
+
+    #[test]
     fn seed_files_are_valid() {
         for code in ["sbm", "spop"] {
             let text = std::fs::read_to_string(format!("seed/{code}.json")).unwrap();
-            validate(serde_json::from_str(&text).unwrap()).unwrap();
+            let (config, _) = validate(serde_json::from_str(&text).unwrap()).unwrap();
+            assert!(!config.reviews.app_store_handle.is_empty());
+            assert_eq!(config.reviews.competitors.len(), 3);
         }
     }
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { trapFocus } from '../focus.ts';
+  import { overlay } from '../focus.ts';
 
   let { title, onclose, children }: { title: string; onclose: () => void; children: Snippet } =
     $props();
@@ -9,9 +9,9 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && onclose()} />
 
-<div class="back">
+<div class="back" {@attach overlay}>
   <div class="scrim2" role="presentation" onclick={onclose}></div>
-  <div class="card" role="dialog" aria-modal="true" aria-labelledby={id} {@attach trapFocus}>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby={id}>
     <h2 {id} style="font-size: 18px">{title}</h2>
     {@render children()}
   </div>
@@ -35,7 +35,6 @@
   .card {
     position: relative;
     width: min(480px, 100%);
-    padding: 24px;
     gap: 18px;
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
   }

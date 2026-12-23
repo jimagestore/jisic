@@ -1,5 +1,6 @@
 //! Outgoing API calls.
 
+pub mod app_store;
 pub mod partner_api;
 pub mod store_info;
 
@@ -120,6 +121,8 @@ pub struct Limiters {
     pub partner_api: Limiter,
     /// Documented limit: 10 requests per minute.
     pub store_info: Limiter,
+    /// No documented limit. Slow on purpose.
+    pub app_store: Limiter,
 }
 
 impl Default for Limiters {
@@ -127,6 +130,7 @@ impl Default for Limiters {
         Self {
             partner_api: Limiter::new(Duration::from_millis(260)),
             store_info: Limiter::new(Duration::from_millis(6_100)),
+            app_store: Limiter::new(Duration::from_secs(1)),
         }
     }
 }

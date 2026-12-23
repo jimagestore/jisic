@@ -46,34 +46,20 @@ export function dayCount({ from, to }: Range): number {
 /** The last `count` days, today included. */
 const lastDays = (now: Day, count: number): Range => ({ from: addDays(now, 1 - count), to: now });
 
-/** Whole calendar months before the current one. */
-function lastMonths(now: Day, count: number): Range {
+/** One list for the report period and every chart. */
+export function presets(now = today()): Preset[] {
   const { y, m } = parts(now);
-  return { from: makeDay(y, m - count, 1), to: makeDay(y, m, 0) };
-}
-
-export function reportPresets(now = today()): Preset[] {
   return [
     { id: '7d', label: 'Last 7 days', ...lastDays(now, 7) },
-    { id: '1m', label: 'Last month', ...lastMonths(now, 1) },
-    { id: '3m', label: 'Last 3 months', ...lastMonths(now, 3) },
-    { id: '12m', label: 'Last 12 months', ...lastMonths(now, 12) },
-  ];
-}
-
-export function chartPresets(now = today()): Preset[] {
-  return [
     { id: '30d', label: 'Last 30 days', ...lastDays(now, 30) },
     { id: '90d', label: 'Last 90 days', ...lastDays(now, 90) },
-    { id: '6m', label: 'Last 6 months', ...lastMonths(now, 6) },
-    { id: '12m', label: 'Last 12 months', ...lastMonths(now, 12) },
-    { id: '24m', label: 'Last 24 months', ...lastMonths(now, 24) },
+    { id: 'ytd', label: 'This year', from: makeDay(y, 0, 1), to: now },
+    // From the first day of a month, so that a chart has 24 columns.
+    { id: '2y', label: '2 years', from: makeDay(y, m - 23, 1), to: now },
   ];
 }
 
-export function defaultReportRange(now = today()): Range {
-  return lastMonths(now, 1);
-}
+export const defaultRange = (now = today()): Range => lastDays(now, 30);
 
 export const sameRange = (a: Range, b: Range) => a.from === b.from && a.to === b.to;
 

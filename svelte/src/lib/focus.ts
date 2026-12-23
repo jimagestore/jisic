@@ -30,6 +30,26 @@ export function trapFocus(node: HTMLElement) {
   };
 }
 
+/**
+ * Moves a popup out of every container element: a container would hold elements with
+ * `position: fixed` inside itself instead of on the screen.
+ * Returns what to do when the popup closes: Svelte does not find a moved node by itself.
+ */
+function moveToBody(node: HTMLElement) {
+  document.body.append(node);
+  return () => node.remove();
+}
+
+/** For a popup that covers the whole screen. */
+export function overlay(node: HTMLElement) {
+  const remove = moveToBody(node);
+  const release = trapFocus(node);
+  return () => {
+    release();
+    remove();
+  };
+}
+
 /** Arrow keys, Home and End move the focus between `[role=option]` or `[role=tab]` items. */
 export function moveFocus(e: KeyboardEvent, selector: string): HTMLElement | null {
   const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];

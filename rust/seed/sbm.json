@@ -21,5 +21,13 @@
   "excluding": {
     "excluding_field": "Shop email",
     "excluding_pattern": "magestore"
+  },
+  "reviews": {
+    "app_store_handle": "barcode-management",
+    "competitors": [
+      { "handle": "delta-retail-barcode" },
+      { "handle": "easyscan-inventory-and-order" },
+      { "handle": "yanet-barcode-labels" }
+    ]
   }
 }

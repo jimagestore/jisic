@@ -39,6 +39,7 @@ async fn main() -> Result<()> {
     tracing::info!("Jisic is running on http://localhost:{}", address.port());
 
     tokio::spawn(jobs::run(state.clone(), start));
+    let stopping = state.stopping.clone();
     let app = api::router(state)
         .fallback(web::fallback)
         .layer(axum::middleware::map_response(web::security_headers));
@@ -46,8 +47,10 @@ async fn main() -> Result<()> {
         listener,
         app.into_make_service_with_connect_info::<SocketAddr>(),
     )
-    .with_graceful_shutdown(async {
+    .with_graceful_shutdown(async move {
         let _ = tokio::signal::ctrl_c().await;
+        // Progress streams never end by themselves and would hold up the exit.
+        stopping.send_replace(true);
     })
     .await?;
     Ok(())
