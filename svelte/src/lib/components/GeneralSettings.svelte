@@ -128,7 +128,7 @@
         autocomplete="new-password"
         bind:value={next}
         error={errors.new}
-        help="At least 12 characters."
+        help="At least 6 characters."
         required
       />
       <Field
@@ -165,7 +165,7 @@
         autocomplete="new-password"
         bind:value={report}
         error={errors.password}
-        help="At least 12 characters."
+        help="At least 6 characters."
         required
       />
       <Field

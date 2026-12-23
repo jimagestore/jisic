@@ -20,7 +20,7 @@ use crate::settings::{PASSWORD_HASH, REPORT_PASSWORD_HASH};
 use crate::state::AppState;
 
 pub const SESSION_TTL: Duration = Duration::from_secs(30 * 60);
-pub const MIN_PASSWORD_LEN: usize = 12;
+pub const MIN_PASSWORD_LEN: usize = 6;
 const MAX_FAILURES: usize = 5;
 const FAILURE_WINDOW: Duration = Duration::from_secs(60);
 const COOKIE: &str = "jisic_session";
@@ -191,7 +191,7 @@ pub async fn check_password(db: &SqlitePool, scope: Scope, password: &str) -> Re
 
 pub fn check_new_password(field: &str, password: &str) -> Result<(), ApiError> {
     if password.chars().count() < MIN_PASSWORD_LEN {
-        return Err(ApiError::field(field, "At least 12 characters."));
+        return Err(ApiError::field(field, "At least 6 characters."));
     }
     Ok(())
 }

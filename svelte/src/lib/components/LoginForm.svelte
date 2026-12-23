@@ -101,7 +101,7 @@
       type="password"
       bind:value={password}
       error={errors.password}
-      help={firstRun ? 'At least 12 characters.' : undefined}
+      help={firstRun ? 'At least 6 characters.' : undefined}
       autocomplete={firstRun ? 'new-password' : 'current-password'}
       disabled={wait > 0}
       required
