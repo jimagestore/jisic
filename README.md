@@ -6,6 +6,7 @@ One Rust binary serves the API and the Svelte page.
 
 - [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P)
 - [UI design](https://claude.ai/artifact/4MGgLq27M56gAoppXUH2FZ)
+- [Changelog](CHANGELOG.md): what is implemented, compared with the two documents
 
 ## Install the tools
 
