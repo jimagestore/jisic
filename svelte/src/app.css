@@ -83,6 +83,8 @@ h3 {
   flex-direction: column;
   gap: 24px;
   max-width: 1240px;
+  /* On wide screens the content sits in the middle of the free space. */
+  margin: 0 auto;
   min-width: 0;
   padding: 24px 32px 48px;
 }

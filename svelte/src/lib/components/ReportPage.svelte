@@ -22,7 +22,7 @@
   let { app }: { app: AppMeta } = $props();
 
   let period = $state<Range>(defaultReportRange());
-  // A chart follows the report period until it gets its own range.
+  // A chart follows the report period. Its own range lasts until the period changes.
   let traffics = $state<{ range: Range | null; group: Group | null }>({ range: null, group: null });
   let paid = $state<{ range: Range | null; group: Group | null }>({ range: null, group: null });
   let warningsOpen = $state(false);
@@ -68,6 +68,12 @@
   );
   const prev = $derived(prevPartial ? null : (data?.prev ?? null));
   const warnings = $derived(warningTexts(app.warning_counts));
+
+  function pickPeriod(range: Range) {
+    period = range;
+    traffics.range = null;
+    paid.range = null;
+  }
 
   function showWarnings(e: MouseEvent) {
     e.preventDefault();
@@ -116,14 +122,14 @@
   <div role="group" aria-labelledby="period" class="period">
     <div style="display: flex; flex-direction: column; gap: 2px">
       <span id="period" class="cap">Report period</span>
-      <span class="stat-l">Applies to all numbers below except the trend charts</span>
+      <span class="stat-l">Applies to everything below. Each trend chart can also use its own dates.</span>
     </div>
     <div class="dp-wrap">
       <IntervalPicker
         title="Report period"
         presets={reportPresets()}
         value={period}
-        onpick={(range) => (period = range)}
+        onpick={pickPeriod}
       />
     </div>
   </div>
