@@ -5,14 +5,17 @@ pub mod store_info;
 
 use std::time::Duration;
 
+use reqwest::StatusCode;
 use reqwest::header::HeaderMap;
 use tokio::sync::Mutex;
 use tokio::time::Instant;
 
 #[derive(Debug)]
 pub enum SourceError {
-    /// The key was refused.
-    Unauthorized,
+    /// The key was refused. Holds the raw answer.
+    Unauthorized(String),
+    /// Any other answer we cannot use. `message` is short and goes to logs.
+    Refused { message: String, raw: String },
     /// The API says the requested time is older than what it keeps.
     PastRetention(String),
     Other(String),
@@ -21,13 +24,49 @@ pub enum SourceError {
 impl std::fmt::Display for SourceError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Unauthorized => f.write_str("the API rejected the key"),
-            Self::PastRetention(m) | Self::Other(m) => f.write_str(m),
+            Self::Unauthorized(_) => f.write_str("the API rejected the key"),
+            Self::Refused { message, .. } | Self::PastRetention(message) | Self::Other(message) => {
+                f.write_str(message)
+            }
         }
     }
 }
 
 impl std::error::Error for SourceError {}
+
+impl SourceError {
+    /// The answer as the API sent it, if there was one.
+    pub fn raw(&self) -> Option<&str> {
+        match self {
+            Self::Unauthorized(raw) | Self::Refused { raw, .. } => Some(raw),
+            Self::PastRetention(_) | Self::Other(_) => None,
+        }
+    }
+}
+
+/// An error page can be huge, so its end is cut.
+const MAX_RAW_CHARS: usize = 5_000;
+
+/// Status line and body, as shown to the user.
+fn raw_answer(status: StatusCode, body: &str) -> String {
+    let body = body.trim();
+    let mut raw = format!("HTTP {status}\n");
+    match body.char_indices().nth(MAX_RAW_CHARS) {
+        Some((end, _)) => {
+            raw.push_str(&body[..end]);
+            raw.push('…');
+        }
+        None if body.is_empty() => raw.push_str("(empty body)"),
+        None => raw.push_str(body),
+    }
+    raw
+}
+
+/// Reads the body of an answer we cannot use.
+async fn read_raw(response: reqwest::Response) -> String {
+    let status = response.status();
+    raw_answer(status, &response.text().await.unwrap_or_default())
+}
 
 impl From<reqwest::Error> for SourceError {
     fn from(e: reqwest::Error) -> Self {
@@ -112,11 +151,12 @@ async fn send(
                 let pause = retry_after(r.headers()).unwrap_or(backoff);
                 tracing::warn!("Rate limited, waiting {pause:?}");
                 limiter.pause(pause).await;
-                (SourceError::Other("the API is rate limiting us".into()), pause)
+                let message = "the API is rate limiting us".into();
+                (SourceError::Refused { message, raw: read_raw(r).await }, pause)
             }
             Ok(r) if r.status().is_server_error() => {
                 let message = format!("the API answered {}", r.status());
-                (SourceError::Other(message), backoff)
+                (SourceError::Refused { message, raw: read_raw(r).await }, backoff)
             }
             Ok(r) => return Ok(r),
             Err(e) => (e.into(), backoff),
@@ -126,5 +166,23 @@ async fn send(
         }
         attempt += 1;
         tokio::time::sleep(pause).await;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn raw_answer_keeps_the_body_and_cuts_a_huge_one() {
+        let status = StatusCode::UNAUTHORIZED;
+        assert_eq!(
+            raw_answer(status, "{\"error\":\"unauthorized\"}\n"),
+            "HTTP 401 Unauthorized\n{\"error\":\"unauthorized\"}"
+        );
+        assert_eq!(raw_answer(status, ""), "HTTP 401 Unauthorized\n(empty body)");
+        let cut = raw_answer(status, &"é".repeat(MAX_RAW_CHARS + 1));
+        assert_eq!(cut.chars().filter(|&c| c == 'é').count(), MAX_RAW_CHARS);
+        assert!(cut.ends_with('…'));
     }
 }

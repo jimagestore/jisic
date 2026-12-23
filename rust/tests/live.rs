@@ -84,7 +84,7 @@ async fn partner_api_rejects_a_wrong_token() -> Result<()> {
     let version = General::default().partner_api_version;
     let (_, config) = seeds()?.remove(0);
     let api = partner_api::Client::new(&state, &config, "prtapi_wrong", &version);
-    assert!(matches!(api.check().await, Err(SourceError::Unauthorized)));
+    assert!(matches!(api.check().await, Err(SourceError::Unauthorized(_))));
     Ok(())
 }
 

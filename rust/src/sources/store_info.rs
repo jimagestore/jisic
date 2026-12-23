@@ -5,7 +5,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
-use super::{Limiters, SourceError, send};
+use super::{Limiters, SourceError, raw_answer, read_raw, send};
 use crate::apps::AppConfig;
 use crate::state::AppState;
 
@@ -62,11 +62,17 @@ impl<'a> Client<'a> {
         })
         .await?;
         if response.status() == 401 {
-            let answer: Value = response.json().await.unwrap_or_default();
+            let status = response.status();
+            let text = response.text().await.unwrap_or_default();
+            let raw = raw_answer(status, &text);
+            let answer: Value = serde_json::from_str(&text).unwrap_or_default();
             return Err(if answer["error"] == "request_expired" {
-                SourceError::Other("the clock of this machine is wrong".into())
+                SourceError::Refused {
+                    message: "the clock of this machine is wrong".into(),
+                    raw,
+                }
             } else {
-                SourceError::Unauthorized
+                SourceError::Unauthorized(raw)
             });
         }
         Ok(response)
@@ -78,10 +84,13 @@ impl<'a> Client<'a> {
         let response = self.post(1, &["example.myshopify.com".into()]).await?;
         match response.status().as_u16() {
             200 | 400 => Ok(()),
-            _ => Err(SourceError::Other(format!(
-                "the API answered {}, check the store-info URL",
-                response.status()
-            ))),
+            _ => Err(SourceError::Refused {
+                message: format!(
+                    "the API answered {}, check the store-info URL",
+                    response.status()
+                ),
+                raw: read_raw(response).await,
+            }),
         }
     }
 
@@ -89,10 +98,10 @@ impl<'a> Client<'a> {
     pub async fn fetch_bulk(&self, domains: &[String]) -> Result<Vec<StoreInfo>, SourceError> {
         let response = self.post(4, domains).await?;
         if !response.status().is_success() {
-            return Err(SourceError::Other(format!(
-                "store-info answered {}",
-                response.status()
-            )));
+            return Err(SourceError::Refused {
+                message: format!("store-info answered {}", response.status()),
+                raw: read_raw(response).await,
+            });
         }
         let answer: Value = response.json().await?;
         let stores = answer["stores"]

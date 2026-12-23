@@ -4,7 +4,7 @@ use chrono::{DateTime, Utc};
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-use super::{Limiters, SourceError, send};
+use super::{Limiters, SourceError, raw_answer, send};
 use crate::apps::AppConfig;
 use crate::db::to_text;
 use crate::state::AppState;
@@ -105,30 +105,34 @@ impl<'a> Client<'a> {
         })
         .await?;
         let status = response.status();
+        let text = response.text().await?;
+        let refused = |message: String| SourceError::Refused {
+            message,
+            raw: raw_answer(status, &text),
+        };
         if status == 401 || status == 403 {
-            return Err(SourceError::Unauthorized);
+            return Err(SourceError::Unauthorized(raw_answer(status, &text)));
         }
         if status == 404 {
-            return Err(SourceError::Other(
-                "the API answered 404, check Partner ID and API version".into(),
-            ));
+            return Err(refused("the API answered 404, check Partner ID and API version".into()));
         }
         if !status.is_success() {
-            return Err(SourceError::Other(format!("the API answered {status}")));
+            return Err(refused(format!("the API answered {status}")));
         }
-        let mut answer: Value = response.json().await?;
+        let mut answer: Value =
+            serde_json::from_str(&text).map_err(|_| refused("the API answer is not JSON".into()))?;
         if let Some(error) = answer["errors"].as_array().and_then(|e| e.first()) {
             let message = error["message"].as_str().unwrap_or("unknown GraphQL error");
             let lower = message.to_lowercase();
             return Err(if lower.contains("retention") || lower.contains("too far in the past") {
                 SourceError::PastRetention(message.to_owned())
             } else {
-                SourceError::Other(message.to_owned())
+                refused(message.to_owned())
             });
         }
         let app = answer["data"]["app"].take();
         if app.is_null() {
-            return Err(SourceError::Other(
+            return Err(refused(
                 "this partner account has no app with that Partner app ID".into(),
             ));
         }

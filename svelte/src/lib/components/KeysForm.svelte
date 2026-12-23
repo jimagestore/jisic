@@ -78,6 +78,7 @@
           <Field
             label="New key"
             type="password"
+            reveal
             autocomplete="off"
             aria-label="New {TITLES[s.kind]}"
             bind:value={values[s.kind]}

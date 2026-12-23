@@ -158,7 +158,8 @@ impl Secrets {
     }
 }
 
-/// Tries a key against its API. The error is a message for the user.
+/// Tries a key against its API. The error is a message for the user: one line,
+/// then the raw answer of the API if there is one.
 pub async fn check(
     state: &AppState,
     config: &AppConfig,
@@ -183,9 +184,15 @@ pub async fn check(
         }
         SecretKind::StoreInfoSecret => store_info::Client::new(state, config, value).check().await,
     };
-    result.map_err(|e| match e {
-        SourceError::Unauthorized => "The API rejected this key.".into(),
-        other => format!("Could not test the key: {other}"),
+    result.map_err(|e| {
+        let message = match &e {
+            SourceError::Unauthorized(_) => "The API rejected this key.".into(),
+            other => format!("Could not test the key: {other}"),
+        };
+        match e.raw() {
+            Some(raw) => format!("{message}\n{raw}"),
+            None => message,
+        }
     })
 }
 

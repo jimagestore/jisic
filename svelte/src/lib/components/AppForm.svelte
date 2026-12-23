@@ -57,6 +57,7 @@
       <Field
         label="Partner API token"
         type="password"
+        reveal
         autocomplete="off"
         bind:value={token}
         error={errors.partner_token}
@@ -64,6 +65,7 @@
       <Field
         label="Store-info shared secret"
         type="password"
+        reveal
         autocomplete="off"
         bind:value={secret}
         error={errors.store_info_secret}

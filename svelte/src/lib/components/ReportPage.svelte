@@ -155,7 +155,7 @@
       range={traffics.range ?? period}
       picked={traffics.group}
       loader={trafficSeries}
-      onrange={(range) => (traffics.range = range)}
+      onrange={(range) => { traffics.range = range; }}
       ongroup={(group) => (traffics.group = group)}
     />
   </section>
@@ -172,7 +172,7 @@
       range={paid.range ?? period}
       picked={paid.group}
       loader={paidSeries}
-      onrange={(range) => (paid.range = range)}
+      onrange={(range) => { paid.range = range; }}
       ongroup={(group) => (paid.group = group)}
     />
     <h3 class="cap">Details</h3>
