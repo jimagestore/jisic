@@ -6,7 +6,7 @@ What Jisic has implemented, compared with its two design documents. Read this fi
 
 | Document | Implemented version | Where the version is |
 | --- | --- | --- |
-| [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P), tab Events Analytics | rev 314 | `rev` of the `<doc>` element |
+| [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P), tab Events Analytics | rev 315 | `rev` of the `<doc>` element |
 | Technical design, tab Reviews Analytics | rev 69 | The same, each tab has its own |
 | [UI design](https://claude.ai/artifact/4MGgLq27M56gAoppXUH2FZ) | 1798098052-db19 | `version` of the artifact |
 
@@ -106,7 +106,6 @@ The code does these things on purpose. Do not "fix" them to match the document w
 | Live progress | Server-Sent Events only | When no message arrives in 4 seconds, the page asks `/api/progress` for JSON every 2 to 15 seconds. Cloudflare quick tunnels hold streams back |
 | Refresh request | Sent to the job through a channel | Stored as state `queued`, then the job is woken up. The effect is the same |
 | Emails in one refresh | All | Up to 250 shops, or 50 while history loads. The rest follows in the background |
-| Default period and presets | Technical design: Last month, and other presets for charts. UI design: Last 30 days, one list for all | Follows the UI design, which is newer |
 | Last 90 days grouped by week | 13 columns | 14 when the range touches 14 calendar weeks |
 | Check of App Store handles | A handle with an error cannot be saved | It can be saved when the App Store does not answer. An unknown handle cannot |
 | Help text of Plans | "Price 0 = free plan, not counted as a sub." | Also says "Monthly price." |
@@ -129,6 +128,12 @@ The code does these things on purpose. Do not "fix" them to match the document w
 ## History
 
 Newest first. Each entry says what changed, and which document versions it covers.
+
+### 2026-12-24: Last 7 days is the default period
+
+Events Analytics rev 315. The screens of the UI design still show 30 days as an example.
+
+- App events and Reviews open with Last 7 days instead of Last 30 days
 
 ### 2026-12-24: Last 7, 30 and 90 days end yesterday
 

@@ -62,7 +62,7 @@ export function presets(now = today()): Preset[] {
   ];
 }
 
-export const defaultRange = (now = today()): Range => lastDays(now, 30);
+export const defaultRange = (now = today()): Range => lastDays(now, 7);
 
 export const sameRange = (a: Range, b: Range) => a.from === b.from && a.to === b.to;
 

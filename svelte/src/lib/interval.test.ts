@@ -21,7 +21,7 @@ test('presets', () => {
   assert.equal(ranges('2027-01-05')['7d'], '2026-12-29 2027-01-04');
   assert.equal(ranges('2027-01-05').ytd, '2027-01-01 2027-01-05');
   assert.equal(ranges('2027-01-05')['2y'], '2025-02-01 2027-01-05');
-  assert.deepEqual(defaultRange(NOW), { from: '2026-11-01', to: '2026-11-30' });
+  assert.deepEqual(defaultRange(NOW), { from: '2026-11-24', to: '2026-11-30' });
 });
 
 test('presets get the default groups of the UI design', () => {
