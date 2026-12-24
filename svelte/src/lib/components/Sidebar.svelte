@@ -7,8 +7,8 @@
   import Icon, { type IconName } from './Icon.svelte';
 
   const inSettings = $derived(router.path.startsWith('/settings'));
+  const inReviews = $derived(router.path.startsWith('/reviews'));
   const SOON: { label: string; icon: IconName }[] = [
-    { label: 'Reviews', icon: 'reviews' },
     { label: 'Earnings', icon: 'earnings' },
     { label: 'Traffic', icon: 'traffic' },
   ];
@@ -23,7 +23,7 @@
   const sync = $derived.by(() => {
     if (session.metaError)
       return { text: 'Cannot reach the server', tone: 'bad' as const, percent: null, detail: '' };
-    return app && syncView(app, progress.events, progress.extra).side;
+    return app && syncView(app, progress.now?.events ?? null, progress.extra('events')).side;
   });
 
   function pick(code: string) {
@@ -49,10 +49,11 @@
   <AppPicker apps={session.apps ?? []} {app} onpick={pick} />
   <div class="items">
     <span class="head">Reports</span>
-    {@render item('App events', 'events', '/', !inSettings)}
+    {@render item('App events', 'events', '/', !inSettings && !inReviews)}
+    {@render item('Reviews', 'reviews', '/reviews', inReviews)}
   </div>
   <div class="items">
-    <span class="head" style="color: #8a8983">Coming soon</span>
+    <span class="head" style="color: #6e6d66">Coming soon</span>
     {#each SOON as s (s.label)}
       <span class="item soon"><Icon name={s.icon} size={18} stroke={1.75} />{s.label}</span>
     {/each}
@@ -117,7 +118,7 @@
     padding: 0 10px 6px;
     color: #8a8983;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -140,7 +141,6 @@
   .item.on {
     background: #2d2d27;
     color: #ffffff;
-    font-weight: 600;
   }
   .item.on::before {
     position: absolute;
@@ -196,7 +196,7 @@
     display: block;
     height: 100%;
     border-radius: 999px;
-    background: #2452c9;
+    background: #3652ba;
   }
   .state .dot {
     flex: none;

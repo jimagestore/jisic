@@ -45,6 +45,19 @@ pub struct Reviews {
     pub app_store_handle: String,
     #[serde(default)]
     pub competitors: Vec<Competitor>,
+    /// Used to guess why a review is bad.
+    #[serde(default)]
+    pub bad_reasons: Vec<BadReason>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct BadReason {
+    /// Kept with the reviews, so it never changes. Empty for a new reason: the
+    /// server makes a code that was never used before.
+    #[serde(default)]
+    pub code: String,
+    pub name: String,
+    pub regex_pattern: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -123,6 +136,8 @@ pub struct Compiled {
     packs: Vec<Regex>,
     yearly: Regex,
     excluding: Option<Regex>,
+    /// In the order of `reviews.bad_reasons`.
+    pub bad_reasons: Vec<Regex>,
 }
 
 #[derive(Debug, Clone)]
@@ -206,6 +221,26 @@ fn check_reviews(reviews: &mut Reviews, errors: &mut Vec<FieldError>) {
     reviews.app_store_handle = own;
 }
 
+fn check_reasons(reasons: &mut [BadReason], errors: &mut Vec<FieldError>) {
+    for i in 0..reasons.len() {
+        let (before, rest) = reasons.split_at_mut(i);
+        let reason = &mut rest[0];
+        reason.name = reason.name.trim().to_owned();
+        if reason.code.is_empty() {
+            reason.code = format!("r_{:08x}", rand::random::<u32>());
+        }
+        let problem = if reason.name.is_empty() {
+            "Enter a name."
+        } else if before.iter().any(|other| other.code == reason.code) {
+            // Only an imported file can do this: the code is not on the page.
+            "Another reason has the same code."
+        } else {
+            continue;
+        };
+        errors.push(FieldError::new(format!("reviews.bad_reasons[{i}].name"), problem));
+    }
+}
+
 /// Checks a config and compiles its patterns. Errors point to the exact field.
 pub fn validate(json: Value) -> std::result::Result<(AppConfig, Compiled), Vec<FieldError>> {
     let mut config: AppConfig = serde_json::from_value(json)
@@ -253,6 +288,7 @@ pub fn validate(json: Value) -> std::result::Result<(AppConfig, Compiled), Vec<F
         errors.push(FieldError::new("icon_url", "Must be an https:// link."));
     }
     check_reviews(&mut config.reviews, &mut errors);
+    check_reasons(&mut config.reviews.bad_reasons, &mut errors);
 
     let ignore_case = !config.case_sensitive_regex;
     let mut compile = |field: String, pattern: &str| -> Option<Regex> {
@@ -290,6 +326,17 @@ pub fn validate(json: Value) -> std::result::Result<(AppConfig, Compiled), Vec<F
         pattern => compile("excluding.excluding_pattern".into(), pattern),
     };
 
+    let bad_reasons: Vec<Option<Regex>> = config
+        .reviews
+        .bad_reasons
+        .iter()
+        .enumerate()
+        .map(|(i, r)| {
+            let field = format!("reviews.bad_reasons[{i}].regex_pattern");
+            compile(field, &r.regex_pattern)
+        })
+        .collect();
+
     if config.excluding.excluding_field != EXCLUDING_FIELD {
         errors.push(FieldError::new(
             "excluding.excluding_field",
@@ -324,6 +371,7 @@ pub fn validate(json: Value) -> std::result::Result<(AppConfig, Compiled), Vec<F
         packs: packs.into_iter().flatten().collect(),
         yearly,
         excluding,
+        bad_reasons: bad_reasons.into_iter().flatten().collect(),
     };
     Ok((config, compiled))
 }
@@ -719,7 +767,7 @@ pub async fn delete(
     tx.commit().await?;
     state.apps.write().unwrap().apps.remove(code);
     state.secrets.forget(entry.id);
-    state.sync.write().unwrap().remove(&entry.id);
+    state.progress.write().unwrap().remove(&entry.id);
     Ok(())
 }
 
@@ -858,12 +906,43 @@ mod tests {
     }
 
     #[test]
+    fn bad_review_reasons() {
+        let mut json = config();
+        json["reviews"] = json!({"bad_reasons": [
+            {"code": "bug", "name": " Bug ", "regex_pattern": "crash"},
+            {"name": "Price", "regex_pattern": "refund"}
+        ]});
+        let (config, compiled) = validate(json.clone()).unwrap();
+        let reasons = config.reviews.bad_reasons;
+        assert_eq!((reasons[0].code.as_str(), reasons[0].name.as_str()), ("bug", "Bug"));
+        assert!(reasons[1].code.starts_with("r_"));
+        // Follows `case_sensitive_regex`, like every other pattern.
+        assert!(compiled.bad_reasons[1].is_match("I want a REFUND"));
+
+        json["reviews"]["bad_reasons"] = json!([
+            {"code": "bug", "name": "Bug", "regex_pattern": "crash("},
+            {"code": "bug", "name": "Other bug", "regex_pattern": ""},
+            {"name": "", "regex_pattern": "x"}
+        ]);
+        assert_eq!(
+            fields(json),
+            [
+                "reviews.bad_reasons[1].name",
+                "reviews.bad_reasons[2].name",
+                "reviews.bad_reasons[0].regex_pattern",
+                "reviews.bad_reasons[1].regex_pattern",
+            ]
+        );
+    }
+
+    #[test]
     fn seed_files_are_valid() {
         for code in ["sbm", "spop"] {
             let text = std::fs::read_to_string(format!("seed/{code}.json")).unwrap();
             let (config, _) = validate(serde_json::from_str(&text).unwrap()).unwrap();
             assert!(!config.reviews.app_store_handle.is_empty());
             assert_eq!(config.reviews.competitors.len(), 3);
+            assert_eq!(config.reviews.bad_reasons.len(), 4);
         }
     }
 }

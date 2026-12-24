@@ -18,11 +18,11 @@ body {
 }
 
 a {
-  color: #2452C9;
+  color: #27409B;
 }
 
 a:hover {
-  color: #1A3E9E;
+  color: #1F3480;
 }
 
 button,
@@ -32,7 +32,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid #2452C9;
+  outline: 2px solid #3652BA;
   outline-offset: 2px;
 }
 
@@ -135,7 +135,7 @@ h3 {
 .cap {
   margin: 0;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #63625C;
@@ -150,14 +150,15 @@ h3 {
   background: #FFFFFF;
   border: 1px solid #E4E3DE;
   border-radius: 12px;
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
 .stat-n {
-  font-size: 28px;
+  font-size: 22px;
+  line-height: 1.2;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -172,18 +173,25 @@ h3 {
   color: #63625C;
 }
 
-.stat-s b {
-  color: #B4530B;
+/* The main number of a card, then its change and its rate. */
+.kv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
 }
 
-.up {
-  color: #2452C9;
-  font-weight: 600;
+/* Good, bad and neither. The same number can be good on one card and bad on another. */
+.good {
+  color: #1E8A4C;
 }
 
-.down {
-  color: #B4530B;
-  font-weight: 600;
+.bad {
+  color: #C2362B;
+}
+
+.same {
+  color: #8A8983;
 }
 
 /* Numbers being loaded: same layout, gray blocks. */
@@ -235,14 +243,14 @@ h3 {
 
 .t thead th {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: #63625C;
   background: #FAFAF8;
 }
 
 .t tfoot td,
 .t tfoot th {
-  font-weight: 700;
+  font-weight: 600;
   border-bottom: none;
   background: #FAFAF8;
 }
@@ -263,7 +271,7 @@ h3 {
   border: none;
   border-bottom: 2px solid transparent;
   background: none;
-  font: 500 14px var(--sans);
+  font: 400 14px var(--sans);
   color: #63625C;
   cursor: pointer;
   white-space: nowrap;
@@ -276,12 +284,12 @@ h3 {
 .tab[aria-selected="true"] {
   color: #1B1B18;
   font-weight: 600;
-  border-bottom-color: #1B1B18;
+  border-bottom-color: #3652BA;
 }
 
 .tab:focus-visible,
 .tab2:focus-visible {
-  outline: 2px solid #2452C9;
+  outline: 2px solid #3652BA;
   outline-offset: -2px;
   border-radius: 4px;
 }
@@ -367,7 +375,7 @@ h3 {
   border-radius: 8px;
   border: 1px solid #E4E3DE;
   background: #FFFFFF;
-  font: 500 14px var(--sans);
+  font: 400 14px var(--sans);
   color: #1B1B18;
   cursor: pointer;
 }
@@ -390,19 +398,37 @@ h3 {
   gap: 12px;
 }
 
-.th > .tabs {
+/* A picker on a line of its own fills the line: almost all of the free space goes
+   to the element next to it, so the picker only grows when it is alone. */
+.fill-text {
+  flex: 999 1 auto;
+  min-width: 0;
+}
+
+.fill-sel {
   flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fill-sel > .dp-btn {
+  flex: 1 1 auto;
+  max-width: none;
+}
+
+.fill-sel .dp-lbl {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.th > .tabs {
+  flex: 999 1 auto;
   min-width: 0;
 }
 
 .th > .gb-wrap {
   flex: none;
-}
-
-/* Next to the group when there is room, else on its own line at the right. */
-.th > .th-date {
-  flex: 0 1 auto;
-  margin-left: auto;
 }
 
 .gb-wrap {
@@ -442,7 +468,7 @@ h3 {
 .gm-h {
   padding: 10px 12px 6px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #63625C;
@@ -465,10 +491,6 @@ h3 {
   background: #F6F6F3;
 }
 
-.gm-opt[aria-selected="true"] {
-  font-weight: 600;
-}
-
 .gm-opt[aria-disabled="true"] {
   color: #BDBCB6;
   cursor: not-allowed;
@@ -478,7 +500,7 @@ h3 {
 .gm-ck {
   width: 16px;
   flex: none;
-  color: #2452C9;
+  color: #3652BA;
   font-weight: 700;
 }
 
@@ -542,8 +564,8 @@ h3 {
 }
 
 .dp-preset[aria-pressed="true"] {
-  background: #1B1B18;
-  border-color: #1B1B18;
+  background: #3652BA;
+  border-color: #3652BA;
   color: #FFFFFF;
 }
 
@@ -608,7 +630,7 @@ h3 {
   align-items: center;
   justify-content: center;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: #1B1B18;
   margin-bottom: 8px;
 }
@@ -625,7 +647,7 @@ h3 {
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: #8A8983;
 }
 
@@ -651,12 +673,12 @@ h3 {
 }
 
 .dp-d.mid {
-  background: #E8EDFB;
+  background: #EBEEF9;
   border-radius: 0;
 }
 
 .dp-d.edge {
-  background: #2452C9;
+  background: #3652BA;
   color: #FFFFFF;
   border-radius: 8px;
 }
@@ -693,9 +715,9 @@ h3 {
 
 .tcard-title {
   margin: 0;
-  padding: 14px 16px;
+  padding: 12px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   border-bottom: 1px solid #ECEBE6;
 }
 
@@ -706,7 +728,7 @@ h3 {
 }
 
 .tcard-scroll:focus-visible {
-  outline: 2px solid #2452C9;
+  outline: 2px solid #3652BA;
   outline-offset: -2px;
 }
 
@@ -718,12 +740,12 @@ h3 {
 
 .tcard .t th:first-child,
 .tcard .t td:first-child {
-  padding-left: 16px;
+  padding-left: 12px;
 }
 
 .tcard .t th:last-child,
 .tcard .t td:last-child {
-  padding-right: 16px;
+  padding-right: 12px;
 }
 
 .tcard .t tbody tr:last-child td {
@@ -776,17 +798,27 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   padding: 0;
-  margin-left: 4px;
-  border: 1px solid #A9A8A0;
+  margin-left: 2px;
+  border: none;
   border-radius: 50%;
   background: none;
-  color: #63625C;
-  font: 600 10px var(--sans);
+  color: #8A8983;
   cursor: help;
   vertical-align: middle;
+}
+
+/* A label with a button is as high as one without. */
+.stat-l .info {
+  margin-top: -4px;
+  margin-bottom: -4px;
+}
+
+.info:hover,
+.info:focus-visible {
+  color: #1B1B18;
 }
 
 .info .tip {
@@ -794,7 +826,8 @@ h3 {
   position: absolute;
   bottom: calc(100% + 6px);
   left: 50%;
-  transform: translateX(-50%);
+  /* Tip.svelte moves it back when it would leave the screen. */
+  transform: translateX(calc(-50% + var(--shift, 0px)));
   width: 220px;
   padding: 8px 10px;
   border-radius: 6px;
@@ -961,7 +994,7 @@ h3 {
 }
 
 .crumb a {
-  color: #2452C9;
+  color: #27409B;
   text-decoration: none;
 }
 
@@ -976,7 +1009,7 @@ h3 {
   background: #FFFFFF;
   border: 1px solid #E4E3DE;
   border-radius: 12px;
-  padding: 16px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -996,7 +1029,7 @@ h3 {
   display: flex;
   align-items: center;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   color: #63625C;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
@@ -1006,7 +1039,7 @@ h3 {
 .tab2.on {
   color: #1B1B18;
   font-weight: 600;
-  border-bottom-color: #1B1B18;
+  border-bottom-color: #3652BA;
 }
 
 .f {
@@ -1018,7 +1051,7 @@ h3 {
 
 .f label {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .in {
@@ -1076,7 +1109,7 @@ h3 {
   border: 1px solid #E4E3DE;
   background: #FFFFFF;
   color: #1B1B18;
-  font: 600 14px var(--sans);
+  font: 500 14px var(--sans);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1084,15 +1117,9 @@ h3 {
   white-space: nowrap;
 }
 
-.btn-p {
-  background: #1B1B18;
-  border-color: #1B1B18;
-  color: #FFFFFF;
-}
-
 .btn.p {
-  background: #2452C9;
-  border-color: #2452C9;
+  background: #3652BA;
+  border-color: #3652BA;
   color: #FFFFFF;
 }
 
@@ -1105,6 +1132,12 @@ h3 {
 .btn.dg {
   color: #C2362B;
   border-color: #E8B4AE;
+}
+
+.btn.p:hover:not(:disabled) {
+  background: #27409B;
+  border-color: #27409B;
+  color: #FFFFFF;
 }
 
 .btn[disabled] {
@@ -1120,7 +1153,7 @@ h3 {
   padding: 0 9px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -1189,7 +1222,7 @@ h3 {
 
 .n-info {
   background: #EEF2FC;
-  color: #1D3E99;
+  color: #27409B;
 }
 
 .n-warn {
@@ -1225,7 +1258,7 @@ h3 {
 
 .card h2 {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .card.flush {
@@ -1293,4 +1326,35 @@ a.btn {
   .grid2 {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Reviews, on the report and in Settings */
+.stars {
+  color: #E0A100;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.stars span {
+  color: #D6D5CE;
+}
+
+.rv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ECEBE6;
+}
+
+.rv:last-child {
+  border-bottom: none;
+}
+
+.rv p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }

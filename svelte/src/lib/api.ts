@@ -27,13 +27,25 @@ export interface AppMeta {
     shops_done: number;
     shops_total: number;
   };
-  warning_counts: WarningCounts;
+  /** Null without the Settings password. */
+  warning_counts: WarningCounts | null;
+  /** Null when the app has no App Store handle. */
+  reviews: {
+    /** Null until the reviews of the app were read once. */
+    crawled_at: string | null;
+    /** Why the last crawl could not read a full list. */
+    list_note: string | null;
+    error: string | null;
+  } | null;
   sync_error: string | null;
 }
 
+export type Source = 'events' | 'reviews';
+type JobState = 'idle' | 'queued' | 'running' | 'done' | 'error';
+
 /** Live progress of the event sync of one app. */
 export interface SyncProgress {
-  state: 'idle' | 'queued' | 'running' | 'done' | 'error';
+  state: JobState;
   /** Set while running. */
   step: 'events' | 'emails' | 'updating' | null;
   new_events: number;
@@ -42,11 +54,32 @@ export interface SyncProgress {
   /** Events are complete back to this day. Null once all history is loaded. */
   backfill_to: string | null;
   started_at: string | null;
+  finished_at: string | null;
+  /** A refresh is refused until then. */
+  next_refresh_at: string | null;
   error: string | null;
+}
+
+/** Live progress of the App Store crawl of one app and its competitors. */
+export interface CrawlProgress {
+  state: JobState;
+  handle: string | null;
+  name: string | null;
+  /** From 1. */
+  app_index: number;
+  app_total: number;
+  page: number;
+  /** Null when the crawl may stop at any page. */
+  page_total: number | null;
+  started_at: string | null;
+  finished_at: string | null;
+  next_refresh_at: string | null;
+  errors: { handle: string; message: string }[];
 }
 
 export interface Progress {
   events: SyncProgress;
+  reviews: CrawlProgress;
 }
 
 export interface PlanInfo {
@@ -79,6 +112,7 @@ export interface Stats {
   one_time_by_pack: number[];
   churn_rate: number;
   total_churn_rate: number;
+  paid_rate: number;
   merchants_gained: number;
   merchants_lost: number;
   new_sub: number[];
@@ -105,6 +139,58 @@ export interface SeriesAnswer {
   plans: PlanInfo[];
   packs: PackInfo[];
   columns: { from: string; to: string; stats: Stats }[];
+}
+
+export interface ReviewCounts {
+  /** `new` + `back`. */
+  gain: number;
+  new: number;
+  back: number;
+  archived: number;
+}
+
+export interface StarGroup {
+  stars: '5' | '3-4' | '1-2';
+  apps: {
+    handle: string;
+    name: string;
+    own: boolean;
+    current: ReviewCounts;
+    prev: ReviewCounts;
+  }[];
+}
+
+export interface BadReviews {
+  /** Longest waiting first. */
+  unreplied: {
+    stars: number;
+    shop_name: string;
+    country: string;
+    usage_text: string;
+    posted: string;
+    posted_estimated: boolean;
+    body: string;
+  }[];
+  /** Most frequent first. */
+  reasons: { name: string; count: number; quote: string | null }[];
+  bad_total: number;
+}
+
+export interface ReviewsAnswer {
+  crawled_at: string | null;
+  list_note: string | null;
+  /** As the App Store shows it. */
+  rating: string | null;
+  total: number | null;
+  groups: StarGroup[];
+  /** Null without the Settings password. */
+  bad: BadReviews | null;
+}
+
+export interface ReviewSeriesAnswer {
+  columns: { from: string; to: string }[];
+  /** `new`: new reviews per column. */
+  apps: { handle: string; name: string; own: boolean; new: number[] }[];
 }
 
 export interface Warnings {
@@ -168,7 +254,31 @@ export interface AppConfig {
   };
   excluding: { excluding_field: string; excluding_pattern: string };
   /** App Store pages to read reviews from. */
-  reviews: { app_store_handle: string; competitors: { handle: string }[] };
+  reviews: {
+    app_store_handle: string;
+    competitors: { handle: string }[];
+    bad_reasons: BadReason[];
+  };
+}
+
+/** Used to guess why a review is bad. */
+export interface BadReason {
+  /** Empty for a new reason: the server makes one. */
+  code: string;
+  name: string;
+  regex_pattern: string;
+}
+
+export interface BadReview {
+  review_id: number;
+  stars: number;
+  shop_name: string;
+  posted: string;
+  body: string;
+  /** Codes of the reasons in use. */
+  reasons: string[];
+  /** Picked by hand, not guessed. */
+  picked: boolean;
 }
 
 export interface ConfigVersion {
@@ -191,7 +301,7 @@ export interface Listing {
   name: string;
   /** Empty when there is no rating yet. */
   rating: string;
-  reviews: number;
+  total: number;
 }
 
 export interface Preview {
@@ -283,9 +393,20 @@ export const getSeries = (app: string, from: string, to: string, group: Group, o
 export const getWarnings = (app: string, options?: Options) =>
   call<Warnings>('GET', `warnings?${query({ app })}`, options);
 
-/** Asks the server to sync now. It answers before the sync starts. */
-export const refreshEvents = (app: string) =>
-  call<void>('POST', `refresh?${query({ app, source: 'events' })}`);
+export const getReviews = (app: string, from: string, to: string, options?: Options) =>
+  call<ReviewsAnswer>('GET', `reviews?${query({ app, from, to, tz: timeZone() })}`, options);
+export const getReviewSeries = (
+  app: string,
+  from: string,
+  to: string,
+  group: Group,
+  options?: Options,
+) =>
+  call<ReviewSeriesAnswer>('GET', `reviews/series?${query({ app, from, to, group })}`, options);
+
+/** Asks the server for new data now. It answers before the work starts. */
+export const refresh = (app: string, source: Source) =>
+  call<void>('POST', `refresh?${query({ app, source })}`);
 export const progressUrl = (app: string) => `/api/progress?${query({ app })}`;
 /** The same as one message of the stream at `progressUrl`. */
 export const getProgress = (app: string) =>
@@ -323,9 +444,14 @@ export const getSecrets = (code: string) =>
   call<SecretInfo[]>('GET', `settings/apps/${id(code)}/secrets`);
 export const setSecret = (code: string, kind: SecretKind, value: string) =>
   call<void>('PUT', `settings/apps/${id(code)}/secrets/${kind}`, { body: { value } });
-/** Null when the App Store has no such app. */
-export const getListing = (handle: string) =>
-  call<Listing | null>('GET', `settings/app-store/${id(handle)}`);
+/** Fails with 404 when the App Store has no such app. */
+export const checkHandle = (handle: string) =>
+  call<Listing>('GET', `settings/app-store/${id(handle)}`);
+export const getBadReviews = (code: string) =>
+  call<BadReview[]>('GET', `settings/apps/${id(code)}/bad-reviews`);
+/** Null goes back to the guess. */
+export const setReviewReasons = (code: string, reviewId: number, reasons: string[] | null) =>
+  call<void>('PUT', `settings/apps/${id(code)}/reviews/${reviewId}/reasons`, { body: { reasons } });
 export const archiveApp = (code: string) =>
   call<void>('POST', `settings/apps/${id(code)}/archive`);
 export const restoreApp = (code: string) =>

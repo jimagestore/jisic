@@ -9,8 +9,10 @@
   import { clearCache } from '../loader.svelte.ts';
   import { setGuard } from '../router.svelte.ts';
   import AppInfoFields from './AppInfoFields.svelte';
+  import BadReviewList from './BadReviewList.svelte';
   import Field from './Field.svelte';
   import Icon from './Icon.svelte';
+  import KeysForm from './KeysForm.svelte';
   import Note from './Note.svelte';
   import ReviewsForm from './ReviewsForm.svelte';
   import UnitTable from './UnitTable.svelte';
@@ -212,7 +214,8 @@
   </p>
 {:else if tab === 'reviews'}
   <p class="sub">
-    Saved together with the app config, so each save is a new config version you can restore.
+    Saved together with the app config, so each save is a new config version you can restore. New
+    handles are crawled right after saving.
   </p>
 {/if}
 
@@ -224,6 +227,7 @@
       {@render saveRow()}
     </div>
     {@render problems()}
+    <BadReviewList code={app.code} choices={app.config.reviews.bad_reasons} />
   </div>
 {:else}
   <div class="cols">
@@ -255,6 +259,7 @@
           <h2>App info</h2>
           <AppInfoFields bind:info {errors} />
         </div>
+        <KeysForm code={app.code} {onchange} />
         <div class="card">
           <h2>Rules</h2>
           <div class="grid2">
@@ -276,8 +281,8 @@
             <input type="checkbox" bind:checked={info.case_sensitive_regex} />
             <span
               >Case-sensitive regex<br /><span class="help"
-                >Off: every pattern of this app (pricing and exclude rules) ignores upper / lower
-                case.</span
+                >Off: every pattern of this app (pricing, exclude rules, bad review reasons)
+                ignores upper / lower case.</span
               ></span
             >
           </label>
@@ -303,7 +308,7 @@
               <tbody>
                 {#each app.versions as v (v.version)}
                   <tr>
-                    <td style="width: 1%; font-weight: 600">v{v.version}</td>
+                    <td style="width: 1%">v{v.version}</td>
                     <td style="min-width: 110px">{dateTime(v.created_at)} · {v.created_by}</td>
                     <td>{#if v.active}<span class="badge b-ok">Current</span>{/if}</td>
                     <td style="text-align: right">
@@ -434,12 +439,12 @@
   }
   .foot {
     position: sticky;
-    bottom: -16px;
+    bottom: -12px;
     display: flex;
     justify-content: flex-end;
     gap: 12px;
-    margin: 0 -16px -16px;
-    padding: 14px 16px;
+    margin: 0 -12px -12px;
+    padding: 12px;
     border-top: 1px solid #ecebe6;
     background: #ffffff;
   }
@@ -450,6 +455,6 @@
     width: 18px;
     height: 18px;
     margin: 1px 0 0;
-    accent-color: #2452c9;
+    accent-color: #3652ba;
   }
 </style>

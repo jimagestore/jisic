@@ -4,17 +4,18 @@
   } from '../api.ts';
   import { dateOf, isNew, monthOf, warningTexts } from '../format.ts';
   import {
-    type Group, type Range, addDays, dayCount, defaultRange, effectiveGroup, rangeLabel,
+    type Group, type Range, addDays, dayCount, defaultRange, effectiveGroup,
   } from '../interval.ts';
   import { Loader } from '../loader.svelte.ts';
+  import { progress } from '../progress.svelte.ts';
   import AppIcon from './AppIcon.svelte';
   import Icon from './Icon.svelte';
-  import IntervalPicker from './IntervalPicker.svelte';
   import Note from './Note.svelte';
   import OneTimeCards from './OneTimeCards.svelte';
+  import PageHeader from './PageHeader.svelte';
   import PlanChanges from './PlanChanges.svelte';
   import PlanTable from './PlanTable.svelte';
-  import RefreshButton from './RefreshButton.svelte';
+  import ReportPeriod from './ReportPeriod.svelte';
   import StatCards from './StatCards.svelte';
   import TrendChart from './TrendChart.svelte';
   import WarningsTable from './WarningsTable.svelte';
@@ -69,6 +70,13 @@
   const prev = $derived(prevPartial ? null : (data?.prev ?? null));
   const warnings = $derived(warningTexts(app.warning_counts));
 
+  /** Only for the first sync, before there is any number to show. */
+  const historyTo = $derived.by(() => {
+    const day = progress.now?.events.backfill_to;
+    return day ? startOf(day) : null;
+  });
+  const monthBefore = (d: Date) => new Date(d.getFullYear(), d.getMonth() - 1, 1).toISOString();
+
   function pickPeriod(range: Range) {
     period = range;
     traffics.range = null;
@@ -82,29 +90,28 @@
   }
 </script>
 
-<svelte:head><title>{app.name} — App events · Jisic</title></svelte:head>
-
-<header>
-  <div style="display: flex; flex-direction: column; gap: 4px">
-    <span class="stat-l">{app.name}</span>
-    <h1>App events</h1>
-  </div>
-  <RefreshButton {app} />
-</header>
+<PageHeader {app} title="App events" source="events" />
 
 {#if !ready}
   <div class="card new">
     <AppIcon name={app.name} url={app.icon_url} size={48} />
     <h2 style="font-size: 18px">Getting {app.name}’s event history</h2>
     <p class="sub" style="max-width: 460px">
-      {#if app.warning_counts.missing_keys}
+      {#if app.warning_counts?.missing_keys}
         A key is missing, so Jisic may not be able to sync. Add it in Settings.
       {:else}
         Jisic pulls history month by month, newest first. Numbers for a period appear once its
         months are in.
       {/if}
     </p>
-    <div class="track" role="progressbar" aria-label="Sync progress"><div></div></div>
+    {#if historyTo}
+      <div class="row" style="justify-content: center; gap: 10px">
+        <span class="badge b-mute">History back to {monthOf(historyTo.toISOString())}</span>
+        <span class="badge b-mute">Getting {monthOf(monthBefore(historyTo))}…</span>
+      </div>
+    {:else if progress.now?.events.state === 'running'}
+      <span class="badge b-mute">Getting the last month…</span>
+    {/if}
   </div>
 {:else}
   {#if warnings.length}
@@ -118,15 +125,12 @@
     </div>
   {/if}
 
-  <div role="group" aria-labelledby="period" class="period">
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <span id="period" class="cap">Report period</span>
-      <span class="stat-l">Applies to everything below. Each trend chart can also use its own dates.</span>
-    </div>
-    <div class="dp-wrap">
-      <IntervalPicker title="Report period" value={period} onpick={pickPeriod} />
-    </div>
-  </div>
+  <ReportPeriod
+    help="Applies to everything below. Each trend chart can also use its own dates."
+    value={period}
+    loader={stats}
+    onpick={pickPeriod}
+  />
 
   {#if partial && loadedFrom}
     <Note kind="info"
@@ -134,14 +138,6 @@
         loadedFrom.toISOString(),
       )} are missing.</Note
     >
-  {/if}
-  {#if stats.error}
-    <div class="note n-bad" role="alert" style="align-items: center; justify-content: space-between">
-      <span class="row nowrap" style="gap: 10px"
-        ><Icon name="info" />Couldn’t load numbers for {rangeLabel(period)}. {stats.error}</span
-      >
-      <button type="button" class="btn s" onclick={() => stats.retry()}>Retry</button>
-    </div>
   {/if}
 
   <section class="group" aria-labelledby="traffics">
@@ -164,7 +160,7 @@
     <h2 id="paid">Paid</h2>
     <div class={['group', stats.error && 'stale']} aria-busy={stats.waiting}>
       <OneTimeCards {now} {prev} packs={data?.packs ?? []} />
-      <PlanTable {now} plans={data?.plans ?? []} />
+      <PlanTable {now} {prev} plans={data?.plans ?? []} />
     </div>
     <h3 class="cap">Trend chart</h3>
     <TrendChart
@@ -181,7 +177,7 @@
     </div>
   </section>
 
-  {#if warnings.length || warningsOpen}
+  {#if app.warning_counts && (warnings.length || warningsOpen)}
     <WarningsTable
       app={code}
       version={`${version} ${warnings.join()}`}
@@ -192,36 +188,10 @@
 {/if}
 
 <style>
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-  }
   .new {
     align-items: center;
     gap: 12px;
     text-align: center;
-  }
-  .track {
-    width: min(320px, 100%);
-    height: 8px;
-    border-radius: 999px;
-    background: #ecebe6;
-    overflow: hidden;
-  }
-  .track div {
-    width: 38%;
-    height: 100%;
-    border-radius: 999px;
-    background: #2452c9;
-    animation: slide 1.6s ease-in-out infinite alternate;
-  }
-  @keyframes slide {
-    to {
-      margin-left: 62%;
-    }
   }
   .warnbar {
     display: flex;
@@ -235,19 +205,6 @@
   }
   .warnbar a {
     color: inherit;
-    font-weight: 600;
-  }
-  .period {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 24px;
-    border-top: 1px solid #e4e3de;
-  }
-  /* The calendar opens to the left of the button, so it needs the room there. */
-  .period .dp-wrap {
-    margin-left: auto;
+    font-weight: 500;
   }
 </style>

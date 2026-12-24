@@ -7,7 +7,7 @@
     muted?: boolean;
   } = $props();
 
-  const COLORS = ['#2452c9', '#1f9e8f', '#7a4fd0', '#b4530b', '#a12c62', '#3d7a2a'];
+  const COLORS = ['#3652ba', '#1f9e8f', '#7a4fd0', '#b4530b', '#a12c62', '#3d7a2a'];
   let failedUrl = $state('');
   const color = $derived.by(() => {
     if (muted) return '#8a8983';

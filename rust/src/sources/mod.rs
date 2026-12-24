@@ -19,6 +19,8 @@ pub enum SourceError {
     Refused { message: String, raw: String },
     /// The API says the requested time is older than what it keeps.
     PastRetention(String),
+    /// The site does not want automatic requests right now. Stop, do not try again.
+    Blocked(String),
     Other(String),
 }
 
@@ -26,9 +28,10 @@ impl std::fmt::Display for SourceError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Unauthorized(_) => f.write_str("the API rejected the key"),
-            Self::Refused { message, .. } | Self::PastRetention(message) | Self::Other(message) => {
-                f.write_str(message)
-            }
+            Self::Refused { message, .. }
+            | Self::PastRetention(message)
+            | Self::Blocked(message)
+            | Self::Other(message) => f.write_str(message),
         }
     }
 }
@@ -40,7 +43,7 @@ impl SourceError {
     pub fn raw(&self) -> Option<&str> {
         match self {
             Self::Unauthorized(raw) | Self::Refused { raw, .. } => Some(raw),
-            Self::PastRetention(_) | Self::Other(_) => None,
+            Self::PastRetention(_) | Self::Blocked(_) | Self::Other(_) => None,
         }
     }
 }

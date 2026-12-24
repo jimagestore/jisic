@@ -1,12 +1,17 @@
 <script lang="ts">
-  import type { AppMeta } from '../api.ts';
+  // Gets new data now, and says how that goes. The same on every report page.
+  import type { AppMeta, Source } from '../api.ts';
   import { progress } from '../progress.svelte.ts';
-  import { syncView } from '../syncView.ts';
+  import { crawlView, syncView } from '../syncView.ts';
   import Icon from './Icon.svelte';
 
-  let { app }: { app: AppMeta } = $props();
+  let { app, source }: { app: AppMeta; source: Source } = $props();
 
-  const view = $derived(syncView(app, progress.events, progress.extra));
+  const view = $derived(
+    source === 'events'
+      ? syncView(app, progress.now?.events ?? null, progress.extra('events'))
+      : crawlView(app, progress.now?.reviews ?? null, progress.extra('reviews')),
+  );
 </script>
 
 <div class="rf">
@@ -21,7 +26,7 @@
     type="button"
     class="dp-btn"
     disabled={view.disabled}
-    onclick={() => progress.refresh()}
+    onclick={() => progress.refresh(source)}
     ><Icon name="refresh" /><span class="dp-lbl long">{view.button}</span><span
       class="dp-lbl short"
       aria-hidden="true">{view.button === 'Retry' ? 'Retry' : 'Refresh'}</span
@@ -58,7 +63,7 @@
     font-weight: 400;
   }
   .busy {
-    color: #1d3e99;
+    color: #27409b;
   }
   .ok {
     color: #1e6b40;
@@ -77,10 +82,11 @@
     display: block;
     height: 100%;
     border-radius: 999px;
-    background: #2452c9;
+    background: #3652ba;
   }
   .dp-btn {
     flex: none;
+    font-weight: 500;
   }
   .dp-btn:disabled {
     opacity: 0.55;

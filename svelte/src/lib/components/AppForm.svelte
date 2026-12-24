@@ -75,7 +75,7 @@
   {#if failure}<Note kind="bad">{failure}</Note>{/if}
   <div class="row between">
     <span class="help" style="font-size: 13px"
-      >After creating, Jisic starts syncing the app’s full event history. Add plans next.</span
+      >After creating, Jisic starts syncing the app’s full event history.</span
     >
     <div class="row">
       <a class="btn" href="/settings/apps">Cancel</a>

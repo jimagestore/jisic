@@ -3,9 +3,13 @@
   import type { PlanInfo, Stats } from '../api.ts';
   import { sum } from '../chart.ts';
   import { signed } from '../format.ts';
-  import Tip from './Tip.svelte';
+  import NumberCard from './NumberCard.svelte';
 
-  let { now, plans }: { now: Stats | null; plans: PlanInfo[] } = $props();
+  let { now, prev, plans }: {
+    now: Stats | null;
+    prev: Stats | null;
+    plans: PlanInfo[];
+  } = $props();
 
   const cycles = $derived(
     (['monthly', 'yearly'] as const).map((cycle) => ({
@@ -15,31 +19,38 @@
     })),
   );
   const cards = $derived([
-    { label: 'New', counts: now?.new_sub, show: String },
-    { label: 'Lost', counts: now?.lost_sub, show: String },
-    { label: 'Sub growth', counts: now?.sub_growth, show: signed },
-  ]);
-  const changes = $derived([
-    { area: 'up', label: 'Upgrade', value: now?.upgrades },
-    { area: 'down', label: 'Downgrade', value: now?.downgrades },
-    { area: 'same', label: 'Same price', value: now?.same_price_switches },
-    { area: 'm2y', label: 'Monthly → Yearly', value: now?.monthly_to_yearly },
-    { area: 'y2m', label: 'Yearly → Monthly', value: now?.yearly_to_monthly },
-  ]);
+    {
+      label: 'New',
+      tip: 'Includes unfrozen subs. Frozen subs count as lost.',
+      counts: now?.new_sub,
+      prev: prev?.new_sub,
+      show: String,
+    },
+    { label: 'Lost', up: 'bad', counts: now?.lost_sub, prev: prev?.lost_sub, show: String },
+    { label: 'Sub growth', counts: now?.sub_growth, prev: prev?.sub_growth, show: signed },
+  ] as const);
+  const changes = [
+    { area: 'up', label: 'Upgrade', key: 'upgrades', up: 'good' },
+    { area: 'down', label: 'Downgrade', key: 'downgrades', up: 'bad' },
+    { area: 'same', label: 'Same price', key: 'same_price_switches', up: 'same' },
+    { area: 'm2y', label: 'Monthly → Yearly', key: 'monthly_to_yearly', up: 'good' },
+    { area: 'y2m', label: 'Yearly → Monthly', key: 'yearly_to_monthly', up: 'bad' },
+  ] as const;
 </script>
 
 <h3 class="cap" style="margin-top: 8px">Subscriptions</h3>
 <div class="sb">
   {#each cards as c (c.label)}
-    <div class="stat">
-      <span class="stat-l"
-        >{c.label}{#if c.label === 'New'}<Tip label="What counts as new"
-            >Includes unfrozen subs. Frozen subs count as lost.</Tip
-          >{/if}</span
-      >
+    <NumberCard
+      label={c.label}
+      tip={'tip' in c ? c.tip : undefined}
+      up={'up' in c ? c.up : 'good'}
+      plus={c.label === 'Sub growth'}
+      now={c.counts && sum(c.counts)}
+      prev={c.prev && sum(c.prev)}
+    >
       {#if c.counts}
         {const counts = $derived(c.counts)}
-        <span class="stat-n">{c.show(sum(counts))}</span>
         <div class="cycles">
           {#each cycles as cycle (cycle.label)}
             <div class="cycle">
@@ -54,19 +65,14 @@
           {/each}
         </div>
       {:else}
-        <span class="sk" style="width: 60%; height: 34px"></span>
         <span class="sk" style="height: 120px; margin-top: 6px"></span>
       {/if}
-    </div>
+    </NumberCard>
   {/each}
 </div>
 <div class="chg">
   {#each changes as c (c.area)}
-    <div class="stat" style="grid-area: {c.area}">
-      <span class="stat-l">{c.label}</span>
-      {#if c.value === undefined}<span class="sk" style="width: 40%; height: 34px"></span>
-      {:else}<span class="stat-n">{c.value}</span>{/if}
-    </div>
+    <NumberCard area={c.area} label={c.label} up={c.up} now={now?.[c.key]} prev={prev?.[c.key]} />
   {/each}
 </div>
 <span class="stat-s"
@@ -95,7 +101,7 @@
     font-variant-numeric: tabular-nums;
   }
   .total {
-    font-weight: 600;
+    font-weight: 500;
   }
   .plan {
     padding-left: 12px;

@@ -3,6 +3,7 @@
 pub mod apps;
 pub mod audit;
 pub mod events;
+pub mod reviews;
 pub mod secrets;
 pub mod settings;
 pub mod shops;

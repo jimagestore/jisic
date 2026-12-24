@@ -24,6 +24,12 @@
       { "handle": "order-printer-pro" },
       { "handle": "vify-order-printer" },
       { "handle": "invoice-falcon" }
+    ],
+    "bad_reasons": [
+      { "code": "slow_support", "name": "Slow support", "regex_pattern": "support|chat|respon|repl(y|ied)|answer" },
+      { "code": "missing_feature", "name": "Missing feature", "regex_pattern": "feature|missing|lack|not show|no option" },
+      { "code": "bug", "name": "Bug / data lost", "regex_pattern": "bug|crash|error|unreliable|not (save|work)|lost" },
+      { "code": "billing", "name": "Price / billing", "regex_pattern": "bill|charge|pric|expensive|refund|subscription|quota" }
     ]
   }
 }

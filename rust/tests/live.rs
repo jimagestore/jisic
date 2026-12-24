@@ -8,7 +8,7 @@ use jisic::auth::Auth;
 use jisic::config::Config;
 use jisic::secrets::{SecretKind, env_key};
 use jisic::settings::General;
-use jisic::sources::{SourceError, partner_api, store_info};
+use jisic::sources::{SourceError, app_store, partner_api, store_info};
 use jisic::{db, state::AppState};
 
 /// (code, config) of every seed file.
@@ -66,6 +66,7 @@ async fn partner_api_returns_events() -> Result<()> {
         assert!(!first.events.is_empty(), "{code}: no event in 30 days");
         for e in &first.events {
             assert!(e.shop.id.starts_with("gid://"), "{code}: shop id {}", e.shop.id);
+            assert!(e.shop.name.is_some(), "{code}: shop without a name");
             let is_charge = e.event_type.contains("_CHARGE_");
             assert_eq!(e.charge.is_some(), is_charge, "{code}: {}", e.event_type);
         }
@@ -120,5 +121,23 @@ async fn store_info_answers_for_every_shop() -> Result<()> {
             assert!(a.email.is_some() || a.error.is_some(), "{code}: empty answer");
         }
     }
+    Ok(())
+}
+
+#[tokio::test]
+#[ignore = "calls the real App Store"]
+async fn app_store_pages_can_be_read() -> Result<()> {
+    let state = state("reviews").await?;
+    for (code, config) in seeds()? {
+        let handle = &config.reviews.app_store_handle;
+        let page = app_store::fetch_page(&state, handle, 1).await?.expect("the app exists");
+        assert_eq!(page.header.stars.iter().sum::<u32>(), page.header.total, "{code}");
+        assert_eq!(page.reviews.len(), 10, "{code}");
+        assert!(page.reviews.iter().all(|r| !r.shop_name.is_empty() && !r.country.is_empty()));
+        let after_last = page.header.total.div_ceil(10) + 1;
+        let empty = app_store::fetch_page(&state, handle, after_last).await?.unwrap();
+        assert!(empty.reviews.is_empty(), "{code}");
+    }
+    assert_eq!(app_store::fetch_page(&state, "no-app-has-this-handle", 1).await?, None);
     Ok(())
 }

@@ -89,7 +89,7 @@
     border-radius: 8px;
     background: #24241f;
     color: #f2f1ec;
-    font: 600 14px var(--sans);
+    font: 400 14px var(--sans);
     text-align: left;
     cursor: pointer;
   }

@@ -1,62 +1,65 @@
 <script lang="ts">
   // Traffics: totals by event and by merchant.
   import type { Stats } from '../api.ts';
-  import { signed } from '../format.ts';
-  import Delta from './Delta.svelte';
-  import Tip from './Tip.svelte';
+  import NumberCard from './NumberCard.svelte';
 
   /** `now` is null while loading; `prev` is null when there is nothing to compare with. */
   let { now, prev }: { now: Stats | null; prev: Stats | null } = $props();
-  const real = $derived(now ? now.uninstalls - now.old_uninstalls : 0);
-</script>
 
-{#snippet card(area: string, label: string, value: string | number | undefined)}
-  <div class="stat" style="grid-area: {area}; justify-content: {['grow', 'gain', 'lost'].includes(area) ? 'center' : 'flex-start'}">
-    <span class="stat-l">{label}</span>
-    {#if value === undefined}
-      <span class="sk" style="width: 60%; height: 34px"></span>
-    {:else}
-      <span class="stat-n">{value}</span>
-    {/if}
-    {#if area === 'ins'}
-      <Delta now={now?.installs} prev={prev?.installs} percent />
-    {:else if area === 'uni' || area === 'real'}
-      <span class="stat-s">
-        {#if now}
-          {const count = $derived(area === 'uni' ? now.uninstalls : real)}
-          {#if now.installs}
-            Rate <b>{(area === 'uni' ? now.total_churn_rate : now.churn_rate).toFixed(1)}%</b><Tip
-              label="How rate is calculated"
-              >{area === 'uni'
-                ? 'Uninstalls / installs in the period'
-                : 'Real uninstalls / installs in the period. Real = uninstalls − old uninstalls'}
-              ({count} / {now.installs})</Tip
-            >
-          {:else}
-            Rate — no installs
-          {/if}
-        {:else}
-          <span class="sk" style="width: 40%; height: 12px"></span>
-        {/if}
-      </span>
-    {:else if area === 'old'}
-      <span class="stat-s">Installed before period</span>
-    {/if}
-  </div>
-{/snippet}
+  const real = (s: Stats) => s.uninstalls - s.old_uninstalls;
+  const oldRate = (s: Stats) => (s.installs ? (s.old_uninstalls / s.installs) * 100 : 0);
+  const growth = (s: Stats) => s.merchants_gained - s.merchants_lost;
+  const of = (s: Stats | null, value: (s: Stats) => number) => (s ? value(s) : undefined);
+
+  /** `text` says what is divided by installs. */
+  const rate = (value: (s: Stats) => number, count: (s: Stats) => number, text: string) => ({
+    now: of(now, value) ?? 0,
+    // Without installs the old rate means nothing.
+    prev: prev?.installs ? value(prev) : undefined,
+    none: !now?.installs,
+    tip: `${text} (${of(now, count)} / ${now?.installs})`,
+    wrap: true,
+  });
+</script>
 
 <h3 class="cap">Events</h3>
 <div class="ev-grid">
-  {@render card('ins', 'Installs', now?.installs)}
-  {@render card('uni', 'Uninstalls', now?.uninstalls)}
-  {@render card('real', 'Real uninstalls', now ? real : undefined)}
-  {@render card('old', 'Old uninstalls', now?.old_uninstalls)}
-  {@render card('clo', 'Store closed', now?.store_closed)}
-  {@render card('reo', 'Store reopened', now?.store_reopened)}
+  <NumberCard area="ins" label="Installs" now={now?.installs} prev={prev?.installs} />
+  <NumberCard
+    area="uni"
+    label="Uninstalls"
+    up="bad"
+    now={now?.uninstalls}
+    prev={prev?.uninstalls}
+    rate={rate((s) => s.total_churn_rate, (s) => s.uninstalls, 'Uninstalls / installs in the period')}
+  />
+  <NumberCard
+    area="real"
+    label="Real uninstalls"
+    up="bad"
+    now={of(now, real)}
+    prev={of(prev, real)}
+    rate={rate(
+      (s) => s.churn_rate,
+      real,
+      'Real uninstalls / installs in the period. Real = uninstalls − old uninstalls',
+    )}
+  />
+  <NumberCard
+    area="old"
+    label="Old uninstalls"
+    tip="Uninstalls from merchants who installed before the period"
+    up="bad"
+    now={now?.old_uninstalls}
+    prev={prev?.old_uninstalls}
+    rate={rate(oldRate, (s) => s.old_uninstalls, 'Old uninstalls / installs in the period')}
+  />
+  <NumberCard area="clo" label="Store closed" up="bad" now={now?.store_closed} prev={prev?.store_closed} />
+  <NumberCard area="reo" label="Store reopened" now={now?.store_reopened} prev={prev?.store_reopened} />
 </div>
 <h3 class="cap" style="margin-top: 8px">Merchants</h3>
 <div class="mc">
-  {@render card('grow', 'Merchant growth', now ? signed(now.merchants_gained - now.merchants_lost) : undefined)}
-  {@render card('gain', 'Gained', now?.merchants_gained)}
-  {@render card('lost', 'Lost', now?.merchants_lost)}
+  <NumberCard area="grow" label="Merchant growth" plus center now={of(now, growth)} prev={of(prev, growth)} />
+  <NumberCard area="gain" label="Gained" center now={now?.merchants_gained} prev={prev?.merchants_gained} />
+  <NumberCard area="lost" label="Lost" up="bad" center now={now?.merchants_lost} prev={prev?.merchants_lost} />
 </div>

@@ -7,6 +7,7 @@ pub mod config;
 pub mod counting;
 pub mod db;
 pub mod jobs;
+pub mod reviews;
 pub mod secrets;
 pub mod settings;
 pub mod sources;

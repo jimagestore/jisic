@@ -9,7 +9,7 @@ export const emptyConfig = (): AppConfig => ({
   case_sensitive_regex: false,
   pricing: { yearly_regex_pattern: 'Year', subscriptions: [], one_times: [] },
   excluding: { excluding_field: 'Shop email', excluding_pattern: '' },
-  reviews: { app_store_handle: '', competitors: [] },
+  reviews: { app_store_handle: '', competitors: [], bad_reasons: [] },
 });
 
 /** Letters allowed by the server. */
@@ -68,7 +68,8 @@ export function readConfig(text: string): AppConfig {
     excluding: { ...base.excluding, ...given.excluding },
     reviews: { ...base.reviews, ...given.reviews },
   };
-  const lists = [config.pricing.subscriptions, config.pricing.one_times];
+  const { pricing, reviews } = config;
+  const lists = [pricing.subscriptions, pricing.one_times, reviews.competitors, reviews.bad_reasons];
   if (!lists.every(Array.isArray)) throw new Error('This file is not an app config.');
   return config;
 }

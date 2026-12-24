@@ -165,7 +165,7 @@
           <button type="button" class="btn" onclick={() => (open = false)}>Cancel</button>
           <button
             type="button"
-            class="btn btn-p"
+            class="btn p"
             disabled={!draft.to}
             onclick={() => draft.to && pick({ from: draft.from, to: draft.to })}>Apply</button
           >

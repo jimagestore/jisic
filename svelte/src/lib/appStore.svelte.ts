@@ -1,7 +1,7 @@
 // What the App Store shows for each handle typed in Settings. Kept until the page
 // is reloaded, so moving between tabs does not ask again.
 import { SvelteMap } from 'svelte/reactivity';
-import { type Listing, errorText, getListing } from './api.ts';
+import { ApiError, type Listing, checkHandle as askServer, errorText } from './api.ts';
 
 export type Check =
   | { state: 'checking' }
@@ -19,9 +19,9 @@ export async function checkHandle(handle: string) {
   if (old && old.state !== 'failed') return;
   checks.set(handle, { state: 'checking' });
   try {
-    const listing = await getListing(handle);
-    checks.set(handle, listing ? { state: 'found', listing } : { state: 'missing' });
+    checks.set(handle, { state: 'found', listing: await askServer(handle) });
   } catch (e) {
-    checks.set(handle, { state: 'failed', message: errorText(e) });
+    if (e instanceof ApiError && e.status === 404) checks.set(handle, { state: 'missing' });
+    else checks.set(handle, { state: 'failed', message: errorText(e) });
   }
 }

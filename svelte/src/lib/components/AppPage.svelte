@@ -4,7 +4,6 @@
   import AppIcon from './AppIcon.svelte';
   import ConfigEditor from './ConfigEditor.svelte';
   import DangerZone from './DangerZone.svelte';
-  import KeysForm from './KeysForm.svelte';
   import Note from './Note.svelte';
 
   let { code, tab }: { code: string; tab: string } = $props();
@@ -12,9 +11,11 @@
     ['config', 'Basic Info'],
     ['pricing', 'Pricing'],
     ['reviews', 'Reviews & Competitors'],
-    ['keys', 'Keys'],
     ['danger', 'Danger zone'],
   ] as const;
+
+  /** Any other address shows the first tab. */
+  const current = $derived(TABS.find(([id]) => id === tab)?.[0] ?? 'config');
 
   let app = $state.raw<AppDetail | null>(null);
   let error = $state('');
@@ -60,24 +61,18 @@
   <nav class="tabs2" aria-label="App sections">
     {#each TABS as [id, label] (id)}
       <a
-        class={['tab2', tab === id && 'on']}
-        aria-current={tab === id ? 'page' : undefined}
+        class={['tab2', current === id && 'on']}
+        aria-current={current === id ? 'page' : undefined}
         href="/settings/apps/{encodeURIComponent(code)}/{id}">{label}</a
       >
     {/each}
   </nav>
-  {#if tab === 'keys'}
-    <KeysForm {code} onchange={changed} />
-  {:else if tab === 'danger'}
+  {#if current === 'danger'}
     <DangerZone {app} onchange={changed} />
   {:else}
     {#key app.config_version}
       <!-- These tabs edit one draft, so moving between them keeps it. -->
-      <ConfigEditor
-        {app}
-        tab={tab === 'pricing' || tab === 'reviews' ? tab : 'config'}
-        onchange={changed}
-      />
+      <ConfigEditor {app} tab={current} onchange={changed} />
     {/key}
   {/if}
 {:else if !error}

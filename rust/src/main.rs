@@ -39,6 +39,7 @@ async fn main() -> Result<()> {
     tracing::info!("Jisic is running on http://localhost:{}", address.port());
 
     tokio::spawn(jobs::run(state.clone(), start));
+    tokio::spawn(jobs::crawl_app_store::run(state.clone()));
     let stopping = state.stopping.clone();
     let app = api::router(state)
         .fallback(web::fallback)

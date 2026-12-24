@@ -1,4 +1,5 @@
 <script lang="ts">
+  // The two keys of an app. They are saved one by one, apart from the config.
   import {
     ApiError, type SecretInfo, type SecretKind, errorText, getSecrets, setSecret,
   } from '../api.ts';
@@ -30,6 +31,11 @@
   }
   load();
 
+  /** For links that end with #keys. The page is built after such a link is opened. */
+  function scrollHere(node: HTMLElement) {
+    if (location.hash === `#${node.id}`) node.scrollIntoView();
+  }
+
   async function save(e: SubmitEvent, kind: SecretKind) {
     e.preventDefault();
     if (busy) return;
@@ -50,15 +56,19 @@
   }
 </script>
 
-<p class="sub">
-  Jisic tests a key against the API before saving it. Saved keys are never shown again.
-</p>
-{#if failure}<Note kind="bad">{failure}</Note>{/if}
-<div class="group narrow" style="gap: 20px">
+<section class="card" id="keys" aria-labelledby="keys-title" {@attach scrollHere}>
+  <div class="f">
+    <h2 id="keys-title">Data API Keys</h2>
+    <span class="help"
+      >Saved on their own, not part of config versions. Jisic tests a key against the API before saving
+      it; saved keys are never shown again.</span
+    >
+  </div>
+  {#if failure}<Note kind="bad">{failure}</Note>{/if}
   {#each secrets ?? [] as s (s.kind)}
-    <form class="card" onsubmit={(e) => save(e, s.kind)}>
+    <form onsubmit={(e) => save(e, s.kind)}>
       <div class="row between">
-        <h2>{TITLES[s.kind]}</h2>
+        <h3>{TITLES[s.kind]}</h3>
         <KeyBadge secret={s} prefix="Source" />
       </div>
       {#if s.source !== 'missing'}
@@ -94,8 +104,8 @@
         <Note kind="ok">Key works. Saved.</Note>
       {:else if s.source === 'env'}
         <Note kind="warn"
-          >Using the environment variable <span class="code">{s.env_name}</span> as a test fallback.
-          Save a key to store it in the database.</Note
+          >Using the environment variable <span class="code">{s.env_name}</span> as a test fallback. Save
+          a key to store it in the database.</Note
         >
       {:else if s.source === 'missing'}
         <Note kind="bad"
@@ -105,5 +115,21 @@
         >
       {/if}
     </form>
+  {:else}
+    {#if !failure}<span class="sk" style="height: 200px"></span>{/if}
   {/each}
-</div>
+</section>
+
+<style>
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #ecebe6;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 500;
+  }
+</style>

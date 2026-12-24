@@ -40,6 +40,9 @@ pub struct Stats {
     pub churn_rate: f64,
     /// uninstalls / installs, in percent.
     pub total_churn_rate: f64,
+    /// (one-time purchases + new subs) / installs, in percent. Can be over 100:
+    /// someone who pays now may have installed before.
+    pub paid_rate: f64,
 
     pub merchants_gained: u32,
     pub merchants_lost: u32,

@@ -1,6 +1,7 @@
 // Who is signed in, and the light status of every app.
 import * as api from './api.ts';
 import { isNew } from './format.ts';
+import { clearCache } from './loader.svelte.ts';
 
 const SELECTED_KEY = 'jisic.app';
 const POLL_MS = 60_000;
@@ -34,6 +35,8 @@ class Session {
   #clear() {
     clearTimeout(this.#timer);
     this.apps = null;
+    // Some answers hold more for the Settings password.
+    clearCache();
     if (this.status) this.status = { ...this.status, report: false, settings: false };
   }
 

@@ -55,6 +55,15 @@ fn columns(from: NaiveDate, to: NaiveDate, group: Group) -> Option<Vec<NaiveDate
     }
 }
 
+pub fn columns_or_error(
+    from: NaiveDate,
+    to: NaiveDate,
+    group: Group,
+) -> Result<Vec<NaiveDate>, ApiError> {
+    columns(from, to, group)
+        .ok_or_else(|| ApiError::BadRequest(format!("More than {MAX_COLUMNS} columns.")))
+}
+
 #[derive(Deserialize)]
 pub struct GroupParam {
     group: Group,
@@ -84,8 +93,7 @@ pub async fn get(
 ) -> Result<Json<Answer>, ApiError> {
     let tz = range.check()?;
     let data = store::get(&state, &range.app).ok_or(ApiError::NotFound)?;
-    let days = columns(range.from, range.to, group)
-        .ok_or_else(|| ApiError::BadRequest(format!("More than {MAX_COLUMNS} columns.")))?;
+    let days = columns_or_error(range.from, range.to, group)?;
     let edges: Vec<u32> = days.iter().map(|&d| day_start(d, tz)).collect();
     let (plans, packs) = labels(&data.plans);
     let data_version = data.data_version;

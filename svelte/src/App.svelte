@@ -4,6 +4,7 @@
   import LoginForm from './lib/components/LoginForm.svelte';
   import Note from './lib/components/Note.svelte';
   import ReportPage from './lib/components/ReportPage.svelte';
+  import ReviewsPage from './lib/components/ReviewsPage.svelte';
   import SettingsPage from './lib/components/SettingsPage.svelte';
   import Sidebar from './lib/components/Sidebar.svelte';
   import { trapFocus } from './lib/focus.ts';
@@ -13,6 +14,7 @@
   import { session } from './lib/session.svelte.ts';
 
   const scope = $derived(router.path.startsWith('/settings') ? 'settings' : 'report');
+  const reviews = $derived(router.path.startsWith('/reviews'));
   let menuOpen = $state(false);
   let width = $state(0);
   let content = $state<DOMRectReadOnly>();
@@ -70,9 +72,9 @@
       {:else}
         <main class="main" bind:contentRect={content}>
           {#if session.app}
-            <ReportPage app={session.app} />
+            {#if reviews}<ReviewsPage app={session.app} />{:else}<ReportPage app={session.app} />{/if}
           {:else if session.apps}
-            <h1>App events</h1>
+            <h1>{reviews ? 'Reviews' : 'App events'}</h1>
             <div class="card" style="align-items: center; text-align: center">
               <h2>No apps yet</h2>
               <p class="sub">Add an app in Settings to see its reports.</p>

@@ -1,9 +1,9 @@
 <script lang="ts">
-  // App Store handles of the app and its competitors. Saved with the rest of the config.
+  // App Store handles of the app and its competitors, and the reasons to look for in
+  // bad reviews. Saved with the rest of the config.
   import type { AppConfig } from '../api.ts';
   import { checkHandle, listingOf } from '../appStore.svelte.ts';
   import { HANDLE, toHandle } from '../config.ts';
-  import { plural } from '../format.ts';
   import Icon from './Icon.svelte';
 
   let { reviews = $bindable(), errors }: {
@@ -11,6 +11,11 @@
     errors: Record<string, string>;
   } = $props();
   const uid = $props.id();
+
+  const REASON_FIELDS = [
+    { key: 'name', label: 'Reason name', mono: false },
+    { key: 'regex_pattern', label: 'Regex on review text', mono: true },
+  ] as const;
 
   const CHECK_DELAY_MS = 500;
   const handles = $derived(
@@ -40,10 +45,11 @@
   {:else if result?.state === 'failed'}
     <span class="help">{result.message}</span>
   {:else if result?.state === 'found'}
-    {const { name, rating, reviews: count } = $derived(result.listing)}
+    {const { name, rating, total } = $derived(result.listing)}
     <span class={mark ? 'ok' : 'name'}
-      >{mark}{name}{rating ? ` · ${rating}★` : ''} · {plural(count, 'review')
-        .replace(String(count), count.toLocaleString('en-US'))}</span
+      >{mark}{name}{rating ? ` · ${rating}★` : ''} · {total.toLocaleString('en-US')} {total === 1
+        ? 'review'
+        : 'reviews'}</span
     >
   {/if}
 {/snippet}
@@ -116,10 +122,74 @@
   </div>
 </div>
 
+<div class="card">
+  <div class="f">
+    <h2>Bad review reasons</h2>
+    <span class="help"
+      >Used to guess the reasons of ≤ 3★ reviews. A review with no reason counts as Other.</span
+    >
+  </div>
+  {#if reviews.bad_reasons.length}
+    <div style="overflow-x: auto">
+      <table class="t list" style="min-width: 480px">
+        <thead>
+          <tr>
+            <th style="width: 34%">Name</th>
+            <th>Regex on review text</th>
+            <th style="width: 46px"><span class="vh">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each reviews.bad_reasons as reason, i (reason)}
+            <tr>
+              {#each REASON_FIELDS as f (f.key)}
+                {const error = $derived(errors[`reviews.bad_reasons[${i}].${f.key}`])}
+                <td>
+                  <input
+                    class={['in', f.mono && 'mono', error && 'err']}
+                    bind:value={reason[f.key]}
+                    aria-label="{f.label}, reason {i + 1}"
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={error ? `${uid}-r${i}-${f.key}` : undefined}
+                    spellcheck="false"
+                    autocomplete="off"
+                  />
+                  {@render problem(error, `${uid}-r${i}-${f.key}`)}
+                </td>
+              {/each}
+              <td>
+                <button
+                  class="btn x"
+                  type="button"
+                  aria-label="Remove {reason.name || `reason ${i + 1}`}"
+                  onclick={() => reviews.bad_reasons.splice(i, 1)}>×</button
+                >
+              </td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  {/if}
+  <button
+    class="btn s"
+    type="button"
+    style="align-self: flex-start"
+    onclick={() => reviews.bad_reasons.push({ code: '', name: '', regex_pattern: '' })}
+    >+ Add reason</button
+  >
+</div>
+
 <style>
+  .t td {
+    vertical-align: top;
+  }
+  .t .emsg {
+    margin-top: 4px;
+  }
   .title {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
   }
   .ok {
     color: #1e6b40;

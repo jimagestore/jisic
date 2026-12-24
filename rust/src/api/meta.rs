@@ -5,6 +5,8 @@ use axum::extract::State;
 use serde::Serialize;
 
 use super::ApiError;
+use super::reviews::LastCrawls;
+use crate::apps::AppEntry;
 use crate::auth::ReportSession;
 use crate::db;
 use crate::state::AppState;
@@ -22,8 +24,20 @@ struct AppMeta {
     icon_url: String,
     data_version: u64,
     sync: SyncMeta,
-    warning_counts: WarningCounts,
+    /// Null when the viewer does not have the Settings password.
+    warning_counts: Option<WarningCounts>,
+    /// Null when the app has no App Store handle.
+    reviews: Option<ReviewsMeta>,
     sync_error: Option<String>,
+}
+
+#[derive(Serialize)]
+struct ReviewsMeta {
+    /// Null until our own reviews were read once.
+    crawled_at: Option<String>,
+    /// Why the last crawl could not read a full list.
+    list_note: Option<String>,
+    error: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -59,36 +73,48 @@ pub fn count_warnings(state: &AppState, app_id: i64, code: &str) -> WarningCount
     }
 }
 
-pub async fn get(_: ReportSession, State(state): State<AppState>) -> Result<Json<Meta>, ApiError> {
-    let active: Vec<_> = {
+async fn reviews_meta(state: &AppState, app: &AppEntry) -> Result<Option<ReviewsMeta>, ApiError> {
+    let Some(crawls) = LastCrawls::load(state, app).await? else {
+        return Ok(None);
+    };
+    let errors = state.progress(app.id).reviews.errors;
+    Ok(Some(ReviewsMeta {
+        crawled_at: crawls.crawled_at(),
+        list_note: crawls.list_note(),
+        error: errors.first().map(|e| format!("{}: {}", e.handle, e.message)),
+    }))
+}
+
+pub async fn get(
+    session: ReportSession,
+    State(state): State<AppState>,
+) -> Result<Json<Meta>, ApiError> {
+    let active: Vec<AppEntry> = {
         let registry = state.apps.read().unwrap();
-        registry
-            .sorted()
-            .into_iter()
-            .filter(|a| a.active)
-            .map(|a| (a.id, a.code.clone(), a.config.name.clone(), a.config.icon_url.clone()))
-            .collect()
+        registry.sorted().into_iter().filter(|a| a.active).cloned().collect()
     };
     let mut apps = Vec::new();
-    for (id, code, name, icon_url) in active {
-        let marks = db::sync_state::get(&state.db, id).await?;
-        let live = state.sync_status(id);
+    for app in active {
+        let marks = db::sync_state::get(&state.db, app.id).await?;
+        let live = state.progress(app.id).events;
+        let warnings = session.is_settings().then(|| count_warnings(&state, app.id, &app.code));
         apps.push(AppMeta {
-            data_version: store::get(&state, &code).map_or(0, |d| d.data_version),
+            data_version: store::get(&state, &app.code).map_or(0, |d| d.data_version),
             sync: SyncMeta {
                 events_at: marks.head_at,
-                shops_at: db::shops::last_fetch(&state.db, id).await?,
+                shops_at: db::shops::last_fetch(&state.db, app.id).await?,
                 new_events: live.new_events,
                 tail_at: marks.tail_at,
                 backfill_done: marks.backfill_done,
                 shops_done: live.shops_done,
                 shops_total: live.shops_total,
             },
-            warning_counts: count_warnings(&state, id, &code),
+            warning_counts: warnings,
+            reviews: reviews_meta(&state, &app).await?,
             sync_error: live.error,
-            code,
-            name,
-            icon_url,
+            code: app.code,
+            name: app.config.name,
+            icon_url: app.config.icon_url,
         });
     }
     Ok(Json(Meta { apps }))

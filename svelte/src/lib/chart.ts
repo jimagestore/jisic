@@ -1,14 +1,16 @@
 // Turns report columns into what the trend charts draw.
-import type { PackInfo, SeriesAnswer, Stats } from './api.ts';
+import type { PackInfo, ReviewSeriesAnswer, SeriesAnswer, Stats } from './api.ts';
 
 export type Metric = 'events' | 'merchants' | 'subs' | 'onetime';
 export interface Series {
   name: string;
   color: string;
   values: number[];
+  /** Stands out from the other lines and is drawn above them. */
+  main?: boolean;
 }
 
-const BLUE = '#2452c9';
+const BLUE = '#3652ba';
 const ORANGE = '#e08a45';
 /** Tableau 10. The last one (gray) is for "Other". */
 const PACK_COLORS = [
@@ -16,6 +18,12 @@ const PACK_COLORS = [
   '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac',
 ];
 const UNMATCHED_COLOR = '#63625c';
+/** The main color of Jisic, for our own app. */
+const OWN_COLOR = '#9101ff';
+/** Tableau 10 without red and purple, which look like other colors of the chart. */
+const COMPETITOR_COLORS = [
+  '#4e79a7', '#f28e2b', '#59a14f', '#76b7b2', '#edc948', '#ff9da7', '#9c755f', '#bab0ac',
+];
 
 export const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
 
@@ -72,6 +80,17 @@ export function seriesOf(metric: Metric, data: SeriesAnswer): Series[] {
     case 'onetime':
       return packGroups(data.packs, columns).map((g) => line(g.name, g.color, g.value));
   }
+}
+
+/** One line per app, in config order: our own app first. */
+export function reviewSeries({ apps }: ReviewSeriesAnswer): Series[] {
+  let competitors = 0;
+  return apps.map((app) => ({
+    name: app.name,
+    color: app.own ? OWN_COLOR : COMPETITOR_COLORS[competitors++ % COMPETITOR_COLORS.length]!,
+    values: app.new,
+    main: app.own,
+  }));
 }
 
 /** The smallest 1, 2, 2.5 or 5 x 10^n that is at least `v`, and at least 2. */

@@ -1,5 +1,6 @@
-//! Sync loops, one per active app.
+//! Sync loops, one per active app. Reviews have a loop of their own.
 
+pub mod crawl_app_store;
 pub mod sync_events;
 pub mod sync_shops;
 
@@ -84,7 +85,7 @@ async fn app_loop(state: AppState, app_id: i64) {
 async fn step(state: &AppState, app: &AppEntry, last_forward: &mut Option<Instant>) -> Result<Duration> {
     let general = settings::load(&state.db).await?;
     let interval = Duration::from_secs(u64::from(general.sync_interval_minutes) * 60);
-    let requested = state.sync_status(app.id).state == SyncState::Queued;
+    let requested = state.progress(app.id).events.state == SyncState::Queued;
     let Some(token) = state.secrets.get(app.id, &app.code, SecretKind::PartnerToken) else {
         // Reported as a missing key; saving a key wakes this loop.
         if requested {

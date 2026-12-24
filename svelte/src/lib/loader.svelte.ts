@@ -73,10 +73,10 @@ export class Loader<T> {
 
   /**
    * Call inside an effect; returns its cleanup. `selection` is what the viewer
-   * picked. A new `version` of the same selection loads quietly. Nothing here
+   * picked. A new `version` of the same data loads quietly. Nothing here
    * may read the reactive fields above, or a failed request would start over.
    */
-  load(selection: string, version: number, fetcher: Fetcher<T>) {
+  load(selection: string, version: number | string, fetcher: Fetcher<T>) {
     void this.#retry;
     const key = `${selection}|${version}`;
     const hit = cache.get(key) as T | undefined;

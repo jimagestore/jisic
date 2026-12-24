@@ -9,7 +9,7 @@
     return p ? `${p.name} (${p.cycle})` : '?';
   };
   const TYPES = {
-    upgrade: ['Upgrade', '#1a3e9e'],
+    upgrade: ['Upgrade', '#27409b'],
     downgrade: ['Downgrade', '#b4530b'],
     same_price: ['Same price', '#63625c'],
     cycle: ['Cycle only', '#63625c'],
@@ -21,9 +21,9 @@
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="tcard-scroll" tabindex="0" role="region" aria-labelledby={uid}>
     {#if !changes}
-      <div style="padding: 16px"><span class="sk" style="height: 80px"></span></div>
+      <div style="padding: 12px"><span class="sk" style="height: 80px"></span></div>
     {:else if !changes.length}
-      <p class="sub" style="padding: 16px">No plan changes in this period.</p>
+      <p class="sub" style="padding: 12px">No plan changes in this period.</p>
     {:else}
       <table class="t" aria-labelledby={uid}>
         <thead>

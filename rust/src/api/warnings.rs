@@ -1,11 +1,11 @@
-//! `GET /api/warnings`: details for the Data warnings table.
+//! `GET /api/warnings`: details for the Data warnings table. Settings session only.
 
 use axum::Json;
 use axum::extract::{Query, State};
 use serde::{Deserialize, Serialize};
 
 use super::ApiError;
-use crate::auth::ReportSession;
+use crate::auth::SettingsSession;
 use crate::secrets::SecretKind;
 use crate::state::AppState;
 use crate::store::{self, DataWarnings};
@@ -23,7 +23,7 @@ pub struct Warnings {
 }
 
 pub async fn get(
-    _: ReportSession,
+    _: SettingsSession,
     State(state): State<AppState>,
     Query(params): Query<Params>,
 ) -> Result<Json<Warnings>, ApiError> {

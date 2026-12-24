@@ -49,6 +49,8 @@ pub struct ApiEvent {
 pub struct ApiShop {
     pub id: String,
     pub myshopify_domain: String,
+    #[serde(default)]
+    pub name: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -179,7 +181,7 @@ impl<'a> Client<'a> {
                app(id: $id) {{
                  events(first: $first, after: $after, occurredAtMin: $min, occurredAtMax: $max) {{
                    pageInfo {{ hasNextPage }}
-                   edges {{ cursor node {{ type occurredAt shop {{ id myshopifyDomain }} {fragments} }} }}
+                   edges {{ cursor node {{ type occurredAt shop {{ id myshopifyDomain name }} {fragments} }} }}
                  }}
                }}
              }}"
@@ -230,7 +232,7 @@ mod tests {
             "edges": [
                 {"cursor": "a", "node": {"type": "RELATIONSHIP_INSTALLED",
                     "occurredAt": "2026-12-22T19:09:11.000000Z",
-                    "shop": {"id": "gid://partners/Shop/1", "myshopifyDomain": "a.myshopify.com"}}},
+                    "shop": {"id": "gid://partners/Shop/1", "myshopifyDomain": "a.myshopify.com", "name": "Shop A"}}},
                 {"cursor": "b", "node": {"type": "SUBSCRIPTION_CHARGE_ACTIVATED",
                     "occurredAt": "2026-12-22T18:13:50.000000Z",
                     "shop": {"id": "gid://partners/Shop/2", "myshopifyDomain": "b.myshopify.com"},
@@ -241,6 +243,7 @@ mod tests {
         .unwrap();
         assert_eq!(page.next.as_deref(), Some("b"));
         assert!(page.events[0].charge.is_none());
+        assert_eq!(page.events[0].shop.name.as_deref(), Some("Shop A"));
         assert_eq!(page.events[1].charge.as_ref().unwrap().name, "standard_2");
         assert!(page.events[1].raw_json.contains("currencyCode"));
         assert!(parse_page(&json!({})).is_err());

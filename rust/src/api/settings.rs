@@ -5,18 +5,20 @@ use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::response::{AppendHeaders, IntoResponse};
 use axum::routing::{get, post, put};
 use axum::{Json, Router};
+use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::ApiError;
 use super::meta::{WarningCounts, count_warnings};
+use super::reviews::bad_reviews;
 use crate::apps::{self, AppConfig};
 use crate::auth::{self, ClientIp, Scope, SettingsSession};
 use crate::db;
 use crate::db::apps::VersionRow;
 use crate::secrets::{SecretInfo, SecretKind};
 use crate::settings::{self, General, PASSWORD_HASH, REPORT_PASSWORD_HASH};
-use crate::sources::app_store::{self, Listing};
+use crate::sources::app_store::{self, Header};
 use crate::state::AppState;
 
 type Done = Result<StatusCode, ApiError>;
@@ -39,6 +41,8 @@ pub fn router() -> Router<AppState> {
         .route("/api/settings/apps/{code}/secrets/{kind}", put(set_secret))
         .route("/api/settings/apps/{code}/archive", post(archive))
         .route("/api/settings/apps/{code}/restore", post(restore))
+        .route("/api/settings/apps/{code}/bad-reviews", get(list_bad_reviews))
+        .route("/api/settings/apps/{code}/reviews/{review_id}/reasons", put(set_reasons))
         .route("/api/settings/app-store/{handle}", get(app_store_listing))
 }
 
@@ -255,7 +259,7 @@ async fn list_apps(
             config_version: a.version,
             secrets: state.secrets.list(a.id, &a.code),
             synced_at: db::sync_state::get(&state.db, a.id).await?.head_at,
-            sync_error: state.sync_status(a.id).error.filter(|_| a.active),
+            sync_error: state.progress(a.id).events.error.filter(|_| a.active),
             warning_counts: count_warnings(&state, a.id, &a.code),
             name: a.config.name,
             icon_url: a.config.icon_url,
@@ -400,22 +404,91 @@ async fn restore(
 }
 
 /// The App Store app of a handle, to see that the right one was typed.
-/// Null when there is no such app.
 async fn app_store_listing(
     _: SettingsSession,
     State(state): State<AppState>,
     Path(handle): Path<String>,
-) -> Result<Json<Option<Listing>>, ApiError> {
+) -> Result<Json<Header>, ApiError> {
     if !apps::valid_handle(&handle) {
         return Err(ApiError::NotFound);
     }
-    match app_store::fetch_listing(&state, &handle).await {
-        Ok(listing) => Ok(Json(listing)),
+    match app_store::fetch_page(&state, &handle, 1).await {
+        Ok(page) => Ok(Json(page.ok_or(ApiError::NotFound)?.header)),
         Err(e) => {
             tracing::warn!("App Store page of {handle}: {e}");
             Err(ApiError::Upstream(format!("Cannot check this handle: {e}.")))
         }
     }
+}
+
+#[derive(Serialize)]
+struct BadReviewRow {
+    review_id: i64,
+    stars: u8,
+    shop_name: String,
+    posted: NaiveDate,
+    body: String,
+    /// Codes of the reasons in use.
+    reasons: Vec<String>,
+    /// Picked by hand, not guessed.
+    picked: bool,
+}
+
+/// Reviews of our own app with 3 stars or less, newest first.
+async fn list_bad_reviews(
+    _: SettingsSession,
+    State(state): State<AppState>,
+    Path(code): Path<String>,
+) -> Result<Json<Vec<BadReviewRow>>, ApiError> {
+    let app = apps::find(&state, &code)?;
+    let reasons = &app.config.reviews.bad_reasons;
+    let rows = bad_reviews(&state, &app)
+        .await?
+        .into_iter()
+        .map(|b| BadReviewRow {
+            reasons: b.reasons.iter().map(|&i| reasons[i].code.clone()).collect(),
+            picked: b.picked,
+            posted: b.posted,
+            review_id: b.row.review_id,
+            stars: b.row.stars,
+            shop_name: b.row.shop_name,
+            body: b.row.body,
+        })
+        .collect();
+    Ok(Json(rows))
+}
+
+#[derive(Deserialize)]
+struct ReasonsBody {
+    /// Null: guess again.
+    reasons: Option<Vec<String>>,
+}
+
+/// Saved at once. It is not a part of the config versions.
+async fn set_reasons(
+    _: SettingsSession,
+    State(state): State<AppState>,
+    ClientIp(ip): ClientIp,
+    Path((code, review_id)): Path<(String, i64)>,
+    Json(body): Json<ReasonsBody>,
+) -> Done {
+    let app = apps::find(&state, &code)?;
+    let config = &app.config.reviews;
+    if let Some(reasons) = &body.reasons
+        && !reasons.iter().all(|code| config.bad_reasons.iter().any(|r| r.code == *code))
+    {
+        return Err(ApiError::field("reasons", "One of these reasons does not exist."));
+    }
+    let json = body.reasons.map(|r| serde_json::to_string(&r)).transpose()?;
+    let handle = &config.app_store_handle;
+    let mut tx = state.db.begin().await?;
+    if !db::reviews::set_reasons(&mut *tx, app.id, handle, review_id, json.as_deref()).await? {
+        return Err(ApiError::NotFound);
+    }
+    let detail = format!("{code} {review_id} {}", json.as_deref().unwrap_or("auto"));
+    db::audit::log(&mut *tx, &ip, "review.reasons", Some(app.id), &detail).await?;
+    tx.commit().await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize)]

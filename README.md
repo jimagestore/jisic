@@ -1,6 +1,6 @@
 # Jisic
 
-Ji's Shopify app Internal Console. Jisic pulls the events of our Shopify apps from the Partner API, keeps them in SQLite and shows installs, merchants, one-time purchases and subscriptions for any period.
+Ji's Shopify app Internal Console. Jisic pulls the events of our Shopify apps from the Partner API, keeps them in SQLite and shows installs, merchants, one-time purchases and subscriptions for any period. It also reads the App Store reviews of our apps and their competitors.
 
 One Rust binary serves the API and the Svelte page.
 
@@ -34,6 +34,7 @@ On the first start:
 2. The apps in `rust/seed/` are added. The seed is skipped when the database already has apps.
 3. Each app needs a Partner API token and a store-info secret. Add them in **Settings > App > Keys**. For tests, you can copy `rust/.env.example` to `rust/.env` and fill it in instead.
 4. The full event history is pulled, newest events first. This takes some minutes for each app.
+5. The App Store reviews of each app and its competitors are read, one page per second. The first time takes about 20 minutes. Later crawls run once a day and are much shorter.
 
 The database is `rust/data/jisic.db`. It holds the API keys and merchant data, so do not share it. Git ignores it.
 
@@ -62,9 +63,10 @@ The session cookie is `Secure`. Chrome and Firefox accept it on `http://localhos
 
 | Folder | Content |
 | --- | --- |
-| `rust/src/sources/` | Partner API and store-info clients |
-| `rust/src/jobs/` | Sync jobs |
-| `rust/src/counting/` | All counting rules |
+| `rust/src/sources/` | Partner API, store-info and App Store clients |
+| `rust/src/jobs/` | Sync and crawl jobs |
+| `rust/src/counting/` | All counting rules of events |
+| `rust/src/reviews/` | All counting rules of reviews |
 | `rust/src/api/` | HTTP API |
 | `rust/seed/` | Config of each app for the first start |
 | `svelte/src/` | Web page |

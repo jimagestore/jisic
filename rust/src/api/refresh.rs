@@ -1,4 +1,5 @@
-//! `POST /api/refresh` and `GET /api/progress`: sync now, and follow the sync live.
+//! `POST /api/refresh` and `GET /api/progress`: get new events or reviews now, and
+//! follow the work live.
 
 use std::convert::Infallible;
 use std::time::Duration;
@@ -9,13 +10,13 @@ use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::{IntoResponse, Response};
 use futures_util::stream;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use tokio::sync::watch;
 
 use super::ApiError;
 use crate::apps::{self, AppEntry};
 use crate::auth::{self, ReportSession};
-use crate::state::{AppState, SyncStatus};
+use crate::state::{AppState, Progress};
 
 /// Also keeps a tunnel from closing a quiet connection.
 const KEEP_ALIVE: Duration = Duration::from_secs(15);
@@ -26,11 +27,11 @@ pub struct RefreshParams {
     source: Source,
 }
 
-/// Reviews will be the second source.
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum Source {
     Events,
+    Reviews,
 }
 
 fn active_app(state: &AppState, code: &str) -> Result<AppEntry, ApiError> {
@@ -38,16 +39,21 @@ fn active_app(state: &AppState, code: &str) -> Result<AppEntry, ApiError> {
     if app.active { Ok(app) } else { Err(ApiError::NotFound) }
 }
 
-/// Answers at once. The sync loop of the app picks up the request.
+/// Answers at once. The loop of the source picks up the request.
 pub async fn refresh(
     _: ReportSession,
     State(state): State<AppState>,
     Query(params): Query<RefreshParams>,
 ) -> Result<StatusCode, ApiError> {
     let app = active_app(&state, &params.app)?;
-    let Source::Events = params.source;
     let mut answer = Ok(());
-    state.update_sync(app.id, |s| answer = s.request());
+    match params.source {
+        Source::Events => state.update_sync(app.id, |s| answer = s.request()),
+        Source::Reviews if app.config.reviews.app_store_handle.is_empty() => {
+            return Err(ApiError::Conflict("This app has no App Store handle."));
+        }
+        Source::Reviews => state.update_crawl(app.id, |s| answer = s.request()),
+    }
     answer.map_err(ApiError::TooSoon)?;
     state.wake.notify_waiters();
     Ok(StatusCode::ACCEPTED)
@@ -56,11 +62,6 @@ pub async fn refresh(
 #[derive(Deserialize)]
 pub struct ProgressParams {
     app: String,
-}
-
-#[derive(Serialize)]
-struct Progress {
-    events: SyncStatus,
 }
 
 /// A stream of progress. With `Accept: application/json` it is one answer, for
@@ -82,11 +83,10 @@ pub async fn progress(
         .get(header::ACCEPT)
         .is_some_and(|v| v.as_bytes() == b"application/json");
     if wants_json {
-        let events = state.sync_status(app.id);
-        return Ok(Json(Progress { events }).into_response());
+        return Ok(Json(state.progress(app.id)).into_response());
     }
 
-    let mut updates = state.watch_sync(app.id);
+    let mut updates = state.watch_progress(app.id);
     // The first message is the current state.
     updates.mark_changed();
     let stopping = state.stopping.subscribe();
@@ -95,7 +95,7 @@ pub async fn progress(
     Ok(Sse::new(messages).keep_alive(keep_alive).into_response())
 }
 
-type Follower = (AppState, String, watch::Receiver<SyncStatus>, watch::Receiver<bool>);
+type Follower = (AppState, String, watch::Receiver<Progress>, watch::Receiver<bool>);
 
 /// Waits for a change. Ends the stream when the session is over, the app is
 /// deleted or the server stops.
@@ -112,8 +112,8 @@ async fn next_message(
             }
         }
         state.auth.session(&token, false)?;
-        let events = updates.borrow_and_update().clone();
-        let event = Event::default().json_data(Progress { events }).ok()?;
+        let progress = updates.borrow_and_update().clone();
+        let event = Event::default().json_data(progress).ok()?;
         return Some((Ok(event), (state, token, updates, stopping)));
     }
 }

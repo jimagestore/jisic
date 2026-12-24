@@ -59,6 +59,8 @@ pub fn analyze(events: &[Event], plans: &Plans, excluded: &IdSet) -> Stats {
         let real = f64::from(stats.uninstalls) - f64::from(stats.old_uninstalls);
         stats.total_churn_rate = f64::from(stats.uninstalls) / installs * 100.0;
         stats.churn_rate = real / installs * 100.0;
+        let paid = f64::from(stats.one_time) + f64::from(stats.new_sub.iter().sum::<i32>());
+        stats.paid_rate = paid / installs * 100.0;
     }
     stats
 }

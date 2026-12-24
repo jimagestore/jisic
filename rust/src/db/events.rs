@@ -31,9 +31,9 @@ pub async fn insert(tx: &mut SqliteConnection, app_id: i64, events: &[ApiEvent])
         let amount = charge.and_then(|c| c.amount.as_ref());
         added += sqlx::query(
             "INSERT INTO events (app_id, type, occurredAt, shop_id, shop_myshopifyDomain,
-                 charge_id, charge_name, charge_amount_amount, charge_amount_currencyCode,
+                 shop_name, charge_id, charge_name, charge_amount_amount, charge_amount_currencyCode,
                  charge_test, raw_json)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT (app_id, shop_id, type, occurredAt, charge_id) DO NOTHING",
         )
         .bind(app_id)
@@ -41,6 +41,7 @@ pub async fn insert(tx: &mut SqliteConnection, app_id: i64, events: &[ApiEvent])
         .bind(&e.occurred_at)
         .bind(&e.shop.id)
         .bind(&e.shop.myshopify_domain)
+        .bind(&e.shop.name)
         .bind(charge.map_or("", |c| c.id.as_str()))
         .bind(charge.map(|c| c.name.as_str()))
         .bind(amount.map(|a| a.amount.as_str()))

@@ -2,7 +2,7 @@
 
 use axum::Json;
 use axum::extract::{Query, State};
-use chrono::{Days, NaiveDate, TimeZone, Utc};
+use chrono::{DateTime, Days, NaiveDate, TimeZone, Utc};
 use chrono_tz::Tz;
 use serde::{Deserialize, Serialize};
 
@@ -22,16 +22,21 @@ pub struct Range {
     pub tz: String,
 }
 
+pub fn check_days(from: NaiveDate, to: NaiveDate) -> Result<(), ApiError> {
+    if from > to {
+        return Err(ApiError::BadRequest("`from` is after `to`.".into()));
+    }
+    let first = NaiveDate::from_ymd_opt(2000, 1, 2).unwrap();
+    let last = NaiveDate::from_ymd_opt(2100, 1, 1).unwrap();
+    if from < first || to > last {
+        return Err(ApiError::BadRequest("Date out of range.".into()));
+    }
+    Ok(())
+}
+
 impl Range {
     pub fn check(&self) -> Result<Tz, ApiError> {
-        if self.from > self.to {
-            return Err(ApiError::BadRequest("`from` is after `to`.".into()));
-        }
-        let first = NaiveDate::from_ymd_opt(2000, 1, 2).unwrap();
-        let last = NaiveDate::from_ymd_opt(2100, 1, 1).unwrap();
-        if self.from < first || self.to > last {
-            return Err(ApiError::BadRequest("Date out of range.".into()));
-        }
+        check_days(self.from, self.to)?;
         self.tz
             .parse()
             .map_err(|_| ApiError::BadRequest(format!("Unknown time zone {}.", self.tz)))
@@ -40,16 +45,19 @@ impl Range {
 
 /// Start of a local day, in minutes since 2000-01-01 UTC.
 pub fn day_start(day: NaiveDate, tz: Tz) -> u32 {
+    minutes_since_2000(day_start_utc(day, tz).timestamp())
+}
+
+pub fn day_start_utc(day: NaiveDate, tz: Tz) -> DateTime<Utc> {
     let midnight = day.and_hms_opt(0, 0, 0).unwrap();
     // Some zones skip midnight when daylight saving starts: take the first
     // time that exists on that day.
-    let at = (0..=4)
+    (0..=4)
         .find_map(|half_hours| {
             tz.from_local_datetime(&(midnight + chrono::TimeDelta::minutes(30 * half_hours)))
                 .earliest()
         })
-        .map_or_else(|| Utc.from_utc_datetime(&midnight), |t| t.to_utc());
-    minutes_since_2000(at.timestamp())
+        .map_or_else(|| Utc.from_utc_datetime(&midnight), |t| t.to_utc())
 }
 
 #[derive(Serialize)]

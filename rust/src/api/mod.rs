@@ -2,6 +2,7 @@
 
 pub mod meta;
 pub mod refresh;
+pub mod reviews;
 pub mod series;
 pub mod settings;
 pub mod stats;
@@ -61,7 +62,7 @@ impl IntoResponse for ApiError {
                 json!({ "error": "Some fields need fixing.", "fields": fields }),
             ),
             Self::TooManyAttempts(seconds) => return wait_first("Too many attempts.", seconds),
-            Self::TooSoon(seconds) => return wait_first("The last sync just ended.", seconds),
+            Self::TooSoon(seconds) => return wait_first("The last refresh just ended.", seconds),
             Self::Internal(e) => {
                 tracing::error!("Request failed: {e:#}");
                 (
@@ -85,6 +86,8 @@ pub fn router(state: AppState) -> Router {
         .route("/api/meta", get(meta::get))
         .route("/api/stats", get(stats::get))
         .route("/api/series", get(series::get))
+        .route("/api/reviews", get(reviews::get))
+        .route("/api/reviews/series", get(reviews::get_series))
         .route("/api/warnings", get(warnings::get))
         .route("/api/refresh", post(refresh::refresh))
         .route("/api/progress", get(refresh::progress))

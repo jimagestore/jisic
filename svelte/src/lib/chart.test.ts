@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Stats } from './api.ts';
-import { niceMax, packGroups, scaleOf } from './chart.ts';
+import type { ReviewSeriesAnswer, Stats } from './api.ts';
+import { niceMax, packGroups, reviewSeries, scaleOf } from './chart.ts';
 
 const stats = (one_time: number, one_time_by_pack: number[]) =>
   ({ one_time, one_time_by_pack }) as Stats;
@@ -26,4 +26,12 @@ test('purchases without a pack are shown', () => {
   const s = stats(5, [1, 2]);
   assert.equal(packGroups(packs(2), [stats(3, [1, 2])]).length, 2);
   assert.equal(packGroups(packs(2), [s])[2]!.value(s), 2);
+});
+
+test('our own app stands out in the chart of reviews', () => {
+  const app = (name: string, own: boolean) => ({ handle: name, name, own, new: [1, 2] });
+  const apps = [app('own', true), app('a', false), app('b', false), app('c', false)];
+  const series = reviewSeries({ columns: [], apps } as ReviewSeriesAnswer);
+  assert.deepEqual(series.map((s) => s.color), ['#9101ff', '#4e79a7', '#f28e2b', '#59a14f']);
+  assert.deepEqual(series.map((s) => s.main), [true, false, false, false]);
 });

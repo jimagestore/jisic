@@ -6,15 +6,13 @@ What Jisic has implemented, compared with its two design documents. Read this fi
 
 | Document | Implemented version | Where the version is |
 | --- | --- | --- |
-| [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P), tab Events Analytics | rev 245 | `rev` of the `<doc>` element |
-| Technical design, tab Reviews Analytics | None. Only 5.5, the settings, is done, from rev 46 | The same, each tab has its own |
-| [UI design](https://claude.ai/artifact/4MGgLq27M56gAoppXUH2FZ) | 1798029516-147a | `version` of the artifact |
+| [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P), tab Events Analytics | rev 285 | `rev` of the `<doc>` element |
+| Technical design, tab Reviews Analytics | rev 66 | The same, each tab has its own |
+| [UI design](https://claude.ai/artifact/4MGgLq27M56gAoppXUH2FZ) | 1798055927-124a | `version` of the artifact |
 
-Last checked against the code: 2026-12-23.
+Last checked against the code: 2026-12-24.
 
 "Implemented version" means that every change up to that version is in the code or is listed under [Not implemented](#not-implemented) or [Differences from the documents](#differences-from-the-documents).
-
-The next part of the work is Reviews. What it needs is under [Reviews](#reviews).
 
 ## How to use this file
 
@@ -44,43 +42,47 @@ This repository is public. Do not write keys, shop domains, emails or real numbe
 | 3. Server: raw events in the DB, sync, store-info, events in RAM | Done | `rust/src/jobs/`, `rust/src/sources/`, `rust/src/store.rs` |
 | 3. Client | Done | `svelte/src/` |
 | 3. Settings: apps, config versions, keys, passwords, audit log | Done | `rust/src/apps.rs`, `rust/src/secrets.rs`, `rust/src/auth.rs`, `rust/src/api/settings.rs` |
-| `api/refresh.rs`: Refresh data and live progress (rev 245) | Done for events | `rust/src/api/refresh.rs`, `rust/src/jobs/mod.rs`, `rust/src/state.rs` |
-| Reviews Analytics 5.5: group `reviews` in the config and the seed (rev 46) | Done: checked, saved, and looked up on the App Store while typing. No crawl uses it yet | `rust/src/apps.rs`, `rust/src/sources/app_store.rs`, `rust/src/api/settings.rs`, `rust/seed/` |
+| `api/refresh.rs`: Refresh data and live progress, for events and reviews | Done | `rust/src/api/refresh.rs`, `rust/src/jobs/mod.rs`, `rust/src/state.rs` |
+| `paid_rate`, `shop_name` of events, warnings only for the Settings password (rev 246 to 285) | Done | `rust/src/counting/`, `rust/src/db/events.rs`, `rust/src/api/meta.rs`, `rust/src/api/warnings.rs` |
 | 4 and 5. Expected size and measured speed | Information only | |
 | 6 and 6.1. Folders and files | Done. Some helper files are not in the document | |
 | 7. Open questions | The temporary choices of the document are used, see below | |
+
+## Status: Reviews Analytics
+
+| Section | Status | Code |
+| --- | --- | --- |
+| 1. Review pages of the App Store | Done. The HTTP client of the server can read them, which was the open question of section 6 | `rust/src/sources/app_store.rs` |
+| 2. Report, competitors, parts for the Settings password | Done | `rust/src/api/reviews.rs`, `svelte/src/lib/components/ReviewsPage.svelte` |
+| 2.4. Later: match with merchants, alerts, more numbers | Not implemented, see below | |
+| 4. Counting, reasons for bad reviews | Done | `rust/src/reviews/` |
+| 5.1. Crawl: daily, quick read, weekly full read, retries | Done | `rust/src/jobs/crawl_app_store.rs` |
+| 5.2. Tables | Done | `rust/migrations/0002_reviews.sql`, `rust/src/db/reviews.rs` |
+| 5.4. API | Done | `rust/src/api/reviews.rs`, `rust/src/api/meta.rs`, `rust/src/api/settings.rs` |
+| 5.5. Settings: handles, competitors, reasons, picking reasons | Done | `rust/src/apps.rs`, `ReviewsForm`, `BadReviewList` |
+| 5.6. Refresh data and progress | Done | `rust/src/api/refresh.rs`, `rust/src/state.rs`, `svelte/src/lib/syncView.ts` |
 
 ## Status: UI design
 
 | Screens | Status | Code in `svelte/src/lib/components/` |
 | --- | --- | --- |
-| App events: `Main*`, `Chart*`, `ReportStates` | Done, without the "new app" badges | `ReportPage`, `StatCards`, `OneTimeCards`, `PlanTable`, `PlanChanges`, `UnitTable`, `TrendChart`, `WarningsTable` |
+| App events: `Main*`, `Chart*`, `ReportStates` | Done | `ReportPage`, `NumberCard`, `Delta`, `StatCards`, `OneTimeCards`, `PlanTable`, `PlanChanges`, `UnitTable`, `TrendChart`, `ChartCard`, `ChartPlot`, `WarningsTable` |
+| Reviews: `Reviews*` | Done | `ReviewsPage`, `ReviewsChart`, `StarGroup`, `BadReviews` |
 | Date range, group and app pickers: `MainPicker*`, `Pop*` | Done | `IntervalPicker`, `GroupPicker`, `AppPicker`, `Popup`, `../interval.ts` |
 | Refresh button and Sync block: `RefreshStates` | Done | `RefreshButton`, `Sidebar`, `../syncView.ts`, `../progress.svelte.ts` |
 | Layout: sidebar and 32px margins from a window of 800px. Everything else changes at a content width of 560px and 704px | Done, Settings included | `../../app.css`, `../layout.svelte.ts` |
 | Sidebar and menu: `Sidebar`, `Main*Menu` | Done | `Sidebar`, `../../App.svelte` |
 | Sign in and first setup: `Login*` | Done | `LoginForm` |
-| Settings: `Set*` | Done | `SettingsPage`, `GeneralSettings`, `AppList`, `AppForm`, `AppPage`, `ConfigEditor`, `UnitTable`, `ReviewsForm`, `../appStore.svelte.ts`, `KeysForm`, `DangerZone` |
-| `Reviews*`, `Earnings`, `Traffic` | Not implemented | Shown as "Coming soon" in `Sidebar` |
+| Settings: `Set*` | Done | `SettingsPage`, `GeneralSettings`, `AppList`, `AppForm`, `AppPage`, `ConfigEditor`, `UnitTable`, `ReviewsForm`, `BadReviewList`, `../appStore.svelte.ts`, `KeysForm`, `DangerZone` |
+| `Earnings`, `Traffic` | Not implemented | Shown as "Coming soon" in `Sidebar` |
 
 ## Not implemented
 
-### Reviews
-
-| Item | Document |
-| --- | --- |
-| App Store crawl, tables, API, page and competitors | Reviews Analytics, UI design `Reviews*` |
-| Refresh with `source=reviews`, and `reviews` in the progress message | Events Analytics, `api/refresh.rs` |
-| Crawl right after new handles are saved, and the text in Settings that says so | Reviews Analytics 5.5, UI design `SetAppReviews` |
-| `reviews.themes` in the config. It is dropped on save | Reviews Analytics 5.5 |
-| Column `shop_name` of events. It is used to match reviews with merchants | Events Analytics, `0001_init.sql` and `partner_api.rs` |
-| Reviews as a main item of the sidebar. It is under "Coming soon" until the page exists | UI design `Sidebar` |
-
-### Not planned yet
-
 | Item | Document | Note |
 | --- | --- | --- |
-| "New app" badges in the empty state | UI design `ReportStates` | The progress bar is there |
+| Match reviews with merchants | Reviews Analytics 2.4 | `shop_name` is saved for new events. Events pulled before that column existed have none, see [Differences](#differences-from-the-documents) |
+| Alert for a new bad review, suggestions inside 5★ reviews | Reviews Analytics 2.4 | |
+| Other numbers: reply rate, themes, countries and so on | Reviews Analytics 2.4 | The data is saved |
 | Earnings and Traffic pages | UI design, page "Future" | No API or data source yet |
 | Better count of old uninstalls | Section 7 | Counted like jisrot. The proposed fix is not applied |
 | New and lost subs from `charge.id` | Section 7 | Uses the plan of the last activation and the first cancel, like jisrot |
@@ -101,21 +103,44 @@ The code does these things on purpose. Do not "fix" them to match the document w
 | Order in one sync round | Events, store-info, then refresh | Events, refresh, then store-info in small batches, so that numbers show earlier |
 | Partner API page size | Try 250 | 100. The API refuses more |
 | Live progress | Server-Sent Events only | When no message arrives in 4 seconds, the page asks `/api/progress` for JSON every 2 to 15 seconds. Cloudflare quick tunnels hold streams back |
-| Message of the progress | `{events, reviews}` | `{events}` until reviews exist |
 | Refresh request | Sent to the job through a channel | Stored as state `queued`, then the job is woken up. The effect is the same |
 | Emails in one refresh | All | Up to 250 shops, or 50 while history loads. The rest follows in the background |
 | Default period and presets | Technical design: Last month, and other presets for charts. UI design: Last 30 days, one list for all | Follows the UI design, which is newer |
 | Last 90 days grouped by week | 13 columns | 14 when the range touches 14 calendar weeks |
-| Period button on its own line | On the left | On the right, or the calendar goes off the screen at a content width of 560 to 670px |
-| Check of App Store handles | Part of the preview | Own endpoint, `GET /api/settings/app-store/{handle}`, one request per second. When the App Store does not answer, saving still works |
+| Check of App Store handles | A handle with an error cannot be saved | It can be saved when the App Store does not answer. An unknown handle cannot |
 | Help text of Plans | "Price 0 = free plan, not counted as a sub." | Also says "Monthly price." |
 | Price column in Settings | Cuts prices such as 19.99 | A bit wider |
 | Key fields | Password fields | Also have a button that shows the typed key. Saved keys are never shown |
 | Failed key test | Shows the result | Also shows the raw answer of the API |
 
+| "No new data" after a refresh | UI design: the button can be used. Technical design: locked for one minute | Shows the text and locks the button, or the server would refuse the click |
+| Badges of a new app | "History back to" and "Getting" a month | Before the first month is in, there is no month to name, so it says "Getting the last month…" |
+| `shop_name` of events | A column in `0001_init.sql` | Added in `0002_reviews.sql`, because a DB that exists cannot run a changed `0001`. Old rows stay empty: only a new DB gets the names of the whole history |
+| `store_crawls` | No column for the kind of read | Also has `full_read`, to know when the last weekly full read was |
+| `crawled_at` of reviews | Last crawl | Last crawl of the app or any competitor, and null until the app itself was read. The page then reloads after each of them |
+| `list_note` | One reason | Also names competitors with an incomplete list |
+| `usage_text` of a review | Not mentioned | A change of it alone is saved, but not written to `review_changes` |
+| A crawl that fails | Try again after 1 hour, 3 times a day, when the numbers do not match | The same for other errors, such as 404. When the App Store refuses us, all scheduled crawls wait |
+| Code of a new bad review reason | Made when it is added | Random and made by the server, so that a new reason never gets the picks of a deleted one |
+| "Other" in the reasons | Sorted by count | Always last |
+
 ## History
 
 Newest first. Each entry says what changed, and which document versions it covers.
+
+### 2026-12-24: Reviews, compact cards, 4 tabs in Settings
+
+Events Analytics rev 285, Reviews Analytics rev 66, UI design 1798055927-124a.
+
+- Page Reviews: rating, chart of new reviews by app, 5★, 3–4★ and 1–2★ groups with competitors, and bad reviews for the Settings password
+- Daily crawl of the App Store for each app and its competitors, with Refresh data and live progress
+- Bad review reasons in the config and the seed, guessed by regex or picked by hand in Settings. An app that already exists has none until they are added in Settings
+- Number cards show their change next to the number, green for good and red for bad. New card Total paid, and a rate for Old uninstalls
+- New main color, lighter text, 12px of padding in cards. Pickers fill the line when they are alone on it
+- The two keys moved from their own tab to Basic Info
+- Data warnings are only sent to the Settings password
+- A refresh that has to wait says until when, also after a scheduled sync
+- `GET /api/settings/app-store/{handle}` answers 404 for an unknown handle, and calls the number of reviews `total`
 
 ### 2026-12-23: Tuned UI, settings for reviews
 
@@ -153,52 +178,53 @@ Technical design rev 229, UI design 1798013189-c4f3.
 
 ## UI design files
 
-First 12 characters of the `sha256` of each file in `project/`, for version 1798029516-147a.
+First 12 characters of the `sha256` of each file in `project/`, for version 1798055927-124a.
 
 ```text
-33186ba48f7c  ChartEvents.dc.html
-c0e15cddeddf  ChartMerchants.dc.html
-9a83595ceeef  ChartOnetime.dc.html
-67f83016b585  ChartSubs.dc.html
-02df3cb8414c  Earnings.dc.html
-52452fa337eb  LoginPhone.dc.html
-f92cbfef096e  LoginReport.dc.html
-ced9b1e673fe  LoginSettings.dc.html
-a079c3a55b1a  LoginSetup.dc.html
-76d1989ff8d6  LoginStates.dc.html
-0ce7916c5a77  Main.dc.html
-91cdfe1e5112  MainPhone.dc.html
-650a16f02ca2  MainPhoneMenu.dc.html
-18cc4ca99a9b  MainPickerDesktop.dc.html
-fe4e27221f14  MainPickerPhone.dc.html
-45e1b4fe4642  MainPickerTablet.dc.html
-207d9a341556  MainReportSession.dc.html
-cc757a5db6dc  MainTablet.dc.html
-ce9c52b6e8c1  MainTabletMenu.dc.html
-de6070847ea3  MainWarningsOpen.dc.html
-0e0471648d47  MainWide.dc.html
-6d785eee295f  PopAppPicker.dc.html
-4434cfd23a3f  PopDateChart.dc.html
-1a69820f234d  PopDateReport.dc.html
-fdde455fb085  PopDateSheet.dc.html
-67588782d385  PopGroupBy.dc.html
-193b67eeb902  PopGroupBySheet.dc.html
-49d8af1bbc63  RefreshStates.dc.html
-aef07e05a85d  ReportStates.dc.html
-d7c296cb626b  Reviews.dc.html
-e1a71e195287  ReviewsCompetitor.dc.html
-0007f8cf2bf4  ReviewsReport.dc.html
-960dea74ec3c  ReviewsStates.dc.html
-40d09b6b0a1c  SetAddApp.dc.html
-5264203c18cf  SetAppConfig.dc.html
-6035f76fd5d4  SetAppDanger.dc.html
-0e0f1e403e2c  SetAppKeys.dc.html
-05a5ce4dea11  SetAppPricing.dc.html
-eca3141ab2d3  SetAppReviews.dc.html
-44725c9a667c  SetApps.dc.html
-ab62095d5352  SetDeleteDialog.dc.html
-62123442a025  SetGeneral.dc.html
-bbc08d354692  Sidebar.dc.html
-d852c2fdd524  Traffic.dc.html
-c5e0c0e4cc21  canvas.json
+cfdc41ca0a47  ChartEvents.dc.html
+44ed97ce317a  ChartMerchants.dc.html
+dd906cd08214  ChartOnetime.dc.html
+f571439f347c  ChartSubs.dc.html
+e33d05df1495  Earnings.dc.html
+ac224608d613  LoginPhone.dc.html
+bb02a282283a  LoginReport.dc.html
+0f66eebd4ab1  LoginSettings.dc.html
+a353dbe08166  LoginSetup.dc.html
+37698b4a4b15  LoginStates.dc.html
+48355f97d25f  Main.dc.html
+4426e20becfb  MainPhone.dc.html
+9a442c2b1e0e  MainPhoneMenu.dc.html
+93ccc26bae42  MainPickerDesktop.dc.html
+5b440afee7cd  MainPickerPhone.dc.html
+9e77779c5d25  MainPickerTablet.dc.html
+acd6d1583bf1  MainReportSession.dc.html
+4cc15f51f124  MainTablet.dc.html
+0a000ef548d6  MainTabletMenu.dc.html
+a3a5e791d016  MainWarningsOpen.dc.html
+1a529551986a  MainWide.dc.html
+7370c3ea0575  PopAppPicker.dc.html
+f4971a0d9d41  PopDateChart.dc.html
+67c803972a9d  PopDateReport.dc.html
+549a2c05c065  PopDateSheet.dc.html
+08213df20ae9  PopGroupBy.dc.html
+0c05b0b8f479  PopGroupBySheet.dc.html
+988e32ed76bb  RefreshStates.dc.html
+e253ec7038f4  ReportStates.dc.html
+cd88a50ddb66  Reviews.dc.html
+e6444f33c9ff  ReviewsEmpty.dc.html
+bac2cf946e54  ReviewsPhone.dc.html
+2c76ff0a354b  ReviewsReport.dc.html
+e7dfa4656f0f  ReviewsStates.dc.html
+af0f905b2fa1  ReviewsTablet.dc.html
+4b41a1c80570  SetAddApp.dc.html
+87868381c53a  SetAppConfig.dc.html
+8dfb15206b24  SetAppDanger.dc.html
+bbc89ef97ed5  SetAppPricing.dc.html
+0a1b5ef3be8a  SetAppReviews.dc.html
+2735cfbf78c2  SetApps.dc.html
+a6e2ad845a83  SetDeleteDialog.dc.html
+c6c932190f50  SetGeneral.dc.html
+f57b3525cd1d  Sidebar.dc.html
+7fe205b5c57b  Traffic.dc.html
+fbba121048df  canvas.json
 ```

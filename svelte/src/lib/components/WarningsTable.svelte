@@ -1,10 +1,9 @@
 <script lang="ts">
-  // Details are loaded only when the viewer opens the table.
+  // Only for viewers with the Settings password. Details are loaded when the table opens.
   import {
     type WarningCounts, type Warnings, errorText, getWarnings, isAbort,
   } from '../api.ts';
   import { plural } from '../format.ts';
-  import { session } from '../session.svelte.ts';
   import Icon from './Icon.svelte';
   import Note from './Note.svelte';
 
@@ -42,8 +41,6 @@
 
   const KEY_NAMES = { partner_token: 'Partner API token', store_info_secret: 'Store-info shared secret' };
   const count = $derived(Object.values(counts).reduce((sum, n) => sum + n, 0));
-  /** The Report password does not open Settings, so there is nothing to link to. */
-  const canFix = $derived(session.status?.settings === true);
   const settings = $derived(`/settings/apps/${encodeURIComponent(app)}`);
 
   interface Row {
@@ -51,7 +48,7 @@
     detail: string;
     count: string;
     /** Settings tab where this can be fixed. */
-    fix?: 'pricing' | 'keys';
+    fix?: 'pricing' | 'config#keys';
   }
   const rows = $derived.by((): Row[] => {
     if (!data) return [];
@@ -60,7 +57,7 @@
         type: 'Missing key',
         detail: KEY_NAMES[k],
         count: '—',
-        fix: 'keys' as const,
+        fix: 'config#keys' as const,
       })),
       ...data.unmatched_charges.map((c) => ({
         type: 'Unmatched charge name',
@@ -95,19 +92,19 @@
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <div id="{uid}-body" class="tcard-scroll" tabindex="0" role="region" aria-labelledby={uid}>
       {#if error}
-        <div style="padding: 16px"><Note kind="bad">{error}</Note></div>
+        <div style="padding: 12px"><Note kind="bad">{error}</Note></div>
       {:else if !data}
-        <div style="padding: 16px"><span class="sk" style="height: 80px"></span></div>
+        <div style="padding: 12px"><span class="sk" style="height: 80px"></span></div>
       {:else if !rows.length}
-        <p class="sub" style="padding: 16px">No data warnings.</p>
+        <p class="sub" style="padding: 12px">No data warnings.</p>
       {:else}
         <table class="t" aria-labelledby={uid}>
           <thead>
             <tr>
-              <th scope="col" style="width: {canFix ? 30 : 26}%">Type</th>
-              <th scope="col" class="t-col2" style="width: {canFix ? 40 : 58}%">Detail</th>
-              <th scope="col" style="width: {canFix ? 12 : 16}%; text-align: right">Events</th>
-              {#if canFix}<th scope="col" style="width: 18%; text-align: right">Fix</th>{/if}
+              <th scope="col" style="width: 30%">Type</th>
+              <th scope="col" class="t-col2" style="width: 40%">Detail</th>
+              <th scope="col" style="width: 12%; text-align: right">Events</th>
+              <th scope="col" style="width: 18%; text-align: right">Fix</th>
             </tr>
           </thead>
           <tbody>
@@ -116,23 +113,21 @@
                 <td>{r.type}<span class="ty-in" style="color: #63625c">{r.detail}</span></td>
                 <td class="t-col2">{r.detail}</td>
                 <td class="n">{r.count}</td>
-                {#if canFix}
-                  <td class="n">
-                    {#if r.fix}
-                      <a class="fix" href="{settings}/{r.fix}"
-                        >{r.fix === 'keys' ? 'Edit keys' : 'Edit config'}</a
-                      >
-                    {:else}
-                      <span style="color: #8a8983">—</span>
-                    {/if}
-                  </td>
-                {/if}
+                <td class="n">
+                  {#if r.fix}
+                    <a class="fix" href="{settings}/{r.fix}"
+                      >{r.fix === 'pricing' ? 'Edit config' : 'Edit keys'}</a
+                    >
+                  {:else}
+                    <span style="color: #8a8983">—</span>
+                  {/if}
+                </td>
               </tr>
             {/each}
           </tbody>
         </table>
         {#if rows.length > MAX_ROWS}
-          <p class="sub" style="padding: 12px 16px">And {rows.length - MAX_ROWS} more.</p>
+          <p class="sub" style="padding: 12px">And {rows.length - MAX_ROWS} more.</p>
         {/if}
       {/if}
     </div>
@@ -145,8 +140,8 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: 52px;
-    padding: 0 16px;
+    min-height: 48px;
+    padding: 0 12px;
     border: none;
     background: none;
     color: inherit;
@@ -166,7 +161,7 @@
     background: #fbefe3;
     color: #9a4a0b;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
   }
   .hint {
     margin-left: auto;
@@ -175,7 +170,7 @@
     font-weight: 500;
   }
   .fix {
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
   }
   .arrow {

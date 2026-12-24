@@ -49,7 +49,7 @@
               <div class="row nowrap">
                 <AppIcon name={a.name} url={a.icon_url} muted={a.status === 'archived'} />
                 <div style="display: flex; flex-direction: column; min-width: 0">
-                  <a {href} style="color: #1b1b18; font-weight: 600; text-decoration: none">{a.name}</a>
+                  <a {href} style="color: #1b1b18; font-weight: 500; text-decoration: none">{a.name}</a>
                   <span class="mono" style="color: #63625c">{a.code}</span>
                 </div>
               </div>

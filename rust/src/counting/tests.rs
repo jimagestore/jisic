@@ -216,6 +216,19 @@ fn installs_and_old_uninstalls() {
 }
 
 #[test]
+fn paid_rate_is_one_time_and_new_subs_per_install() {
+    let pay = |merchant| RawEvent { merchant, charge: 8, ..raw(1, OneTime, 0) };
+    let subscribe = |merchant| RawEvent { merchant, ..sub(SubActivated, 0, merchant, 2) };
+    let paid = [pay(1), pay(1), subscribe(2)];
+    let mut events = vec![raw(1, Install, 0), raw(2, Install, 0)];
+    events.extend(paid);
+    let s = stats(&events);
+    assert_eq!((s.one_time, sum(&s.new_sub)), (2, 1));
+    assert_eq!(s.paid_rate, 150.0);
+    assert_eq!(stats(&paid).paid_rate, 0.0);
+}
+
+#[test]
 fn unmatched_charges_and_excluded_merchants() {
     let events = [
         RawEvent { charge: 8, ..raw(1, OneTime, 0) },

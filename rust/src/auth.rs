@@ -251,24 +251,31 @@ impl FromRequestParts<AppState> for ClientIp {
     }
 }
 
-fn require(parts: &Parts, state: &AppState, scope: Scope) -> Result<(), ApiError> {
+/// Returns the scope of the session, which can be wider than the needed one.
+fn require(parts: &Parts, state: &AppState, scope: Scope) -> Result<Scope, ApiError> {
     let touch = !parts.headers.contains_key(BACKGROUND_HEADER);
     let found = token_of(&parts.headers).and_then(|t| state.auth.session(t, touch));
     match found {
-        Some(Scope::Settings) => Ok(()),
-        Some(found) if found == scope => Ok(()),
+        Some(found) if found == Scope::Settings || found == scope => Ok(found),
         _ => Err(ApiError::Unauthorized),
     }
 }
 
 /// Extractor: any signed-in user.
-pub struct ReportSession;
+pub struct ReportSession(Scope);
+
+impl ReportSession {
+    /// Whether the user signed in with the Settings password.
+    pub fn is_settings(&self) -> bool {
+        self.0 == Scope::Settings
+    }
+}
 
 impl FromRequestParts<AppState> for ReportSession {
     type Rejection = ApiError;
 
     async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, ApiError> {
-        require(parts, state, Scope::Report).map(|()| Self)
+        require(parts, state, Scope::Report).map(Self)
     }
 }
 
@@ -279,7 +286,7 @@ impl FromRequestParts<AppState> for SettingsSession {
     type Rejection = ApiError;
 
     async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, ApiError> {
-        require(parts, state, Scope::Settings).map(|()| Self)
+        require(parts, state, Scope::Settings).map(|_| Self)
     }
 }
 
