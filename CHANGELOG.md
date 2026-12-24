@@ -129,6 +129,10 @@ The code does these things on purpose. Do not "fix" them to match the document w
 
 Newest first. Each entry says what changed, and which document versions it covers.
 
+### 2026-12-24: The page no longer scrolls past its end
+
+- Hidden labels for screen readers stay inside the scroll area. They made the document longer than the window, so the sidebar could be scrolled away
+
 ### 2026-12-24: Last 7 days is the default period
 
 Events Analytics rev 315. The screens of the UI design still show 30 days as an example.

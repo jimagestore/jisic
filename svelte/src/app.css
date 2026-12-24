@@ -73,6 +73,9 @@ h3 {
 }
 
 .page {
+  /* Hidden labels are absolute. Without this they are placed on the document, outside
+     the scroll area, and make the whole page scroll past its end. */
+  position: relative;
   flex: 1;
   min-width: 0;
   overflow-y: auto;
@@ -102,6 +105,7 @@ h3 {
   }
 
   .side {
+    position: relative;
     display: block;
     flex: none;
     width: 248px;
