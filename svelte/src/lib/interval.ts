@@ -43,10 +43,13 @@ export function dayCount({ from, to }: Range): number {
   return Math.round((toUtc(to).getTime() - toUtc(from).getTime()) / MS_PER_DAY) + 1;
 }
 
-/** The last `count` days, today included. */
-const lastDays = (now: Day, count: number): Range => ({ from: addDays(now, 1 - count), to: now });
+/** The last `count` full days: today is not over yet, so the range ends yesterday. */
+const lastDays = (now: Day, count: number): Range => ({
+  from: addDays(now, -count),
+  to: addDays(now, -1),
+});
 
-/** One list for the report period and every chart. */
+/** One list for the report period and every chart. The last two run up to today. */
 export function presets(now = today()): Preset[] {
   const { y, m } = parts(now);
   return [

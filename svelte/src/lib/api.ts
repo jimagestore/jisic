@@ -225,7 +225,6 @@ export interface AppRow {
   name: string;
   icon_url: string;
   status: 'active' | 'archived';
-  config_version: number;
   secrets: SecretInfo[];
   synced_at: string | null;
   sync_error: string | null;
@@ -281,19 +280,12 @@ export interface BadReview {
   picked: boolean;
 }
 
-export interface ConfigVersion {
-  version: number;
-  created_at: string;
-  created_by: string;
-  active: boolean;
-}
-
 export interface AppDetail {
   code: string;
   status: 'active' | 'archived';
-  config_version: number;
+  /** Changes with every save of the config. */
+  config_saved_at: string;
   config: AppConfig;
-  versions: ConfigVersion[];
 }
 
 /** An app as the App Store shows it. */
@@ -437,9 +429,7 @@ export const getApp = (code: string) => call<AppDetail>('GET', `settings/apps/${
 export const previewConfig = (code: string, body: AppConfig, signal?: AbortSignal) =>
   call<Preview>('POST', `settings/apps/${id(code)}/preview`, { body, signal });
 export const saveConfig = (code: string, body: AppConfig) =>
-  call<{ version: number }>('PUT', `settings/apps/${id(code)}/config`, { body });
-export const rollbackConfig = (code: string, version: number) =>
-  call<void>('POST', `settings/apps/${id(code)}/rollback/${version}`);
+  call<void>('PUT', `settings/apps/${id(code)}/config`, { body });
 export const getSecrets = (code: string) =>
   call<SecretInfo[]>('GET', `settings/apps/${id(code)}/secrets`);
 export const setSecret = (code: string, kind: SecretKind, value: string) =>

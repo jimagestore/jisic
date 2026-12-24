@@ -15,7 +15,6 @@ use super::reviews::bad_reviews;
 use crate::apps::{self, AppConfig};
 use crate::auth::{self, ClientIp, Scope, SettingsSession};
 use crate::db;
-use crate::db::apps::VersionRow;
 use crate::secrets::{SecretInfo, SecretKind};
 use crate::settings::{self, General, PASSWORD_HASH, REPORT_PASSWORD_HASH};
 use crate::sources::app_store::{self, Header};
@@ -36,7 +35,6 @@ pub fn router() -> Router<AppState> {
         .route("/api/settings/apps/{code}", get(get_app).delete(delete_app))
         .route("/api/settings/apps/{code}/preview", post(preview))
         .route("/api/settings/apps/{code}/config", put(save_config))
-        .route("/api/settings/apps/{code}/rollback/{version}", post(rollback))
         .route("/api/settings/apps/{code}/secrets", get(list_secrets))
         .route("/api/settings/apps/{code}/secrets/{kind}", put(set_secret))
         .route("/api/settings/apps/{code}/archive", post(archive))
@@ -233,7 +231,6 @@ struct AppRow {
     name: String,
     icon_url: String,
     status: &'static str,
-    config_version: i64,
     secrets: Vec<SecretInfo>,
     synced_at: Option<String>,
     sync_error: Option<String>,
@@ -256,7 +253,6 @@ async fn list_apps(
     for a in apps {
         rows.push(AppRow {
             status: status_name(a.active),
-            config_version: a.version,
             secrets: state.secrets.list(a.id, &a.code),
             synced_at: db::sync_state::get(&state.db, a.id).await?.head_at,
             sync_error: state.progress(a.id).events.error.filter(|_| a.active),
@@ -307,9 +303,8 @@ async fn create_app(
 struct AppDetail {
     code: String,
     status: &'static str,
-    config_version: i64,
+    config_saved_at: String,
     config: AppConfig,
-    versions: Vec<VersionRow>,
 }
 
 async fn get_app(
@@ -319,9 +314,8 @@ async fn get_app(
 ) -> Result<Json<AppDetail>, ApiError> {
     let app = apps::find(&state, &code)?;
     Ok(Json(AppDetail {
-        versions: db::apps::versions(&state.db, app.id).await?,
         status: status_name(app.active),
-        config_version: app.version,
+        config_saved_at: app.saved_at,
         config: app.config,
         code,
     }))
@@ -342,18 +336,8 @@ async fn save_config(
     ClientIp(ip): ClientIp,
     Path(code): Path<String>,
     Json(config): Json<Value>,
-) -> Result<Json<Value>, ApiError> {
-    let version = apps::save_config(&state, &code, config, &ip).await?;
-    Ok(Json(json!({ "version": version })))
-}
-
-async fn rollback(
-    _: SettingsSession,
-    State(state): State<AppState>,
-    ClientIp(ip): ClientIp,
-    Path((code, version)): Path<(String, i64)>,
 ) -> Done {
-    apps::rollback(&state, &code, version, &ip).await?;
+    apps::save_config(&state, &code, config, &ip).await?;
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -464,7 +448,7 @@ struct ReasonsBody {
     reasons: Option<Vec<String>>,
 }
 
-/// Saved at once. It is not a part of the config versions.
+/// Saved at once. It is not a part of the config.
 async fn set_reasons(
     _: SettingsSession,
     State(state): State<AppState>,

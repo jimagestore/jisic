@@ -69,7 +69,7 @@
       <div style="display: flex; flex-direction: column; gap: 6px">
         <h2 style="color: #a12c22">Delete app permanently</h2>
         <p class="sub">
-          Deletes all events, shops, reviews, config versions and keys of this app. This can’t be
+          Deletes all events, shops, reviews, config and keys of this app. This can’t be
           undone.{archived ? '' : ' Archive the app first.'}
         </p>
       </div>
@@ -91,7 +91,7 @@
   <Dialog title="Delete {app.config.name}?" onclose={() => (asking = false)}>
     <form style="display: contents" onsubmit={remove}>
       <p class="sub" style="color: #1b1b18">
-        This permanently deletes all events, shops, reviews, config versions and keys of
+        This permanently deletes all events, shops, reviews, config and keys of
         <b>{app.code}</b>. Reports for this app can’t be recovered.
       </p>
       <Field

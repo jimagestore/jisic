@@ -1,6 +1,6 @@
 <script lang="ts">
   // Pick the reasons of each bad review by hand. Every click is saved at once and is
-  // not a part of the config versions.
+  // not a part of the config.
   import {
     type BadReason, type BadReview, errorText, getBadReviews, setReviewReasons,
   } from '../api.ts';
@@ -63,7 +63,7 @@
       {#if reviews}<span style="color: #63625c; font-weight: 500">· {reviews.length}</span>{/if}
     </h2>
     <span class="help"
-      >Saved right away, not part of config versions. Picked reasons replace the guess.</span
+      >Saved right away. Picked reasons replace the guess.</span
     >
   </div>
   {#if failure}<Note kind="bad">{failure}</Note>{/if}

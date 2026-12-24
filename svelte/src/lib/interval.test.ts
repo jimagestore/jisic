@@ -5,8 +5,8 @@ import {
   groupAllowed, monthCells, presets, rangeLabel,
 } from './interval.ts';
 
-// The last day of the data in the UI design.
-const NOW = '2026-11-30';
+// The day after the last day of the data in the UI design.
+const NOW = '2026-12-01';
 
 test('presets', () => {
   const ranges = (now: string) =>
@@ -15,9 +15,10 @@ test('presets', () => {
     '7d': '2026-11-24 2026-11-30',
     '30d': '2026-11-01 2026-11-30',
     '90d': '2026-09-02 2026-11-30',
-    ytd: '2026-01-01 2026-11-30',
-    '2y': '2024-12-01 2026-11-30',
+    ytd: '2026-01-01 2026-12-01',
+    '2y': '2025-01-01 2026-12-01',
   });
+  assert.equal(ranges('2027-01-05')['7d'], '2026-12-29 2027-01-04');
   assert.equal(ranges('2027-01-05').ytd, '2027-01-01 2027-01-05');
   assert.equal(ranges('2027-01-05')['2y'], '2025-02-01 2027-01-05');
   assert.deepEqual(defaultRange(NOW), { from: '2026-11-01', to: '2026-11-30' });
@@ -26,7 +27,7 @@ test('presets', () => {
 test('presets get the default groups of the UI design', () => {
   const groups = presets(NOW).map((p) => `${defaultGroup(p)} ${columnCount(p, defaultGroup(p))}`);
   // The design counts 13 weeks in 90 days, but these days touch 14 calendar weeks.
-  assert.deepEqual(groups, ['day 7', '3d 10', 'week 14', 'month 11', 'month 24']);
+  assert.deepEqual(groups, ['day 7', '3d 10', 'week 14', 'month 12', 'month 24']);
 });
 
 test('columns are the periods a range touches', () => {

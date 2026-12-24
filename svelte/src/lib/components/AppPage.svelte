@@ -70,7 +70,7 @@
   {#if current === 'danger'}
     <DangerZone {app} onchange={changed} />
   {:else}
-    {#key app.config_version}
+    {#key app.config_saved_at}
       <!-- These tabs edit one draft, so moving between them keeps it. -->
       <ConfigEditor {app} tab={current} onchange={changed} />
     {/key}

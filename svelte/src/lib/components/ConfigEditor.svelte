@@ -1,11 +1,11 @@
 <script lang="ts">
   import {
     ApiError, type AppConfig, type AppDetail, type Preview, errorText, isAbort, previewConfig,
-    rollbackConfig, saveConfig,
+    saveConfig,
   } from '../api.ts';
   import { listingOf } from '../appStore.svelte.ts';
   import { newRow, parsePrice, readConfig, toHandle, toUnit } from '../config.ts';
-  import { dateTime, plural } from '../format.ts';
+  import { plural } from '../format.ts';
   import { clearCache } from '../loader.svelte.ts';
   import { setGuard } from '../router.svelte.ts';
   import AppInfoFields from './AppInfoFields.svelte';
@@ -17,7 +17,7 @@
   import ReviewsForm from './ReviewsForm.svelte';
   import UnitTable from './UnitTable.svelte';
 
-  // The parent makes a new editor for each config version.
+  // The parent makes a new editor after each save of the config.
   let { app, tab, onchange }: {
     app: AppDetail;
     tab: Tab;
@@ -153,11 +153,6 @@
     }
   }
 
-  function restore(version: number) {
-    if (dirty && !confirm(`Discard your changes and go back to v${version}?`)) return;
-    run(() => rollbackConfig(app.code, version));
-  }
-
   function exportJson() {
     const url = URL.createObjectURL(
       new Blob([`${JSON.stringify(config, null, 2)}\n`], { type: 'application/json' }),
@@ -182,7 +177,6 @@
     fileInput!.value = '';
   }
 
-  const nextVersion = $derived(Math.max(0, ...app.versions.map((v) => v.version)) + 1);
   const charges = $derived(preview?.charges ?? []);
   const shown = $derived(showAll ? charges : charges.slice(0, MAX_CHARGES));
 </script>
@@ -195,7 +189,7 @@
     class="btn p"
     type="button"
     disabled={!dirty || busy || checking || errorCount > 0}
-    onclick={() => run(() => saveConfig(app.code, config))}>Save as v{nextVersion}</button
+    onclick={() => run(() => saveConfig(app.code, config))}>Save</button
   >
 {/snippet}
 {#snippet problems()}
@@ -209,13 +203,12 @@
 
 {#if tab === 'pricing'}
   <p class="sub">
-    Saved together with the app config as one version. Order = match priority: the first plan whose
-    regex matches a charge name wins.
+    Saved together with Basic Info and Reviews & Competitors. Order = match priority: the first plan
+    whose regex matches a charge name wins.
   </p>
 {:else if tab === 'reviews'}
   <p class="sub">
-    Saved together with the app config, so each save is a new config version you can restore. New
-    handles are crawled right after saving.
+    Saved together with Basic Info and Pricing. New handles are crawled right after saving.
   </p>
 {/if}
 
@@ -223,7 +216,6 @@
   <div class="group" style="gap: 20px; max-width: 880px">
     <ReviewsForm bind:reviews={info.reviews} {errors} />
     <div class="row end">
-      <span class="help" style="margin-right: auto">Current: config v{app.config_version}</span>
       {@render saveRow()}
     </div>
     {@render problems()}
@@ -289,7 +281,7 @@
         </div>
         <div class="card">
           <div class="row between">
-            <h2>Versions</h2>
+            <h2>Config JSON</h2>
             <div class="row">
               <input
                 type="file"
@@ -301,31 +293,6 @@
               <button class="btn s" type="button" onclick={() => fileInput?.click()}>Import JSON</button>
               <button class="btn s" type="button" onclick={exportJson}>Export JSON</button>
             </div>
-          </div>
-          <div style="overflow-x: auto">
-            <table class="t list">
-              <thead class="vh"><tr><th>Version</th><th>Saved</th><th>State</th><th>Action</th></tr></thead>
-              <tbody>
-                {#each app.versions as v (v.version)}
-                  <tr>
-                    <td style="width: 1%">v{v.version}</td>
-                    <td style="min-width: 110px">{dateTime(v.created_at)} · {v.created_by}</td>
-                    <td>{#if v.active}<span class="badge b-ok">Current</span>{/if}</td>
-                    <td style="text-align: right">
-                      {#if !v.active}
-                        <button
-                          class="btn s"
-                          type="button"
-                          aria-label="Restore v{v.version}"
-                          disabled={busy}
-                          onclick={() => restore(v.version)}>Restore</button
-                        >
-                      {/if}
-                    </td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
           </div>
         </div>
       {/if}

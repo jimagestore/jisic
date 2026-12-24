@@ -60,8 +60,7 @@
   <div class="f">
     <h2 id="keys-title">Data API Keys</h2>
     <span class="help"
-      >Saved on their own, not part of config versions. Jisic tests a key against the API before saving
-      it; saved keys are never shown again.</span
+      >Saved on their own. Jisic tests a key against the API before saving it; saved keys are never shown again.</span
     >
   </div>
   {#if failure}<Note kind="bad">{failure}</Note>{/if}

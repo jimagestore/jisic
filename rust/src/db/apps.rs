@@ -1,28 +1,19 @@
-use serde::Serialize;
-use sqlx::{FromRow, Result, SqliteConnection, SqliteExecutor, SqlitePool};
+use sqlx::{FromRow, Result, SqliteExecutor, SqlitePool};
 
 #[derive(Debug, FromRow)]
 pub struct AppRow {
     pub id: i64,
     pub code: String,
     pub status: String,
-    pub version: i64,
     pub config_json: String,
+    pub saved_at: String,
 }
 
-#[derive(Debug, FromRow, Serialize)]
-pub struct VersionRow {
-    pub version: i64,
-    pub active: bool,
-    pub created_at: String,
-    pub created_by: String,
-}
-
-/// Every app with its active config.
+/// Every app with its config.
 pub async fn all(db: &SqlitePool) -> Result<Vec<AppRow>> {
     sqlx::query_as(
-        "SELECT a.id, a.code, a.status, c.version, c.config_json
-         FROM apps a JOIN app_configs c ON c.app_id = a.id AND c.active = 1
+        "SELECT a.id, a.code, a.status, c.config_json, c.saved_at
+         FROM apps a JOIN app_configs c ON c.app_id = a.id
          ORDER BY a.id",
     )
     .fetch_all(db)
@@ -59,58 +50,40 @@ pub async fn delete(db: impl SqliteExecutor<'_>, app_id: i64) -> Result<()> {
     Ok(())
 }
 
-pub async fn versions(db: &SqlitePool, app_id: i64) -> Result<Vec<VersionRow>> {
-    sqlx::query_as(
-        "SELECT version, active, created_at, created_by
-         FROM app_configs WHERE app_id = ? ORDER BY version DESC",
-    )
-    .bind(app_id)
-    .fetch_all(db)
-    .await
-}
-
-pub async fn config_of(db: &SqlitePool, app_id: i64, version: i64) -> Result<Option<String>> {
-    sqlx::query_scalar("SELECT config_json FROM app_configs WHERE app_id = ? AND version = ?")
-        .bind(app_id)
-        .bind(version)
-        .fetch_optional(db)
-        .await
-}
-
-/// Writes a new active version and returns its number.
-pub async fn add_version(
-    tx: &mut SqliteConnection,
+/// Replaces the config of the app and returns when it was saved.
+pub async fn save_config(
+    db: impl SqliteExecutor<'_>,
     app_id: i64,
     config_json: &str,
     actor: &str,
-) -> Result<i64> {
-    sqlx::query("UPDATE app_configs SET active = 0 WHERE app_id = ?")
-        .bind(app_id)
-        .execute(&mut *tx)
-        .await?;
-    sqlx::query_scalar(
-        "INSERT INTO app_configs (app_id, version, config_json, active, created_at, created_by)
-         VALUES (?1, (SELECT COALESCE(MAX(version), 0) + 1 FROM app_configs WHERE app_id = ?1),
-                 ?2, 1, ?3, ?4)
-         RETURNING version",
+) -> Result<String> {
+    let now = super::now();
+    sqlx::query(
+        "INSERT INTO app_configs (app_id, config_json, saved_at, saved_by) VALUES (?, ?, ?, ?)
+         ON CONFLICT (app_id) DO UPDATE SET config_json = excluded.config_json,
+             saved_at = excluded.saved_at, saved_by = excluded.saved_by",
     )
     .bind(app_id)
     .bind(config_json)
-    .bind(super::now())
+    .bind(&now)
     .bind(actor)
-    .fetch_one(tx)
-    .await
+    .execute(db)
+    .await?;
+    Ok(now)
 }
 
-pub async fn activate_version(tx: &mut SqliteConnection, app_id: i64, version: i64) -> Result<()> {
-    sqlx::query("UPDATE app_configs SET active = 0 WHERE app_id = ?")
-        .bind(app_id)
-        .execute(&mut *tx)
-        .await?;
-    sqlx::query("UPDATE app_configs SET active = 1 WHERE app_id = ? AND version = ?")
-        .bind(app_id)
-        .bind(version)
-        .execute(tx)
-        .await?;
-    Ok(())
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn saving_replaces_the_config() {
+        let db = crate::db::open_memory().await;
+        let id = insert(&db, "a", "test").await.unwrap();
+        save_config(&db, id, "{\"n\":1}", "test").await.unwrap();
+        let saved_at = save_config(&db, id, "{\"n\":2}", "test").await.unwrap();
+        let rows = all(&db).await.unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!((&*rows[0].config_json, &rows[0].saved_at), ("{\"n\":2}", &saved_at));
+    }
 }

@@ -145,7 +145,7 @@ pub struct AppEntry {
     pub id: i64,
     pub code: String,
     pub active: bool,
-    pub version: i64,
+    pub saved_at: String,
     pub config: AppConfig,
     pub compiled: Compiled,
 }
@@ -446,7 +446,7 @@ pub fn compute_excluded(compiled: &Compiled, emails: &[(u32, String)]) -> IdSet 
         .collect()
 }
 
-/// Reads every app and its active config from the DB.
+/// Reads every app and its config from the DB.
 pub async fn load(state: &AppState) -> Result<()> {
     let mut apps = HashMap::new();
     for row in db::apps::all(&state.db).await? {
@@ -458,7 +458,7 @@ pub async fn load(state: &AppState) -> Result<()> {
                     id: row.id,
                     code: row.code.clone(),
                     active: row.status == "active",
-                    version: row.version,
+                    saved_at: row.saved_at,
                     config,
                     compiled,
                 };
@@ -523,7 +523,7 @@ async fn insert(
     let json = serde_json::to_string(&config)?;
     let mut tx = state.db.begin().await?;
     let id = db::apps::insert(&mut *tx, code, actor).await?;
-    let version = db::apps::add_version(&mut tx, id, &json, actor).await?;
+    let saved_at = db::apps::save_config(&mut *tx, id, &json, actor).await?;
     for (kind, value) in keys {
         state.secrets.save(&mut *tx, id, *kind, value).await?;
     }
@@ -537,7 +537,7 @@ async fn insert(
         id,
         code: code.to_owned(),
         active: true,
-        version,
+        saved_at,
         config,
         compiled,
     };
@@ -657,40 +657,16 @@ pub async fn save_config(
     code: &str,
     json: Value,
     actor: &str,
-) -> Result<i64, ApiError> {
+) -> Result<(), ApiError> {
     let (config, compiled) = validate(json).map_err(ApiError::Invalid)?;
     let _guard = state.write.lock().await;
     let mut entry = find(state, code)?;
     let json = serde_json::to_string(&config)?;
     let mut tx = state.db.begin().await?;
-    let version = db::apps::add_version(&mut tx, entry.id, &json, actor).await?;
-    let detail = format!("{code} v{version}");
-    db::audit::log(&mut *tx, actor, "config.save", Some(entry.id), &detail).await?;
+    let saved_at = db::apps::save_config(&mut *tx, entry.id, &json, actor).await?;
+    db::audit::log(&mut *tx, actor, "config.save", Some(entry.id), code).await?;
     tx.commit().await?;
-    (entry.config, entry.compiled, entry.version) = (config, compiled, version);
-    apply(state, entry);
-    Ok(version)
-}
-
-pub async fn rollback(
-    state: &AppState,
-    code: &str,
-    version: i64,
-    actor: &str,
-) -> Result<(), ApiError> {
-    let _guard = state.write.lock().await;
-    let mut entry = find(state, code)?;
-    let json = db::apps::config_of(&state.db, entry.id, version)
-        .await?
-        .ok_or(ApiError::NotFound)?;
-    let (config, compiled) =
-        validate(serde_json::from_str(&json)?).map_err(ApiError::Invalid)?;
-    let mut tx = state.db.begin().await?;
-    db::apps::activate_version(&mut tx, entry.id, version).await?;
-    let detail = format!("{code} v{version}");
-    db::audit::log(&mut *tx, actor, "config.rollback", Some(entry.id), &detail).await?;
-    tx.commit().await?;
-    (entry.config, entry.compiled, entry.version) = (config, compiled, version);
+    (entry.config, entry.compiled, entry.saved_at) = (config, compiled, saved_at);
     apply(state, entry);
     Ok(())
 }

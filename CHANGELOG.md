@@ -6,9 +6,9 @@ What Jisic has implemented, compared with its two design documents. Read this fi
 
 | Document | Implemented version | Where the version is |
 | --- | --- | --- |
-| [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P), tab Events Analytics | rev 285 | `rev` of the `<doc>` element |
-| Technical design, tab Reviews Analytics | rev 66 | The same, each tab has its own |
-| [UI design](https://claude.ai/artifact/4MGgLq27M56gAoppXUH2FZ) | 1798055927-124a | `version` of the artifact |
+| [Technical design](https://claude.ai/artifact/Bf8he1tDwSmp7RsvjQqd7P), tab Events Analytics | rev 314 | `rev` of the `<doc>` element |
+| Technical design, tab Reviews Analytics | rev 69 | The same, each tab has its own |
+| [UI design](https://claude.ai/artifact/4MGgLq27M56gAoppXUH2FZ) | 1798098052-db19 | `version` of the artifact |
 
 Last checked against the code: 2026-12-24.
 
@@ -41,7 +41,7 @@ This repository is public. Do not write keys, shop domains, emails or real numbe
 | 2. Counting logic: two steps, plan and cycle changes, free plans, regex case, chart | Done | `rust/src/counting/`, `rust/src/apps.rs` |
 | 3. Server: raw events in the DB, sync, store-info, events in RAM | Done | `rust/src/jobs/`, `rust/src/sources/`, `rust/src/store.rs` |
 | 3. Client | Done | `svelte/src/` |
-| 3. Settings: apps, config versions, keys, passwords, audit log | Done | `rust/src/apps.rs`, `rust/src/secrets.rs`, `rust/src/auth.rs`, `rust/src/api/settings.rs` |
+| 3. Settings: apps, config, keys, passwords, audit log | Done | `rust/src/apps.rs`, `rust/src/secrets.rs`, `rust/src/auth.rs`, `rust/src/api/settings.rs` |
 | `api/refresh.rs`: Refresh data and live progress, for events and reviews | Done | `rust/src/api/refresh.rs`, `rust/src/jobs/mod.rs`, `rust/src/state.rs` |
 | `paid_rate`, `shop_name` of events, warnings only for the Settings password (rev 246 to 285) | Done | `rust/src/counting/`, `rust/src/db/events.rs`, `rust/src/api/meta.rs`, `rust/src/api/warnings.rs` |
 | 4 and 5. Expected size and measured speed | Information only | |
@@ -80,6 +80,7 @@ This repository is public. Do not write keys, shop domains, emails or real numbe
 
 | Item | Document | Note |
 | --- | --- | --- |
+| Changes of the UI design after 1798098052-db19, other than the removed config versions | UI design 1798100742-83d9, for example the menu and Close buttons of 32px | Not compared with the code yet, so the implemented version above stays |
 | Match reviews with merchants | Reviews Analytics 2.4 | `shop_name` is saved for new events. Events pulled before that column existed have none, see [Differences](#differences-from-the-documents) |
 | Alert for a new bad review, suggestions inside 5★ reviews | Reviews Analytics 2.4 | |
 | Other numbers: reply rate, themes, countries and so on | Reviews Analytics 2.4 | The data is saved |
@@ -116,6 +117,7 @@ The code does these things on purpose. Do not "fix" them to match the document w
 | "No new data" after a refresh | UI design: the button can be used. Technical design: locked for one minute | Shows the text and locks the button, or the server would refuse the click |
 | Badges of a new app | "History back to" and "Getting" a month | Before the first month is in, there is no month to name, so it says "Getting the last month…" |
 | `shop_name` of events | A column in `0001_init.sql` | Added in `0002_reviews.sql`, because a DB that exists cannot run a changed `0001`. Old rows stay empty: only a new DB gets the names of the whole history |
+| `app_configs` | Listed under `0001_init.sql` | Made again in `0003_one_config.sql`, because a DB that exists cannot run a changed `0001` |
 | `store_crawls` | No column for the kind of read | Also has `full_read`, to know when the last weekly full read was |
 | `crawled_at` of reviews | Last crawl | Last crawl of the app or any competitor, and null until the app itself was read. The page then reloads after each of them |
 | `list_note` | One reason | Also names competitors with an incomplete list |
@@ -127,6 +129,27 @@ The code does these things on purpose. Do not "fix" them to match the document w
 ## History
 
 Newest first. Each entry says what changed, and which document versions it covers.
+
+### 2026-12-24: Last 7, 30 and 90 days end yesterday
+
+Events Analytics rev 314. The UI design does not say which days a preset covers.
+
+- Today is not over yet, so it made the comparison with the previous period and the last chart column look too low. This also changes the default period, Last 30 days
+- This year and 2 years still run up to today, and today can be picked in the calendar
+
+### 2026-12-24: One config for each app, without versions
+
+Events Analytics rev 314, Reviews Analytics rev 69, UI design 1798101789-f697 (only this change of it).
+
+- Saving replaces the config. The list of versions, Restore and `POST /api/settings/apps/{code}/rollback/{version}` are gone, and the button says Save
+- `0003_one_config.sql` keeps the active config of each app and deletes the older ones. Older builds cannot open the DB after it
+- Import JSON and Export JSON stay, in the card Config JSON
+
+### 2026-12-24: New order of the Events cards on wide pages
+
+UI design 1798098052-db19.
+
+- From a content width of 704px, Installs and Uninstalls are stacked on the left. Store closed, Store reopened, Real uninstalls and Old uninstalls are a 2 by 2 block on the right
 
 ### 2026-12-24: Reviews, compact cards, 4 tabs in Settings
 
@@ -178,7 +201,7 @@ Technical design rev 229, UI design 1798013189-c4f3.
 
 ## UI design files
 
-First 12 characters of the `sha256` of each file in `project/`, for version 1798055927-124a.
+First 12 characters of the `sha256` of each file in `project/`, for version 1798098052-db19.
 
 ```text
 cfdc41ca0a47  ChartEvents.dc.html
@@ -191,17 +214,17 @@ bb02a282283a  LoginReport.dc.html
 0f66eebd4ab1  LoginSettings.dc.html
 a353dbe08166  LoginSetup.dc.html
 37698b4a4b15  LoginStates.dc.html
-48355f97d25f  Main.dc.html
-4426e20becfb  MainPhone.dc.html
-9a442c2b1e0e  MainPhoneMenu.dc.html
-93ccc26bae42  MainPickerDesktop.dc.html
-5b440afee7cd  MainPickerPhone.dc.html
-9e77779c5d25  MainPickerTablet.dc.html
-acd6d1583bf1  MainReportSession.dc.html
-4cc15f51f124  MainTablet.dc.html
-0a000ef548d6  MainTabletMenu.dc.html
-a3a5e791d016  MainWarningsOpen.dc.html
-1a529551986a  MainWide.dc.html
+88fe60d2cf39  Main.dc.html
+a94d8de013a1  MainPhone.dc.html
+49b318fb1732  MainPhoneMenu.dc.html
+a75f118ccaef  MainPickerDesktop.dc.html
+857a3f737d18  MainPickerPhone.dc.html
+27b5236845cc  MainPickerTablet.dc.html
+f8f7529e7e81  MainReportSession.dc.html
+f85c5be5a892  MainTablet.dc.html
+a4096c2242da  MainTabletMenu.dc.html
+28964466ea82  MainWarningsOpen.dc.html
+96750f152d52  MainWide.dc.html
 7370c3ea0575  PopAppPicker.dc.html
 f4971a0d9d41  PopDateChart.dc.html
 67c803972a9d  PopDateReport.dc.html
@@ -226,5 +249,5 @@ a6e2ad845a83  SetDeleteDialog.dc.html
 c6c932190f50  SetGeneral.dc.html
 f57b3525cd1d  Sidebar.dc.html
 7fe205b5c57b  Traffic.dc.html
-fbba121048df  canvas.json
+f3ff58eb085f  canvas.json
 ```

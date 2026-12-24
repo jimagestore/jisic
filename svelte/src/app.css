@@ -860,7 +860,7 @@ h3 {
 @container col (min-width: 704px) {
   .ev-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-areas: "ins ins uni uni" "clo reo real old";
+    grid-template-areas: "ins ins clo reo" "uni uni real old";
   }
 }
 
