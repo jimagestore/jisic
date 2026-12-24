@@ -5,13 +5,15 @@
 
   const WIDTH = 220;
   const EDGE = 8;
-  /** Keeps the text on the screen when the button is near a side. */
+  /** Keeps the text inside the scroll area, which cuts it off at both sides. */
   function place(e: Event) {
     const button = e.currentTarget as HTMLElement;
     const { left, width } = button.getBoundingClientRect();
+    const area = button.closest('.page') ?? document.documentElement;
+    const areaLeft = area.getBoundingClientRect().left;
     const start = left + width / 2 - WIDTH / 2;
-    const end = document.documentElement.clientWidth - WIDTH - EDGE;
-    const shift = Math.max(EDGE, Math.min(end, start)) - start;
+    const end = areaLeft + area.clientWidth - WIDTH - EDGE;
+    const shift = Math.max(areaLeft + EDGE, Math.min(end, start)) - start;
     button.style.setProperty('--shift', `${shift}px`);
   }
 </script>

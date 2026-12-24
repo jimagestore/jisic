@@ -129,6 +129,11 @@ The code does these things on purpose. Do not "fix" them to match the document w
 
 Newest first. Each entry says what changed, and which document versions it covers.
 
+### 2026-12-24: Tooltips are no longer cut off
+
+- The text next to Rate ran out of its box on one line. It now wraps like the other tooltips
+- Near the sidebar or the right side, a tooltip moves to stay inside the content
+
 ### 2026-12-24: The page no longer scrolls past its end
 
 - Hidden labels for screen readers stay inside the scroll area. They made the document longer than the window, so the sidebar could be scrolled away
